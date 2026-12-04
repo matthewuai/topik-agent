@@ -3,7 +3,7 @@
 ## Status
 | Week | Status | Notes |
 |---|---|---|
-| 1 | **Done (2026-12-04)** | Scaffold, migrations 0001–0009, RLS (19 pgTAP tests), seeds (36-week syllabus, 338 vocab, 30 grammar, sample reading), CI. Supabase cloud project + Vercel link pending (needs the user's accounts). |
+| 1 | **Done (2026-12-04)** | Scaffold, migrations 0001–0009, RLS (19 pgTAP tests), seeds (36-week syllabus, 338 vocab, 30 grammar, sample reading), CI. Supabase cloud project live (2026-12-05, migrations via `Deploy database` workflow); Vercel project `topik-agent` (Hobby) deploys `main`. |
 | 2–6 | Not started | |
 
 Assumes ~15–20 dev hours/week with Claude Code. The 8 phases of the spec map onto 6 weeks; each week ends with a **milestone, a demo, and a docs update**. Nothing in week N+1 starts until week N's exit criteria pass.
