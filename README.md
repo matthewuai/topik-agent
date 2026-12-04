@@ -32,3 +32,10 @@ src/app               routes · src/components UI · src/lib clients/env/dates �
 messages/             vi.json, en.json
 docs/                 design docs and ADRs
 ```
+
+## Cloud database (Supabase)
+
+`.github/workflows/db-deploy.yml` applies migrations + seeds to the cloud project on every merge to `main`
+that touches `supabase/`, or manually from the Actions tab ("Deploy database" → Run workflow).
+It needs three repository secrets (Settings → Secrets and variables → Actions):
+`SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_ID`, `SUPABASE_DB_PASSWORD`.
