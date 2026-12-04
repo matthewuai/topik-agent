@@ -1,7 +1,7 @@
 -- pgTAP: run with `supabase test db`
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(19);
+select plan(21);
 
 -- every public table has RLS enabled
 select is(
@@ -79,6 +79,11 @@ select throws_ok(
   $$ insert into public.audio_assets (title, source_name, level, storage_path, checksum_sha256, status)
      values ('x', 'y', 'topik2_3', 'audio/x.mp3', repeat('a', 64), 'published') $$,
   '23514', null, 'audio cannot be published without verified rights');
+
+select ok(not has_function_privilege('authenticated', 'public.handle_new_user()', 'execute'),
+  'signed-in users cannot call handle_new_user()');
+select ok(not has_function_privilege('anon', 'public.is_admin()', 'execute'),
+  'anon cannot call is_admin()');
 
 select * from finish();
 rollback;
