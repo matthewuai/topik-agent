@@ -1,0 +1,20 @@
+{
+  "app": {
+    "name": "TOPIK Agent",
+    "tagline": "From Beginner 1 to TOPIK II Level 4 in 36 weeks"
+  },
+  "home": {
+    "goalTitle": "Goal",
+    "goalBody": "TOPIK IBT 300–340/600 (level 4), GKS scholarship via the Embassy track, 2028 intake.",
+    "statusTitle": "Build progress",
+    "statusBody": "Week 1 done: project scaffold and database. Week 2: sign-in and the Today page.",
+    "aiTitle": "AI assistant",
+    "aiBody": "Uses your Claude Pro plan: the app prepares a prompt, you paste it into claude.ai and paste the result back. No API cost."
+  },
+  "common": {
+    "empty": "Nothing here yet.",
+    "error": "Something went wrong.",
+    "retry": "Try again",
+    "loading": "Loading…"
+  }
+}
