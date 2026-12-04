@@ -45,7 +45,7 @@ jobs:
         run: pnpm exec supabase link --project-ref "$SUPABASE_PROJECT_ID" --password "$SUPABASE_DB_PASSWORD"
       - name: Preview
         if: steps.secrets.outputs.ready == 'true'
-        run: pnpm exec supabase db push --dry-run --include-seed --password "$SUPABASE_DB_PASSWORD"
+        run: pnpm exec supabase db push --remote --dry-run --include-seed --password "$SUPABASE_DB_PASSWORD"
       - name: Apply migrations and seeds
         if: steps.secrets.outputs.ready == 'true'
-        run: pnpm exec supabase db push --include-seed --password "$SUPABASE_DB_PASSWORD"
+        run: pnpm exec supabase db push --remote --include-seed --password "$SUPABASE_DB_PASSWORD"
