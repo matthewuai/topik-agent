@@ -1,0 +1,20 @@
+{
+  "app": {
+    "name": "TOPIK Agent",
+    "tagline": "Từ sơ cấp 1 đến TOPIK II cấp 4 trong 36 tuần"
+  },
+  "home": {
+    "goalTitle": "Mục tiêu",
+    "goalBody": "TOPIK IBT 300–340/600 (cấp 4), học bổng GKS diện Đại sứ quán, khoá 2028.",
+    "statusTitle": "Tiến độ xây dựng ứng dụng",
+    "statusBody": "Tuần 1 xong: khung dự án và cơ sở dữ liệu. Tuần 2: đăng nhập và trang Hôm nay.",
+    "aiTitle": "Trợ lý AI",
+    "aiBody": "Dùng gói Claude Pro của bạn: ứng dụng tạo sẵn câu lệnh, bạn dán vào claude.ai rồi dán kết quả lại. Không tốn phí API."
+  },
+  "common": {
+    "empty": "Chưa có gì ở đây.",
+    "error": "Đã có lỗi xảy ra.",
+    "retry": "Thử lại",
+    "loading": "Đang tải…"
+  }
+}
