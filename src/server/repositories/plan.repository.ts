@@ -59,3 +59,17 @@ export async function countPublishedAudio(db: Db): Promise<number> {
   if (error) throw error;
   return count ?? 0;
 }
+
+export async function getWeek(db: Db, userId: string, weekId: string): Promise<StudyWeek | null> {
+  const { data, error } = await db.from("study_weeks").select("*").eq("user_id", userId).eq("id", weekId).maybeSingle();
+  if (error) throw error;
+  return data;
+}
+
+export async function updateWeekTargets(db: Db, userId: string, weekId: string, targets: WeekTargets, note: string) {
+  const { data: cur, error: e1 } = await db.from("study_weeks").select("targets").eq("user_id", userId).eq("id", weekId).single();
+  if (e1) throw e1;
+  const merged = { ...(cur.targets as Record<string, unknown>), ...targets };
+  const { error } = await db.from("study_weeks").update({ targets: asJson(merged), focus_notes: note }).eq("user_id", userId).eq("id", weekId);
+  if (error) throw error;
+}

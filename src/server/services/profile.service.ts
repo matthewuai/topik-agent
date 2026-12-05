@@ -30,3 +30,7 @@ export async function saveProfileForm(db: Db, userId: string, form: ProfileForm,
   });
   if (markOnboarded) await ensurePlan(db, userId, form.timezone);
 }
+
+export async function loadProfile(db: Db, userId: string) {
+  return getProfile(db, userId);
+}

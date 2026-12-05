@@ -36,6 +36,8 @@ export function taskHref(task: { id: string; skill: string; payload: unknown }):
       return p.mode === "weekly_recap" ? `/grammar?task=${task.id}` : `/grammar/next?task=${task.id}`;
     case "reading":
       return `/reading?task=${task.id}`;
+    case "writing":
+      return `/writing/new?task=${task.id}`;
     default:
       return `/study/${task.id}`;
   }

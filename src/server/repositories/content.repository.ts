@@ -92,3 +92,9 @@ export async function listPassageExercises(db: Db, passageId: string): Promise<P
   if (error) throw error;
   return data as PublicExercise[];
 }
+
+export async function getGrammarById(db: Db, id: string): Promise<GrammarPoint | null> {
+  const { data, error } = await db.from("grammar_points").select("*").eq("id", id).maybeSingle();
+  if (error) throw error;
+  return data;
+}

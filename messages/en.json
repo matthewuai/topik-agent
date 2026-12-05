@@ -23,7 +23,9 @@
     "signOut": "Sign out",
     "vocabulary": "Vocabulary",
     "grammar": "Grammar",
-    "reading": "Reading"
+    "reading": "Reading",
+    "writing": "Writing",
+    "ai": "AI inbox"
   },
   "login": {
     "title": "Sign in",
@@ -189,7 +191,10 @@
       "short": "Short form",
       "long": "Long form",
       "spoken": "Spoken"
-    }
+    },
+    "aiExplanation": "Extra explanation (AI)",
+    "aiGenerated": "AI-generated",
+    "askAi": "Ask AI to explain + make practice"
   },
   "reading": {
     "title": "Reading",
@@ -198,5 +203,110 @@
     "aiGenerated": "AI-generated",
     "source": "Source: {source}",
     "noQuestions": "No questions for this passage yet."
+  },
+  "ai": {
+    "title": "AI inbox",
+    "description": "AI tasks run on your Claude Pro plan: copy the prompt, paste it into claude.ai, then paste the JSON result back here.",
+    "pending": "Waiting for you",
+    "noPending": "Nothing waiting.",
+    "history": "History",
+    "noHistory": "No tasks yet.",
+    "start": "Start",
+    "topicPlaceholder": "Topic (optional), e.g. 가족",
+    "actions": {
+      "vocab": "Add 2–3 example sentences to words you're learning that have none.",
+      "reading": "Create a passage at your level with multiple-choice questions.",
+      "planner": "Use the last 7 days to adjust next week's targets (max ±20 %)."
+    },
+    "col": {
+      "task": "Task",
+      "status": "Status",
+      "prompt": "Prompt version",
+      "cost": "Cost"
+    },
+    "status": {
+      "queued": "Queued",
+      "running": "Running",
+      "awaiting_manual": "Waiting for your paste",
+      "succeeded": "Done",
+      "failed": "Failed",
+      "invalid_output": "Invalid output"
+    },
+    "tasks": {
+      "writing": {
+        "grade": "Grade writing"
+      },
+      "vocabulary": {
+        "enrich": "Enrich vocabulary examples"
+      },
+      "grammar": {
+        "explain": "Explain grammar"
+      },
+      "reading": {
+        "generate": "Generate a reading passage"
+      },
+      "planner": {
+        "adjust_week": "Adjust next week's plan"
+      }
+    },
+    "manualIntro": "Runs on your Claude Pro plan: no API cost.",
+    "step1": "Copy the prompt and paste it into a new chat on claude.ai",
+    "step2": "Paste Claude's whole reply here",
+    "showPrompt": "Show prompt",
+    "copyPrompt": "Copy prompt",
+    "copied": "Copied",
+    "openClaude": "Open claude.ai",
+    "pasteLabel": "JSON result from Claude",
+    "submit": "Check and save",
+    "checking": "Checking…",
+    "invalid": "The result is not valid, so nothing was saved. Copy the repair prompt below, send it to Claude in the same chat, and paste the new result.",
+    "invalidFinal": "Still invalid after the repair, so this task was cancelled. Start it again.",
+    "copyRepair": "Copy repair prompt",
+    "alreadyDone": "This task is complete.",
+    "open": "Open result",
+    "errors": {
+      "generic": "Something went wrong, try again.",
+      "nothing_to_enrich": "No words need examples (learn some new words first).",
+      "no_plan": "No study plan yet.",
+      "no_next_week": "No upcoming week to adjust.",
+      "not_found": "Not found.",
+      "invalid_input": "Invalid input."
+    }
+  },
+  "writing": {
+    "title": "Writing",
+    "description": "Your writing and AI-estimated scores.",
+    "new": "New writing",
+    "newDescription": "Copy a prompt from your book or sample paper, write, then grade it through Claude Pro.",
+    "empty": "No writing yet.",
+    "waiting": "Awaiting grade",
+    "type": "Item type",
+    "types": {
+      "writing_51_52": "Q51–52 (sentence completion)",
+      "writing_53": "Q53 (200–300 chars)",
+      "writing_54": "Q54 (600–700 chars)",
+      "writing_ibt_short": "IBT: short writing",
+      "writing_ibt_essay": "IBT: essay"
+    },
+    "prompt": "Prompt",
+    "promptHint": "Paste or type the prompt (Korean)",
+    "answer": "Answer",
+    "count": "{count} characters",
+    "countRange": "{count} characters (required {min}–{max})",
+    "submit": "Submit for grading",
+    "error": "Could not submit, try again.",
+    "yourAnswer": "Your answer",
+    "waitingLong": "Waiting for grading. Open the AI task to copy the prompt to Claude.",
+    "gradeNow": "Grade now",
+    "score": "Score: {score}/{max}",
+    "aiEstimate": "AI estimate · confidence {pct}%",
+    "rubric": {
+      "content": "Content",
+      "structure": "Structure",
+      "language": "Language"
+    },
+    "corrections": "Corrections",
+    "style": "Style",
+    "modelAnswer": "Model answer"
   }
 }

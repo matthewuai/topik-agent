@@ -9,6 +9,7 @@ import {
   listReadingPassages,
   searchVocabulary,
 } from "@/server/repositories/content.repository";
+import { listAiGrammarLessons } from "@/server/repositories/ai-content.repository";
 import { hasGrammarCard, listCardedGrammarIds } from "@/server/repositories/srs.repository";
 
 export const browseVocabulary = searchVocabulary;
@@ -28,8 +29,12 @@ export async function nextGrammarPoint(db: Db, userId: string) {
 export async function getGrammarLesson(db: Db, userId: string, slug: string) {
   const point = await getGrammarBySlug(db, slug);
   if (!point) return null;
-  const [exercises, learned] = await Promise.all([listGrammarExercises(db, point.id), hasGrammarCard(db, userId, point.id)]);
-  return { point, exercises, learned };
+  const [exercises, learned, aiLessons] = await Promise.all([
+    listGrammarExercises(db, point.id),
+    hasGrammarCard(db, userId, point.id),
+    listAiGrammarLessons(db, point.id),
+  ]);
+  return { point, exercises, learned, aiLessons };
 }
 
 export async function getReadingExercise(db: Db, id: string) {

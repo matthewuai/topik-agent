@@ -12,6 +12,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // prompt files are read at runtime by prompt-loader.ts; ship them with every server function
+  outputFileTracingIncludes: { "/**": ["./prompts/**/*.md"] },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

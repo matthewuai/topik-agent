@@ -23,7 +23,9 @@
     "signOut": "Đăng xuất",
     "vocabulary": "Từ vựng",
     "grammar": "Ngữ pháp",
-    "reading": "Đọc"
+    "reading": "Đọc",
+    "writing": "Viết",
+    "ai": "Hộp thư AI"
   },
   "login": {
     "title": "Đăng nhập",
@@ -189,7 +191,10 @@
       "short": "Dạng ngắn",
       "long": "Dạng dài",
       "spoken": "Văn nói"
-    }
+    },
+    "aiExplanation": "Giải thích thêm (AI)",
+    "aiGenerated": "Do AI tạo",
+    "askAi": "Nhờ AI giải thích + tạo bài luyện"
   },
   "reading": {
     "title": "Đọc hiểu",
@@ -198,5 +203,110 @@
     "aiGenerated": "Do AI tạo",
     "source": "Nguồn: {source}",
     "noQuestions": "Bài này chưa có câu hỏi."
+  },
+  "ai": {
+    "title": "Hộp thư AI",
+    "description": "Các tác vụ AI chạy bằng gói Claude Pro của bạn: sao chép câu lệnh, dán vào claude.ai, rồi dán kết quả JSON lại đây.",
+    "pending": "Đang chờ bạn",
+    "noPending": "Không có tác vụ nào đang chờ.",
+    "history": "Lịch sử",
+    "noHistory": "Chưa có tác vụ nào.",
+    "start": "Bắt đầu",
+    "topicPlaceholder": "Chủ đề (tuỳ chọn), ví dụ: 가족",
+    "actions": {
+      "vocab": "Thêm 2–3 câu ví dụ cho các từ bạn đang học mà chưa có ví dụ.",
+      "reading": "Tạo một bài đọc đúng trình độ của bạn kèm câu hỏi trắc nghiệm.",
+      "planner": "Dựa trên số liệu 7 ngày qua, điều chỉnh mục tiêu tuần tới (tối đa ±20 %)."
+    },
+    "col": {
+      "task": "Tác vụ",
+      "status": "Trạng thái",
+      "prompt": "Phiên bản câu lệnh",
+      "cost": "Chi phí"
+    },
+    "status": {
+      "queued": "Đang chờ",
+      "running": "Đang chạy",
+      "awaiting_manual": "Chờ bạn dán kết quả",
+      "succeeded": "Xong",
+      "failed": "Lỗi",
+      "invalid_output": "Kết quả không hợp lệ"
+    },
+    "tasks": {
+      "writing": {
+        "grade": "Chấm bài viết"
+      },
+      "vocabulary": {
+        "enrich": "Làm giàu ví dụ từ vựng"
+      },
+      "grammar": {
+        "explain": "Giải thích ngữ pháp"
+      },
+      "reading": {
+        "generate": "Tạo bài đọc luyện tập"
+      },
+      "planner": {
+        "adjust_week": "Điều chỉnh kế hoạch tuần tới"
+      }
+    },
+    "manualIntro": "Chạy bằng gói Claude Pro: không tốn phí API.",
+    "step1": "Sao chép câu lệnh và dán vào một cuộc trò chuyện mới trên claude.ai",
+    "step2": "Dán toàn bộ câu trả lời của Claude vào đây",
+    "showPrompt": "Xem câu lệnh",
+    "copyPrompt": "Sao chép câu lệnh",
+    "copied": "Đã sao chép",
+    "openClaude": "Mở claude.ai",
+    "pasteLabel": "Kết quả JSON từ Claude",
+    "submit": "Kiểm tra và lưu",
+    "checking": "Đang kiểm tra…",
+    "invalid": "Kết quả chưa hợp lệ nên chưa được lưu. Sao chép câu lệnh sửa lỗi bên dưới, gửi cho Claude trong cùng cuộc trò chuyện, rồi dán kết quả mới.",
+    "invalidFinal": "Kết quả vẫn không hợp lệ sau lần sửa nên đã bị huỷ. Hãy tạo lại tác vụ.",
+    "copyRepair": "Sao chép câu lệnh sửa lỗi",
+    "alreadyDone": "Tác vụ này đã hoàn tất.",
+    "open": "Mở kết quả",
+    "errors": {
+      "generic": "Có lỗi xảy ra, thử lại.",
+      "nothing_to_enrich": "Không có từ nào cần thêm ví dụ (hãy học thêm từ mới trước).",
+      "no_plan": "Chưa có kế hoạch học.",
+      "no_next_week": "Không còn tuần nào phía trước để điều chỉnh.",
+      "not_found": "Không tìm thấy nội dung.",
+      "invalid_input": "Dữ liệu đầu vào không hợp lệ."
+    }
+  },
+  "writing": {
+    "title": "Viết",
+    "description": "Bài viết của bạn và điểm do AI ước tính.",
+    "new": "Bài viết mới",
+    "newDescription": "Chép đề từ sách hoặc đề mẫu, viết bài, rồi gửi chấm qua Claude Pro.",
+    "empty": "Chưa có bài viết nào.",
+    "waiting": "Chờ chấm",
+    "type": "Dạng câu",
+    "types": {
+      "writing_51_52": "Câu 51–52 (điền câu)",
+      "writing_53": "Câu 53 (200–300 ký tự)",
+      "writing_54": "Câu 54 (600–700 ký tự)",
+      "writing_ibt_short": "IBT: viết ngắn",
+      "writing_ibt_essay": "IBT: bài luận"
+    },
+    "prompt": "Đề bài",
+    "promptHint": "Dán hoặc gõ đề bài (tiếng Hàn)",
+    "answer": "Bài làm",
+    "count": "{count} ký tự",
+    "countRange": "{count} ký tự (yêu cầu {min}–{max})",
+    "submit": "Gửi chấm",
+    "error": "Không gửi được, thử lại.",
+    "yourAnswer": "Bài làm của bạn",
+    "waitingLong": "Bài này đang chờ chấm. Mở tác vụ AI để sao chép câu lệnh sang Claude.",
+    "gradeNow": "Chấm ngay",
+    "score": "Điểm: {score}/{max}",
+    "aiEstimate": "Ước tính của AI · độ tin cậy {pct}%",
+    "rubric": {
+      "content": "Nội dung",
+      "structure": "Bố cục",
+      "language": "Ngôn ngữ"
+    },
+    "corrections": "Sửa lỗi",
+    "style": "Văn phong",
+    "modelAnswer": "Bài mẫu"
   }
 }
