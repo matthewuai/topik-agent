@@ -6,15 +6,99 @@
   "home": {
     "goalTitle": "Mục tiêu",
     "goalBody": "TOPIK IBT 300–340/600 (cấp 4), học bổng GKS diện Đại sứ quán, khoá 2028.",
-    "statusTitle": "Tiến độ xây dựng ứng dụng",
-    "statusBody": "Tuần 1 xong: khung dự án và cơ sở dữ liệu. Tuần 2: đăng nhập và trang Hôm nay.",
     "aiTitle": "Trợ lý AI",
-    "aiBody": "Dùng gói Claude Pro của bạn: ứng dụng tạo sẵn câu lệnh, bạn dán vào claude.ai rồi dán kết quả lại. Không tốn phí API."
+    "aiBody": "Dùng gói Claude Pro của bạn: ứng dụng tạo sẵn câu lệnh, bạn dán vào claude.ai rồi dán kết quả lại. Không tốn phí API.",
+    "start": "Bắt đầu học"
   },
   "common": {
     "empty": "Chưa có gì ở đây.",
     "error": "Đã có lỗi xảy ra.",
     "retry": "Thử lại",
     "loading": "Đang tải…"
+  },
+  "nav": {
+    "label": "Điều hướng chính",
+    "today": "Hôm nay",
+    "settings": "Cài đặt",
+    "signOut": "Đăng xuất"
+  },
+  "login": {
+    "title": "Đăng nhập",
+    "subtitle": "Nhập email, chúng tôi gửi cho bạn một đường link đăng nhập (không cần mật khẩu).",
+    "email": "Email",
+    "sendLink": "Gửi link đăng nhập",
+    "sending": "Đang gửi…",
+    "sentTitle": "Đã gửi! Kiểm tra hộp thư của bạn.",
+    "sentBody": "Mở link trong email trên cùng trình duyệt này để đăng nhập.",
+    "invalidEmail": "Email không hợp lệ.",
+    "sendFailed": "Không gửi được email. Vui lòng thử lại sau ít phút.",
+    "google": "Đăng nhập bằng Google",
+    "callbackError": "Link đăng nhập không hợp lệ hoặc đã hết hạn. Hãy gửi lại link mới."
+  },
+  "onboarding": {
+    "title": "Chào mừng! Thiết lập mục tiêu",
+    "description": "Vài thông tin để lập kế hoạch 36 tuần cho bạn. Bạn có thể sửa sau trong Cài đặt.",
+    "submit": "Bắt đầu"
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "description": "Mục tiêu, lịch học và ngôn ngữ giao diện.",
+    "save": "Lưu"
+  },
+  "profileForm": {
+    "displayName": "Tên hiển thị",
+    "uiLocale": "Ngôn ngữ giao diện",
+    "currentLevel": "Trình độ hiện tại",
+    "currentLevelHint": "Tự đánh giá; bài kiểm tra đầu vào sẽ có sau.",
+    "targetLevel": "Cấp độ mục tiêu",
+    "examFormat": "Hình thức thi",
+    "targetScore": "Điểm mục tiêu",
+    "targetScoreHint": "IBT: trên 600 (cấp 4 = 291–360). PBT: trên 300.",
+    "examDate": "Ngày thi dự kiến",
+    "gksIntake": "Đợt GKS",
+    "timezone": "Múi giờ",
+    "reminderTime": "Giờ nhắc học",
+    "dailyMinutes": "Số phút học mỗi ngày",
+    "saving": "Đang lưu…",
+    "saved": "Đã lưu.",
+    "invalid": "Vui lòng kiểm tra lại các ô được đánh dấu.",
+    "locale": {
+      "vi": "Tiếng Việt",
+      "en": "English"
+    },
+    "format": {
+      "ibt": "TOPIK IBT (trên máy tính)",
+      "pbt": "TOPIK PBT (trên giấy)"
+    },
+    "level": {
+      "topik1_1": "TOPIK I cấp 1 (mới bắt đầu)",
+      "topik1_2": "TOPIK I cấp 2",
+      "topik2_3": "TOPIK II cấp 3",
+      "topik2_4": "TOPIK II cấp 4",
+      "topik2_5": "TOPIK II cấp 5",
+      "topik2_6": "TOPIK II cấp 6"
+    }
+  },
+  "today": {
+    "title": "Hôm nay",
+    "emptyTitle": "Chưa có bài học cho hôm nay",
+    "emptyBody": "Kế hoạch học hằng ngày sẽ xuất hiện ở đây khi được tạo.",
+    "progress": "Đã học {done}/{planned} phút",
+    "progressLabel": "Tiến độ hôm nay",
+    "minutes": "{count} phút",
+    "status": {
+      "pending": "Chưa làm",
+      "in_progress": "Đang làm",
+      "done": "Xong",
+      "skipped": "Bỏ qua"
+    },
+    "skill": {
+      "vocabulary": "Từ vựng",
+      "grammar": "Ngữ pháp",
+      "listening": "Nghe",
+      "reading": "Đọc",
+      "writing": "Viết",
+      "review": "Ôn tập"
+    }
   }
 }
