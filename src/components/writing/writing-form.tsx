@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
@@ -26,7 +26,7 @@ export function WritingForm({ defaultType }: { defaultType: WType }) {
   const [answer, setAnswer] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
-  const started = useRef(Date.now());
+  const [startedAt] = useState(() => Date.now());
 
   async function submit() {
     setBusy(true);
@@ -34,7 +34,7 @@ export function WritingForm({ defaultType }: { defaultType: WType }) {
     const res = await fetch("/api/writing", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ questionType: type, prompt, answer, timeSpentSec: Math.round((Date.now() - started.current) / 1000) }),
+      body: JSON.stringify({ questionType: type, prompt, answer, timeSpentSec: Math.round((Date.now() - startedAt) / 1000) }),
     });
     if (res.ok) {
       const { runId } = (await res.json()) as { runId: string };

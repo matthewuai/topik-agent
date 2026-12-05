@@ -3,12 +3,14 @@ import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 import { publicEnv } from "@/lib/env";
 import type { Database } from "@/types/database";
+import { noStoreFetch } from "./fetch";
 
 // Default server client: acts as the signed-in user, so RLS applies.
 export async function createClient() {
   const env = publicEnv();
   const cookieStore = await cookies();
   return createServerClient<Database>(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
+    global: { fetch: noStoreFetch },
     cookies: {
       getAll: () => cookieStore.getAll(),
       setAll: (toSet) => {

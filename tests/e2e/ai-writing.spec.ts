@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { signInOnboarded } from "./helpers";
 
 const ANSWER = "요즘 사람들은 책을 잘 안 읽어요. 스마트폰을 많이 사용하기 때문이다.";

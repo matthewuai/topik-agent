@@ -95,7 +95,7 @@ topik-agent/
 │  │
 │  ├─ schemas/                   # shared Zod schemas (API DTOs) usable client+server
 │  ├─ types/database.ts          # generated: supabase gen types
-│  └─ middleware.ts
+│  └─ proxy.ts (Next 16 "proxy", was middleware.ts)
 │
 └─ tests/
    ├─ unit/        # vitest: domain + agents with mocked Claude

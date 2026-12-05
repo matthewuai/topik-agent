@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { promoteToAdmin, signInOnboarded, silentWav } from "./helpers";
 
 test("timed mock test: autosave, server grading, writing via AI inbox, analysis", async ({ page }) => {

@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { promoteToAdmin, signInOnboarded } from "./helpers";
 
 test("cron dispatch requires the shared secret and runs for onboarded learners", async ({ page, request }) => {
@@ -26,6 +26,13 @@ test("progress, notifications, export and GKS checklist", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Thông báo" })).toBeVisible();
 
   await page.goto("/settings");
+  // A registered push worker (scoped to /push/) must not interfere with server actions on app pages
+  await page.evaluate(async () => {
+    const reg = await navigator.serviceWorker.register("/sw.js", { scope: "/push/" });
+    for (let i = 0; i < 50 && !reg.active; i++) await new Promise((r) => setTimeout(r, 100));
+  });
+  await page.getByRole("button", { name: "Lưu" }).click();
+  await expect(page.getByText("Đã lưu.")).toBeVisible();
   const download = page.waitForEvent("download");
   await page.getByRole("link", { name: "Tải file JSON" }).click();
   const file = await (await download).path();

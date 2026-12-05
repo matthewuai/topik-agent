@@ -50,7 +50,7 @@ export function ExamRunner({
   const [saveState, setSaveState] = useState<"idle" | "saving" | "error" | "closed">("idle");
   const [submitting, setSubmitting] = useState(false);
   const timers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
-  const endAt = useRef(Date.now() + remainingSec * 1000);
+  const [endAt] = useState(() => Date.now() + remainingSec * 1000);
 
   const submit = useCallback(async () => {
     if (submitting) return;
@@ -62,7 +62,7 @@ export function ExamRunner({
 
   useEffect(() => {
     const id = setInterval(() => {
-      const s = Math.max(0, Math.round((endAt.current - Date.now()) / 1000));
+      const s = Math.max(0, Math.round((endAt - Date.now()) / 1000));
       setLeft(s);
       if (s === 0) {
         clearInterval(id);
@@ -70,7 +70,7 @@ export function ExamRunner({
       }
     }, 1000);
     return () => clearInterval(id);
-  }, [submit]);
+  }, [submit, endAt]);
 
   const save = useCallback(
     (itemId: string, response: ExamResponse, delay: number) => {

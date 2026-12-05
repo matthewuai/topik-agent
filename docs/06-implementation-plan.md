@@ -8,7 +8,7 @@
 | 3 | **Done (2026-12-05)** | FSRS-5 (in-house), rule-based plan + lazy daily tasks, vocabulary browse/learn/review (flip + typing), grammar lessons + practice, reading player with server grading, study timer/sessions. ADR-18. |
 | 4 | **Done (2026-12-05)** | Agent core (Zod → validate → one repair → persist), manual Claude Pro provider, AI inbox, writing editor (원고지) + grading, grammar explain, vocabulary enrich, reading generate, planner adjust. ADR-19. |
 | 5 | **Done (2026-12-05)** | Admin audio ingest (server SHA-256, rights verification), signed-URL player, listening pages, admin item editor (choice/insertion/ordering/drag-drop/writing), mock-test builder, timed attempt engine with server deadlines, scoring + scaling, results, Exam Agent. 8 new pgTAP checks. ADR-20. |
-| 6 | **Done (2026-12-05)** | pg_cron hourly dispatcher (Vault secrets) + daily Vercel cron backup, in-app notifications + Web Push, daily/weekly snapshots, Progress Agent (manual), progress dashboard, GKS timeline + checklist + admin facts, JSON export, e2e for cron/progress/GKS/export. ADR-21. Production setup: docs/09. |
+| 6 | **Done (2026-12-05)** | pg_cron hourly dispatcher (Vault secrets) + daily Vercel cron backup, in-app notifications + Web Push, daily/weekly snapshots, Progress Agent (manual), progress dashboard, GKS timeline + checklist + admin facts, JSON export, e2e for cron/progress/GKS/export. ADR-21, ADR-22 (Next 16 upgrade + production-only fixes). Production setup: docs/09. |
 
 Assumes ~15–20 dev hours/week with Claude Code. The 8 phases of the spec map onto 6 weeks; each week ends with a **milestone, a demo, and a docs update**. Nothing in week N+1 starts until week N's exit criteria pass.
 
