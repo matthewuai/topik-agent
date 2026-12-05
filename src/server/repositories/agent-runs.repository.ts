@@ -71,3 +71,9 @@ export async function monthCostUsd(db: Db, userId: string, sinceIso: string): Pr
   if (error) throw error;
   return data.reduce((a, r) => a + Number(r.cost_usd), 0);
 }
+
+export async function countPendingManualRuns(db: Db, userId: string): Promise<number> {
+  const { count, error } = await db.from("agent_runs").select("id", { count: "exact", head: true }).eq("user_id", userId).eq("status", "awaiting_manual");
+  if (error) throw error;
+  return count ?? 0;
+}

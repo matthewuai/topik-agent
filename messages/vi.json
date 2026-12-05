@@ -28,7 +28,10 @@
     "ai": "Hộp thư AI",
     "listening": "Nghe",
     "mockTests": "Thi thử",
-    "admin": "Quản trị nội dung"
+    "admin": "Quản trị nội dung",
+    "progress": "Tiến độ",
+    "gks": "GKS",
+    "notifications": "Thông báo"
   },
   "login": {
     "title": "Đăng nhập",
@@ -51,7 +54,26 @@
   "settings": {
     "title": "Cài đặt",
     "description": "Mục tiêu, lịch học và ngôn ngữ giao diện.",
-    "save": "Lưu"
+    "save": "Lưu",
+    "push": {
+      "title": "Thông báo đẩy",
+      "enable": "Bật thông báo",
+      "disable": "Tắt thông báo",
+      "state": {
+        "loading": "Đang kiểm tra…",
+        "unsupported": "Trình duyệt này không hỗ trợ thông báo đẩy. Trên iPhone, hãy thêm ứng dụng vào Màn hình chính trước.",
+        "unconfigured": "Thông báo đẩy chưa được cấu hình trên máy chủ. Thông báo vẫn hiện trong trang Thông báo.",
+        "denied": "Bạn đã chặn thông báo. Hãy cho phép lại trong cài đặt trình duyệt.",
+        "off": "Đang tắt trên thiết bị này.",
+        "on": "Đang bật trên thiết bị này.",
+        "error": "Có lỗi, hãy thử lại."
+      }
+    },
+    "export": {
+      "title": "Xuất dữ liệu",
+      "body": "Tải toàn bộ dữ liệu học của bạn (hồ sơ, kế hoạch, thẻ ôn, bài làm, bài viết, báo cáo) dưới dạng JSON.",
+      "download": "Tải file JSON"
+    }
   },
   "profileForm": {
     "displayName": "Tên hiển thị",
@@ -253,6 +275,9 @@
       },
       "exam": {
         "analyze_attempt": "Phân tích bài thi thử"
+      },
+      "progress": {
+        "weekly_report": "Báo cáo tuần"
       }
     },
     "manualIntro": "Chạy bằng gói Claude Pro: không tốn phí API.",
@@ -432,6 +457,69 @@
     "minutesWriting": "Phút phần Viết",
     "publish": "Xuất bản",
     "exercise": "Câu hỏi",
-    "addItem": "Thêm câu"
+    "addItem": "Thêm câu",
+    "gks": "Thông tin GKS",
+    "gksRules": "Mỗi mục bắt buộc có URL nguồn https. Chỉ mục đã xác minh mới hiện cho người học.",
+    "factDate": "Ngày",
+    "intake": "Kỳ tuyển",
+    "factBody": "Chi tiết",
+    "factVerified": "Tôi đã kiểm tra với nguồn chính thức (xuất bản ngay)",
+    "archive": "Lưu trữ"
+  },
+  "progress": {
+    "title": "Tiến độ",
+    "description": "Thời gian học, độ chính xác và báo cáo hằng tuần.",
+    "minutes7": "Phút học 7 ngày qua",
+    "ofTarget": "mục tiêu {target} phút",
+    "streak": "Chuỗi ngày học",
+    "days": "ngày liên tiếp",
+    "words": "Từ đã thuộc",
+    "grammarKnown": "{n} mẫu ngữ pháp",
+    "mock": "Điểm thi thử gần nhất",
+    "noMock": "chưa có bài thi thử",
+    "dailyTitle": "Phút học mỗi ngày (28 ngày)",
+    "minutesUnit": "phút",
+    "target": "Mục tiêu",
+    "date": "Ngày",
+    "showTable": "Xem dạng bảng",
+    "skillsTitle": "Theo kỹ năng (7 ngày)",
+    "skillsNote": "{reviews} lượt ôn thẻ · {done}/{total} nhiệm vụ hoàn thành",
+    "weeklyTitle": "Báo cáo tuần",
+    "noWeekly": "Báo cáo tuần đầu tiên sẽ được tạo vào tối Chủ nhật.",
+    "weekOf": "Tuần bắt đầu {date}",
+    "reportPending": "Số liệu đã lưu. Mở Hộp thư AI để tạo nhận xét bằng Claude Pro."
+  },
+  "notifications": {
+    "title": "Thông báo",
+    "description": "Nhắc học, thẻ cần ôn, báo cáo tuần và kết quả AI.",
+    "markAll": "Đánh dấu đã đọc hết",
+    "empty": "Chưa có thông báo nào.",
+    "unread": "Chưa đọc"
+  },
+  "gks": {
+    "title": "Hồ sơ GKS",
+    "description": "Mốc thời gian và yêu cầu GKS (diện Đại sứ quán, kỳ 2028), chỉ từ nguồn đã xác minh.",
+    "timeline": "Mốc thời gian & yêu cầu",
+    "noFacts": "Chưa có thông tin GKS đã xác minh",
+    "noFactsBody": "Thông tin chỉ hiện khi quản trị viên thêm kèm đường link nguồn chính thức.",
+    "kinds": {
+      "deadline": "Hạn chót",
+      "requirement": "Yêu cầu",
+      "document": "Giấy tờ",
+      "info": "Thông tin"
+    },
+    "inDays": "còn {n} ngày",
+    "source": "Nguồn",
+    "verified": "Xác minh {date}",
+    "addToChecklist": "Thêm vào danh sách",
+    "nextDeadline": "Hạn chót gần nhất",
+    "checklist": "Danh sách chuẩn bị ({done}/{total})",
+    "checklistEmpty": "Thêm việc cần chuẩn bị, hoặc thêm từ các mốc bên cạnh.",
+    "markDone": "Đánh dấu xong",
+    "markUndone": "Bỏ đánh dấu",
+    "remove": "Xoá",
+    "newItem": "Việc cần làm mới",
+    "add": "Thêm",
+    "disclaimer": "Luôn đối chiếu với thông báo chính thức của NIIED và Đại sứ quán Hàn Quốc trước khi nộp hồ sơ."
   }
 }

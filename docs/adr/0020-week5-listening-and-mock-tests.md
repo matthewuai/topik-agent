@@ -7,7 +7,7 @@ Date: 2026-12-05 · Status: accepted
    start as `draft`. "Verify and publish" re-hashes the stored file (mismatch ⇒ refuse), records `verified_by/at`
    and publishes; the DB constraint still rejects anything without `personal_use | licensed | public_domain`.
    Transcripts can be official or self-transcribed, never AI. No TTS, no editing, no scraping.
-2. **Playback** uses 10-minute signed URLs from `GET /api/audio/[id]/signed-url`, issued only for published audio.
+2. **Playback** uses 5-minute signed URLs from `GET /api/audio/[id]/signed-url`, issued only for published audio.
 3. **Item types**: `mcq`, `word_insertion`, `sentence_insertion` (choice), `ordering`, `drag_drop` (rendered as one
    select per slot: same answer format, keyboard-accessible) and writing items. Prompt/key shapes are Zod schemas in
    `schemas/exercise.ts`; the admin editor validates them (`exerciseProblems`) before insert.

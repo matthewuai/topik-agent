@@ -6,6 +6,8 @@ import { audioFormSchema, exerciseFormSchema, mockTestFormSchema } from "@/schem
 import { requireAdmin } from "@/server/auth";
 import { addMockItem, createExercise, createMockTest, exerciseProblems, publishMockTest } from "@/server/services/admin.service";
 import { publishAudio, registerAudio } from "@/server/services/listening.service";
+import { gksFactFormSchema } from "@/schemas/gks";
+import { archiveFact, createFact, verifyAndPublishFact } from "@/server/services/gks.service";
 
 export type AdminState = { status: "idle" | "ok" | "error"; message?: string };
 const strings = (fd: FormData) => Object.fromEntries([...fd.entries()].filter(([, v]) => typeof v === "string")) as Record<string, string>;
@@ -71,4 +73,28 @@ export async function publishMockTestAction(fd: FormData): Promise<void> {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return;
   await publishMockTest(db, id);
   revalidatePath(`/admin/mock-tests/${id}`);
+}
+
+export async function createGksFactAction(_p: AdminState, fd: FormData): Promise<AdminState> {
+  const { db } = await requireAdmin();
+  const parsed = gksFactFormSchema.safeParse(strings(fd));
+  if (!parsed.success) return { status: "error", message: parsed.error.issues.map((i) => i.path.join(".")).join(", ") };
+  try {
+    await createFact(db, parsed.data);
+  } catch (e) {
+    return { status: "error", message: (e as Error).message };
+  }
+  revalidatePath("/admin/gks");
+  revalidatePath("/gks");
+  return { status: "ok" };
+}
+
+export async function gksFactStatusAction(fd: FormData): Promise<void> {
+  const { db } = await requireAdmin();
+  const id = String(fd.get("id") ?? "");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return;
+  if (fd.get("op") === "publish") await verifyAndPublishFact(db, id);
+  else await archiveFact(db, id);
+  revalidatePath("/admin/gks");
+  revalidatePath("/gks");
 }

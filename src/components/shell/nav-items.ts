@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { BookOpen, CalendarCheck, ClipboardCheck, Headphones, Inbox, Languages, Layers, PenLine, Settings } from "lucide-react";
+import { Bell, BookOpen, CalendarCheck, ChartColumn, ClipboardCheck, GraduationCap, Headphones, Inbox, Languages, Layers, PenLine, Settings } from "lucide-react";
 
 export type NavItem = { href: string; key: string; icon: LucideIcon };
 
@@ -13,5 +13,8 @@ export const navItems: NavItem[] = [
   { href: "/writing", key: "writing", icon: PenLine },
   { href: "/mock-tests", key: "mockTests", icon: ClipboardCheck },
   { href: "/ai", key: "ai", icon: Inbox },
+  { href: "/progress", key: "progress", icon: ChartColumn },
+  { href: "/gks", key: "gks", icon: GraduationCap },
+  { href: "/notifications", key: "notifications", icon: Bell },
   { href: "/settings", key: "settings", icon: Settings },
 ];

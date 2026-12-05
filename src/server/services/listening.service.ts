@@ -5,7 +5,7 @@ import type { Db } from "@/server/supabase-types";
 import { downloadAudio, getAudio, insertAudio, listAudio, signAudioUrl, updateAudio, type AudioAsset } from "@/server/repositories/audio.repository";
 import { listAudioExercises } from "@/server/repositories/content.repository";
 
-const SIGNED_URL_SECONDS = 600;
+const SIGNED_URL_SECONDS = 300; // ≤ 5 min (docs/08 security checklist)
 
 export const listPublishedAudio = (db: Db) => listAudio(db, { publishedOnly: true });
 export const listAllAudio = (db: Db) => listAudio(db, { publishedOnly: false });

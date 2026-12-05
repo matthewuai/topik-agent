@@ -24,6 +24,8 @@ export async function doneHrefForRun(db: Db, userId: string, run: AgentRun): Pro
       return `/mock-tests/result/${String(input.attemptId)}`;
     case "planner.adjust_week":
       return "/today";
+    case "progress.weekly_report":
+      return "/progress";
     default:
       return "/ai";
   }

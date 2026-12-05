@@ -153,6 +153,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"gks_checklist": {
+                  Row: {
+                    "created_at": string,"done_at": string | null,"fact_id": string | null,"id": string,"title": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"done_at"?: string | null,"fact_id"?: string | null,"id"?: string,"title": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"done_at"?: string | null,"fact_id"?: string | null,"id"?: string,"title"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "gks_checklist_fact_id_fkey"
+      columns: ["fact_id"]
+isOneToOne: false
+      referencedRelation: "gks_facts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "gks_checklist_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"gks_facts": {
                   Row: {
                     "body_vi": string | null,"created_at": string,"fact_date": string | null,"id": string,"intake": string,"kind": string,"source_url": string,"status": Database["public"]['Enums']["content_status"],"title_vi": string,"updated_at": string,"verified_at": string | null
@@ -735,7 +761,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "is_admin":
+            "dispatch_cron":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"is_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            }
           }

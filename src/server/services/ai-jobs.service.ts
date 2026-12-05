@@ -4,6 +4,7 @@ import { completeManualRun } from "@/server/agents/core/run-agent";
 import type { ExamAnalyzeOutput } from "@/server/agents/exam/agent";
 import type { GrammarExplainOutput } from "@/server/agents/grammar/agent";
 import type { PlannerAdjustOutput } from "@/server/agents/planner/agent";
+import type { ProgressWeeklyOutput } from "@/server/agents/progress/agent";
 import type { ReadingGenerateOutput } from "@/server/agents/reading/agent";
 import { agentFor } from "@/server/agents/registry";
 import type { VocabEnrichOutput } from "@/server/agents/vocabulary/agent";
@@ -20,6 +21,7 @@ import { getSubmissionByRun, insertFeedback, updateSubmission } from "@/server/r
 import { updateWeekTargets } from "@/server/repositories/plan.repository";
 import { updateAttempt } from "@/server/repositories/mock.repository";
 import { applyWritingScore } from "@/server/services/mock.service";
+import { setSnapshotSummary } from "@/server/repositories/progress.repository";
 
 type Level = "topik1_1" | "topik1_2" | "topik2_3" | "topik2_4" | "topik2_5" | "topik2_6";
 
@@ -92,6 +94,12 @@ async function persist(db: Db, userId: string, run: AgentRun, data: unknown): Pr
     case "exam.analyze_attempt": {
       const out = data as ExamAnalyzeOutput;
       await updateAttempt(admin, userId, String(input.attemptId), { analysis: out });
+      return;
+    }
+    case "progress.weekly_report": {
+      const out = data as ProgressWeeklyOutput;
+      const lines = [out.summary_vi, ...out.wins_vi.map((w) => `✓ ${w}`), ...out.focus.map((f) => `→ ${f.skill}: ${f.advice_vi}`)];
+      await setSnapshotSummary(admin, userId, "week", String(input.weekStart), lines.join("\n"), run.id);
       return;
     }
     default:

@@ -43,3 +43,10 @@ export async function upsertActiveGoal(
   if (error) throw error;
   return data;
 }
+
+/** Service-role only (cron): every learner who finished onboarding. */
+export async function listOnboardedProfiles(admin: Db): Promise<Profile[]> {
+  const { data, error } = await admin.from("profiles").select("*").not("onboarded_at", "is", null).limit(1000);
+  if (error) throw error;
+  return data;
+}

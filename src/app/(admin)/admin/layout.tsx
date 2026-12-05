@@ -9,6 +9,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     ["/admin/audio", t("audio")],
     ["/admin/exercises", t("exercises")],
     ["/admin/mock-tests", t("mockTests")],
+    ["/admin/gks", t("gks")],
   ] as const;
   return (
     <div className="mx-auto max-w-5xl px-4 py-6">

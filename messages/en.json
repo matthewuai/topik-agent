@@ -28,7 +28,10 @@
     "ai": "AI inbox",
     "listening": "Listening",
     "mockTests": "Mock tests",
-    "admin": "Content admin"
+    "admin": "Content admin",
+    "progress": "Progress",
+    "gks": "GKS",
+    "notifications": "Notifications"
   },
   "login": {
     "title": "Sign in",
@@ -51,7 +54,26 @@
   "settings": {
     "title": "Settings",
     "description": "Goal, study schedule and interface language.",
-    "save": "Save"
+    "save": "Save",
+    "push": {
+      "title": "Push notifications",
+      "enable": "Turn on",
+      "disable": "Turn off",
+      "state": {
+        "loading": "Checking…",
+        "unsupported": "This browser doesn't support push. On iPhone, add the app to the Home Screen first.",
+        "unconfigured": "Push isn't configured on the server yet. Notifications still appear on the Notifications page.",
+        "denied": "Notifications are blocked. Allow them again in your browser settings.",
+        "off": "Off on this device.",
+        "on": "On for this device.",
+        "error": "Something went wrong, try again."
+      }
+    },
+    "export": {
+      "title": "Export data",
+      "body": "Download all your study data (profile, plan, cards, attempts, writing, reports) as JSON.",
+      "download": "Download JSON"
+    }
   },
   "profileForm": {
     "displayName": "Display name",
@@ -253,6 +275,9 @@
       },
       "exam": {
         "analyze_attempt": "Analyse mock test"
+      },
+      "progress": {
+        "weekly_report": "Weekly report"
       }
     },
     "manualIntro": "Runs on your Claude Pro plan: no API cost.",
@@ -432,6 +457,69 @@
     "minutesWriting": "Writing minutes",
     "publish": "Publish",
     "exercise": "Item",
-    "addItem": "Add item"
+    "addItem": "Add item",
+    "gks": "GKS facts",
+    "gksRules": "Every item needs an https source URL. Only verified items are shown to learners.",
+    "factDate": "Date",
+    "intake": "Intake",
+    "factBody": "Details",
+    "factVerified": "I checked this against the official source (publish now)",
+    "archive": "Archive"
+  },
+  "progress": {
+    "title": "Progress",
+    "description": "Study time, accuracy and weekly reports.",
+    "minutes7": "Minutes, last 7 days",
+    "ofTarget": "target {target} min",
+    "streak": "Study streak",
+    "days": "days in a row",
+    "words": "Words known",
+    "grammarKnown": "{n} grammar points",
+    "mock": "Latest mock score",
+    "noMock": "no mock test yet",
+    "dailyTitle": "Minutes per day (28 days)",
+    "minutesUnit": "min",
+    "target": "Target",
+    "date": "Date",
+    "showTable": "Show as table",
+    "skillsTitle": "By skill (7 days)",
+    "skillsNote": "{reviews} card reviews · {done}/{total} tasks done",
+    "weeklyTitle": "Weekly reports",
+    "noWeekly": "The first weekly report is created on Sunday evening.",
+    "weekOf": "Week of {date}",
+    "reportPending": "Numbers saved. Open the AI inbox to write the review with Claude Pro."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "description": "Study reminders, due cards, weekly reports and AI results.",
+    "markAll": "Mark all as read",
+    "empty": "No notifications yet.",
+    "unread": "Unread"
+  },
+  "gks": {
+    "title": "GKS application",
+    "description": "GKS (Embassy track, 2028 intake) dates and requirements, from verified sources only.",
+    "timeline": "Timeline & requirements",
+    "noFacts": "No verified GKS information yet",
+    "noFactsBody": "Items appear only once an admin adds them with an official source link.",
+    "kinds": {
+      "deadline": "Deadline",
+      "requirement": "Requirement",
+      "document": "Document",
+      "info": "Info"
+    },
+    "inDays": "{n} days left",
+    "source": "Source",
+    "verified": "Verified {date}",
+    "addToChecklist": "Add to checklist",
+    "nextDeadline": "Next deadline",
+    "checklist": "Preparation checklist ({done}/{total})",
+    "checklistEmpty": "Add things to prepare, or add them from the timeline.",
+    "markDone": "Mark done",
+    "markUndone": "Mark not done",
+    "remove": "Remove",
+    "newItem": "New to-do",
+    "add": "Add",
+    "disclaimer": "Always check the official NIIED and Korean Embassy announcements before applying."
   }
 }
