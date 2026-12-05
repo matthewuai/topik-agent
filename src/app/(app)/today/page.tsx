@@ -4,11 +4,11 @@ import { PageHeader } from "@/components/common/page-header";
 import { TaskCard } from "@/components/study/task-card";
 import { Progress } from "@/components/ui/progress";
 import { requireOnboardedUser } from "@/server/auth";
-import { getToday } from "@/server/services/today.service";
+import { getToday, taskHref } from "@/server/services/today.service";
 
 export default async function TodayPage() {
   const { db, user, profile } = await requireOnboardedUser();
-  const today = await getToday(db, user.id, profile.timezone);
+  const today = await getToday(db, user.id, profile.timezone, profile.daily_minutes);
   const t = await getTranslations("today");
   const format = await getFormatter();
   const pct = today.plannedMinutes ? Math.round((today.doneMinutes / today.plannedMinutes) * 100) : 0;
@@ -30,7 +30,7 @@ export default async function TodayPage() {
             <Progress value={pct} aria-label={t("progressLabel")} />
           </div>
           {today.tasks.map((task) => (
-            <TaskCard key={task.id} task={task} />
+            <TaskCard key={task.id} task={task} href={taskHref(task)} />
           ))}
         </div>
       )}

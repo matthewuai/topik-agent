@@ -20,7 +20,10 @@
     "label": "Main navigation",
     "today": "Today",
     "settings": "Settings",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "vocabulary": "Vocabulary",
+    "grammar": "Grammar",
+    "reading": "Reading"
   },
   "login": {
     "title": "Sign in",
@@ -100,5 +103,100 @@
       "writing": "Writing",
       "review": "Review"
     }
+  },
+  "study": {
+    "elapsed": "Study time",
+    "finish": "Finish",
+    "finishTask": "Complete task",
+    "hint": {
+      "listeningExternal": "No licensed audio in the library yet. Listen to official TOPIK papers or materials you're allowed to use (e.g. sample papers from topik.go.kr), then press Complete.",
+      "writing": "Write a paragraph for a prompt from your book or sample paper. AI writing feedback arrives in week 4.",
+      "listening": "Listen to a library item, then press Complete."
+    }
+  },
+  "exercise": {
+    "question": "Question {n}",
+    "check": "Check",
+    "correct": "Correct!",
+    "incorrect": "Not quite.",
+    "error": "Could not grade, try again."
+  },
+  "review": {
+    "title": "Review",
+    "description": "Cards due today (FSRS).",
+    "emptyTitle": "No cards due",
+    "emptyBody": "Learn new words or come back later.",
+    "progress": "Card {current}/{total}",
+    "mode": "Mode",
+    "modes": {
+      "recognition": "Flip",
+      "typing": "Type"
+    },
+    "show": "Show meaning",
+    "check": "Check",
+    "typeKorean": "Type the Korean word",
+    "rating": {
+      "1": "Again",
+      "2": "Hard",
+      "3": "Good",
+      "4": "Easy"
+    },
+    "finished": "Done! You reviewed {count} cards.",
+    "error": "Could not save, try again."
+  },
+  "learn": {
+    "title": "Today's new words",
+    "description": "{count} new words. Read each aloud, then add them to review.",
+    "addToReview": "Learned: add {count} words to review",
+    "emptyTitle": "You've learned every word at this level",
+    "emptyBody": "Raise your current level in Settings to unlock more.",
+    "error": "Could not save, try again."
+  },
+  "vocabulary": {
+    "title": "Vocabulary",
+    "count": "{total} words",
+    "learnNew": "Learn new words",
+    "review": "Review",
+    "search": "Search word or meaning",
+    "level": "Level",
+    "allLevels": "All levels",
+    "filter": "Filter",
+    "empty": "No words found.",
+    "pagination": "Pagination",
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "grammar": {
+    "title": "Grammar",
+    "learnedCount": "{learned}/{total} grammar points learned",
+    "empty": "No grammar points yet.",
+    "learned": "Learned",
+    "form": "Form",
+    "examples": "Examples",
+    "commonErrors": "Common mistakes",
+    "practice": "Practice",
+    "addToReview": "Add to review",
+    "inReview": "In your review deck",
+    "rule": {
+      "noun": "Noun",
+      "verb_stem": "Verb stem",
+      "stem": "Stem",
+      "after_consonant": "After a consonant",
+      "after_vowel": "After a vowel",
+      "ㅏ_ㅗ": "Stem with ㅏ/ㅗ",
+      "other": "Other stems",
+      "하다": "하다 verbs",
+      "short": "Short form",
+      "long": "Long form",
+      "spoken": "Spoken"
+    }
+  },
+  "reading": {
+    "title": "Reading",
+    "description": "Read and answer. Scored automatically.",
+    "empty": "No reading passages yet.",
+    "aiGenerated": "AI-generated",
+    "source": "Source: {source}",
+    "noQuestions": "No questions for this passage yet."
   }
 }

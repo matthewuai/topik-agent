@@ -20,3 +20,10 @@ export function serverEnv(): ServerEnv {
     VAPID_PRIVATE_KEY: process.env.VAPID_PRIVATE_KEY || undefined,
   });
 }
+
+/** Only what the service-role client needs, so grading works before cron secrets exist. */
+export function adminEnv(): Pick<ServerEnv, "SUPABASE_SERVICE_ROLE_KEY"> {
+  return serverSchema.pick({ SUPABASE_SERVICE_ROLE_KEY: true }).parse({
+    SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
+  });
+}

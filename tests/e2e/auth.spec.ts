@@ -6,7 +6,7 @@ test("signed-out visitors are sent to login", async ({ page }) => {
   await expect(page).toHaveURL(/\/login\?next=%2Ftoday/);
 });
 
-test("sign up → onboard → empty Today → settings → sign out", async ({ page }) => {
+test("sign up → onboard → Today → settings → sign out", async ({ page }) => {
   await signIn(page, uniqueEmail("auth"));
   await expect(page).toHaveURL(/\/onboarding/);
 

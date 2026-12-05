@@ -1,6 +1,7 @@
 import "server-only";
 import type { ProfileForm } from "@/schemas/profile";
 import type { Db } from "@/server/supabase-types";
+import { ensurePlan } from "@/server/services/plan.service";
 import { getActiveGoal, getProfile, updateProfile, upsertActiveGoal } from "@/server/repositories/profile.repository";
 
 export async function loadProfileWithGoal(db: Db, userId: string) {
@@ -27,4 +28,5 @@ export async function saveProfileForm(db: Db, userId: string, form: ProfileForm,
     exam_format: form.examFormat,
     ...(markOnboarded ? { onboarded_at: new Date().toISOString() } : {}),
   });
+  if (markOnboarded) await ensurePlan(db, userId, form.timezone);
 }

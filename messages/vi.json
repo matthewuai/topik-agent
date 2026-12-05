@@ -20,7 +20,10 @@
     "label": "Điều hướng chính",
     "today": "Hôm nay",
     "settings": "Cài đặt",
-    "signOut": "Đăng xuất"
+    "signOut": "Đăng xuất",
+    "vocabulary": "Từ vựng",
+    "grammar": "Ngữ pháp",
+    "reading": "Đọc"
   },
   "login": {
     "title": "Đăng nhập",
@@ -100,5 +103,100 @@
       "writing": "Viết",
       "review": "Ôn tập"
     }
+  },
+  "study": {
+    "elapsed": "Thời gian học",
+    "finish": "Kết thúc",
+    "finishTask": "Hoàn thành nhiệm vụ",
+    "hint": {
+      "listeningExternal": "Chưa có audio được cấp phép trong thư viện. Hãy nghe đề TOPIK chính thức hoặc tài liệu bạn có quyền sử dụng (ví dụ đề mẫu từ topik.go.kr), rồi bấm Hoàn thành.",
+      "writing": "Viết một đoạn theo đề trong sách/đề mẫu của bạn. Trình chấm bài viết bằng AI sẽ có từ tuần 4.",
+      "listening": "Nghe bài trong thư viện rồi bấm Hoàn thành."
+    }
+  },
+  "exercise": {
+    "question": "Câu {n}",
+    "check": "Kiểm tra",
+    "correct": "Đúng!",
+    "incorrect": "Chưa đúng.",
+    "error": "Không chấm được, thử lại."
+  },
+  "review": {
+    "title": "Ôn tập",
+    "description": "Thẻ đến hạn theo thuật toán FSRS.",
+    "emptyTitle": "Không có thẻ nào đến hạn",
+    "emptyBody": "Học thêm từ mới hoặc quay lại sau.",
+    "progress": "Thẻ {current}/{total}",
+    "mode": "Chế độ",
+    "modes": {
+      "recognition": "Lật thẻ",
+      "typing": "Gõ từ"
+    },
+    "show": "Hiện nghĩa",
+    "check": "Kiểm tra",
+    "typeKorean": "Gõ từ tiếng Hàn",
+    "rating": {
+      "1": "Quên",
+      "2": "Khó",
+      "3": "Nhớ",
+      "4": "Dễ"
+    },
+    "finished": "Xong! Bạn đã ôn {count} thẻ.",
+    "error": "Không lưu được, thử lại."
+  },
+  "learn": {
+    "title": "Từ mới hôm nay",
+    "description": "{count} từ mới. Đọc to từng từ, rồi thêm vào bộ ôn tập.",
+    "addToReview": "Đã học, thêm {count} từ vào ôn tập",
+    "emptyTitle": "Bạn đã học hết từ ở cấp độ này",
+    "emptyBody": "Tăng cấp độ hiện tại trong Cài đặt để mở thêm từ.",
+    "error": "Không lưu được, thử lại."
+  },
+  "vocabulary": {
+    "title": "Từ vựng",
+    "count": "{total} từ",
+    "learnNew": "Học từ mới",
+    "review": "Ôn tập",
+    "search": "Tìm từ hoặc nghĩa",
+    "level": "Cấp độ",
+    "allLevels": "Mọi cấp độ",
+    "filter": "Lọc",
+    "empty": "Không tìm thấy từ nào.",
+    "pagination": "Phân trang",
+    "prev": "Trước",
+    "next": "Sau"
+  },
+  "grammar": {
+    "title": "Ngữ pháp",
+    "learnedCount": "Đã học {learned}/{total} điểm ngữ pháp",
+    "empty": "Chưa có điểm ngữ pháp.",
+    "learned": "Đã học",
+    "form": "Cách chia",
+    "examples": "Ví dụ",
+    "commonErrors": "Lỗi thường gặp",
+    "practice": "Luyện tập",
+    "addToReview": "Thêm vào ôn tập",
+    "inReview": "Đã có trong bộ ôn tập",
+    "rule": {
+      "noun": "Danh từ",
+      "verb_stem": "Gốc động từ",
+      "stem": "Gốc từ",
+      "after_consonant": "Sau phụ âm",
+      "after_vowel": "Sau nguyên âm",
+      "ㅏ_ㅗ": "Gốc có ㅏ/ㅗ",
+      "other": "Trường hợp khác",
+      "하다": "Động từ 하다",
+      "short": "Dạng ngắn",
+      "long": "Dạng dài",
+      "spoken": "Văn nói"
+    }
+  },
+  "reading": {
+    "title": "Đọc hiểu",
+    "description": "Đọc bài và trả lời câu hỏi. Điểm được chấm tự động.",
+    "empty": "Chưa có bài đọc.",
+    "aiGenerated": "Do AI tạo",
+    "source": "Nguồn: {source}",
+    "noQuestions": "Bài này chưa có câu hỏi."
   }
 }
