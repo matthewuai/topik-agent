@@ -15,7 +15,7 @@ export function AppNav({ variant }: { variant: "sidebar" | "bottom" }) {
       className={cn(
         variant === "sidebar"
           ? "hidden flex-col gap-1 md:flex"
-          : "fixed inset-x-0 bottom-0 z-20 flex justify-around border-t bg-background/95 py-1 backdrop-blur md:hidden",
+          : "fixed inset-x-0 bottom-0 z-20 flex gap-1 overflow-x-auto border-t bg-background/95 px-1 py-1 backdrop-blur md:hidden",
       )}
     >
       {navItems.map(({ href, key, icon: Icon }) => {
@@ -27,7 +27,7 @@ export function AppNav({ variant }: { variant: "sidebar" | "bottom" }) {
             aria-current={active ? "page" : undefined}
             className={cn(
               "flex items-center gap-2 rounded-md text-sm transition-colors",
-              variant === "sidebar" ? "px-3 py-2" : "flex-col gap-0.5 px-2 py-1 text-[11px]",
+              variant === "sidebar" ? "px-3 py-2" : "shrink-0 flex-col gap-0.5 px-2 py-1 text-[11px]",
               active ? "bg-accent font-medium text-accent-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >

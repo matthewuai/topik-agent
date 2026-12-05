@@ -7,7 +7,8 @@
 | 2 | **Done (2026-12-05)** | Magic-link auth (+ Google behind a flag), route protection, onboarding, app shell (sidebar + mobile bottom nav), Today page, Settings, PWA manifest, Playwright e2e in CI. ADR-17. |
 | 3 | **Done (2026-12-05)** | FSRS-5 (in-house), rule-based plan + lazy daily tasks, vocabulary browse/learn/review (flip + typing), grammar lessons + practice, reading player with server grading, study timer/sessions. ADR-18. |
 | 4 | **Done (2026-12-05)** | Agent core (Zod → validate → one repair → persist), manual Claude Pro provider, AI inbox, writing editor (원고지) + grading, grammar explain, vocabulary enrich, reading generate, planner adjust. ADR-19. |
-| 5–6 | Not started | |
+| 5 | **Done (2026-12-05)** | Admin audio ingest (server SHA-256, rights verification), signed-URL player, listening pages, admin item editor (choice/insertion/ordering/drag-drop/writing), mock-test builder, timed attempt engine with server deadlines, scoring + scaling, results, Exam Agent. 8 new pgTAP checks. ADR-20. |
+| 6 | Not started | |
 
 Assumes ~15–20 dev hours/week with Claude Code. The 8 phases of the spec map onto 6 weeks; each week ends with a **milestone, a demo, and a docs update**. Nothing in week N+1 starts until week N's exit criteria pass.
 

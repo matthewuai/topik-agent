@@ -16,6 +16,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <AppNav variant="sidebar" />
         <div className="mt-auto flex flex-col gap-2 text-sm text-muted-foreground">
           <span className="truncate">{profile.display_name}</span>
+          {profile.role === "admin" ? (
+            <Link href="/admin" className="hover:text-foreground">
+              {t("nav.admin")}
+            </Link>
+          ) : null}
           <form action="/auth/signout" method="post">
             <Button type="submit" variant="ghost" size="sm" className="px-0">
               {t("nav.signOut")}

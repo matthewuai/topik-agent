@@ -4,7 +4,7 @@ import { MAX_SCORE, countChars } from "@/server/domain/char-count";
 import type { Db } from "@/server/supabase-types";
 import type { Profile } from "@/server/repositories/profile.repository";
 import { getFeedback, getSubmission, insertSubmission, listSubmissions, updateSubmission } from "@/server/repositories/writing.repository";
-import { startJob } from "@/server/services/ai-jobs.service";
+import { startJob } from "@/server/services/ai-start.service";
 
 type WritingType = keyof typeof MAX_SCORE;
 

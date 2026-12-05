@@ -9,7 +9,7 @@ import type { Profile } from "@/server/repositories/profile.repository";
 import { listSessionsSince } from "@/server/repositories/sessions.repository";
 import { listCardedGrammarIds, listCardedVocabularyIds } from "@/server/repositories/srs.repository";
 import { listTasksBetween, listAttemptsSince, countReviewsSince } from "@/server/repositories/stats.repository";
-import { startJob } from "@/server/services/ai-jobs.service";
+import { startJob } from "@/server/services/ai-start.service";
 
 export type RequestResult = { ok: true; runId: string } | { ok: false; reason: string };
 

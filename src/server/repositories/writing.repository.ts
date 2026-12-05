@@ -19,7 +19,7 @@ export async function insertSubmission(
 }
 
 /** Server-only fields (status, agent_run_id): service-role client. */
-export async function updateSubmission(admin: Db, userId: string, id: string, patch: Partial<Pick<WritingSubmission, "status" | "agent_run_id">>) {
+export async function updateSubmission(admin: Db, userId: string, id: string, patch: Partial<Pick<WritingSubmission, "status" | "agent_run_id" | "test_attempt_id" | "exercise_id">>) {
   const { error } = await admin.from("writing_submissions").update(patch).eq("user_id", userId).eq("id", id);
   if (error) throw error;
 }

@@ -1,10 +1,11 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { completeManualRun, startAgentRun } from "@/server/agents/core/run-agent";
+import { completeManualRun } from "@/server/agents/core/run-agent";
+import type { ExamAnalyzeOutput } from "@/server/agents/exam/agent";
 import type { GrammarExplainOutput } from "@/server/agents/grammar/agent";
 import type { PlannerAdjustOutput } from "@/server/agents/planner/agent";
 import type { ReadingGenerateOutput } from "@/server/agents/reading/agent";
-import { agentFor, AGENTS, type AgentKey } from "@/server/agents/registry";
+import { agentFor } from "@/server/agents/registry";
 import type { VocabEnrichOutput } from "@/server/agents/vocabulary/agent";
 import type { WritingGradeOutput } from "@/server/agents/writing/agent";
 import type { Db } from "@/server/supabase-types";
@@ -17,13 +18,11 @@ import {
 import { getRun, listRuns, type AgentRun } from "@/server/repositories/agent-runs.repository";
 import { getSubmissionByRun, insertFeedback, updateSubmission } from "@/server/repositories/writing.repository";
 import { updateWeekTargets } from "@/server/repositories/plan.repository";
+import { updateAttempt } from "@/server/repositories/mock.repository";
+import { applyWritingScore } from "@/server/services/mock.service";
 
 type Level = "topik1_1" | "topik1_2" | "topik2_3" | "topik2_4" | "topik2_5" | "topik2_6";
 
-/** Starts a manual run (prompt goes to the AI inbox). */
-export async function startJob(userId: string, key: AgentKey, input: unknown, idempotencyKey?: string) {
-  return startAgentRun(AGENTS[key], input, { userId, idempotencyKey });
-}
 
 /** Persists validated output. Called only after Zod + validate() pass. */
 async function persist(db: Db, userId: string, run: AgentRun, data: unknown): Promise<void> {
@@ -46,6 +45,8 @@ async function persist(db: Db, userId: string, run: AgentRun, data: unknown): Pr
         agent_run_id: run.id,
       });
       await updateSubmission(admin, userId, sub.id, { status: "succeeded" });
+      const snap = sub.prompt_snapshot as { itemId?: string };
+      if (sub.test_attempt_id && snap.itemId) await applyWritingScore(db, userId, sub.test_attempt_id, snap.itemId, out.score);
       return;
     }
     case "vocabulary.enrich": {
@@ -88,6 +89,11 @@ async function persist(db: Db, userId: string, run: AgentRun, data: unknown): Pr
       await updateWeekTargets(db, userId, String(input.weekId), out.targets, out.rationale_vi);
       return;
     }
+    case "exam.analyze_attempt": {
+      const out = data as ExamAnalyzeOutput;
+      await updateAttempt(admin, userId, String(input.attemptId), { analysis: out });
+      return;
+    }
     default:
       throw new Error(`no persist handler for ${run.agent}.${run.task}`);
   }
@@ -110,3 +116,5 @@ export async function listInbox(db: Db, userId: string) {
 }
 
 export { getRun };
+
+export { startJob } from "./ai-start.service";

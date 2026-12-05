@@ -1,5 +1,6 @@
 import "server-only";
 import type { Db, Tables } from "@/server/supabase-types";
+import type { Database } from "@/types/database";
 
 export type Vocabulary = Tables<"vocabulary">;
 export type GrammarPoint = Tables<"grammar_points">;
@@ -95,6 +96,33 @@ export async function listPassageExercises(db: Db, passageId: string): Promise<P
 
 export async function getGrammarById(db: Db, id: string): Promise<GrammarPoint | null> {
   const { data, error } = await db.from("grammar_points").select("*").eq("id", id).maybeSingle();
+  if (error) throw error;
+  return data;
+}
+
+export async function listAudioExercises(db: Db, audioId: string): Promise<PublicExercise[]> {
+  const { data, error } = await db.from("exercises").select(EXERCISE_COLUMNS).eq("audio_id", audioId).order("topik_question_no").order("created_at");
+  if (error) throw error;
+  return data as PublicExercise[];
+}
+
+export async function listExercisesForAdmin(db: Db, skill?: string) {
+  let q = db.from("exercises").select(EXERCISE_COLUMNS + ", status");
+  if (skill) q = q.eq("skill", skill as PublicExercise["skill"]);
+  const { data, error } = await q.is("owner_id", null).order("created_at", { ascending: false }).limit(300);
+  if (error) throw error;
+  return data as unknown as (PublicExercise & { status: string })[];
+}
+
+export async function insertExercise(db: Db, row: Database["public"]["Tables"]["exercises"]["Insert"]) {
+  const { data, error } = await db.from("exercises").insert(row).select("id").single();
+  if (error) throw error;
+  return data.id as string;
+}
+
+export async function getPassagesByIds(db: Db, ids: string[]): Promise<ReadingPassage[]> {
+  if (ids.length === 0) return [];
+  const { data, error } = await db.from("reading_passages").select("*").in("id", ids);
   if (error) throw error;
   return data;
 }

@@ -20,6 +20,8 @@ export async function doneHrefForRun(db: Db, userId: string, run: AgentRun): Pro
       return "/reading";
     case "vocabulary.enrich":
       return "/vocabulary";
+    case "exam.analyze_attempt":
+      return `/mock-tests/result/${String(input.attemptId)}`;
     case "planner.adjust_week":
       return "/today";
     default:
