@@ -6,15 +6,99 @@
   "home": {
     "goalTitle": "Goal",
     "goalBody": "TOPIK IBT 300–340/600 (level 4), GKS scholarship via the Embassy track, 2028 intake.",
-    "statusTitle": "Build progress",
-    "statusBody": "Week 1 done: project scaffold and database. Week 2: sign-in and the Today page.",
     "aiTitle": "AI assistant",
-    "aiBody": "Uses your Claude Pro plan: the app prepares a prompt, you paste it into claude.ai and paste the result back. No API cost."
+    "aiBody": "Uses your Claude Pro plan: the app prepares a prompt, you paste it into claude.ai and paste the result back. No API cost.",
+    "start": "Start studying"
   },
   "common": {
     "empty": "Nothing here yet.",
     "error": "Something went wrong.",
     "retry": "Try again",
     "loading": "Loading…"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "today": "Today",
+    "settings": "Settings",
+    "signOut": "Sign out"
+  },
+  "login": {
+    "title": "Sign in",
+    "subtitle": "Enter your email and we'll send you a sign-in link (no password).",
+    "email": "Email",
+    "sendLink": "Send sign-in link",
+    "sending": "Sending…",
+    "sentTitle": "Sent! Check your inbox.",
+    "sentBody": "Open the link in this same browser to sign in.",
+    "invalidEmail": "Invalid email.",
+    "sendFailed": "Could not send the email. Please try again in a few minutes.",
+    "google": "Sign in with Google",
+    "callbackError": "The sign-in link is invalid or expired. Request a new one."
+  },
+  "onboarding": {
+    "title": "Welcome! Set your goal",
+    "description": "A few details to build your 36-week plan. You can change them later in Settings.",
+    "submit": "Start"
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Goal, study schedule and interface language.",
+    "save": "Save"
+  },
+  "profileForm": {
+    "displayName": "Display name",
+    "uiLocale": "Interface language",
+    "currentLevel": "Current level",
+    "currentLevelHint": "Self-assessed; a placement test comes later.",
+    "targetLevel": "Target level",
+    "examFormat": "Exam format",
+    "targetScore": "Target score",
+    "targetScoreHint": "IBT: out of 600 (level 4 = 291–360). PBT: out of 300.",
+    "examDate": "Planned exam date",
+    "gksIntake": "GKS intake",
+    "timezone": "Time zone",
+    "reminderTime": "Reminder time",
+    "dailyMinutes": "Study minutes per day",
+    "saving": "Saving…",
+    "saved": "Saved.",
+    "invalid": "Please check the highlighted fields.",
+    "locale": {
+      "vi": "Tiếng Việt",
+      "en": "English"
+    },
+    "format": {
+      "ibt": "TOPIK IBT (computer)",
+      "pbt": "TOPIK PBT (paper)"
+    },
+    "level": {
+      "topik1_1": "TOPIK I level 1 (beginner)",
+      "topik1_2": "TOPIK I level 2",
+      "topik2_3": "TOPIK II level 3",
+      "topik2_4": "TOPIK II level 4",
+      "topik2_5": "TOPIK II level 5",
+      "topik2_6": "TOPIK II level 6"
+    }
+  },
+  "today": {
+    "title": "Today",
+    "emptyTitle": "No lessons for today yet",
+    "emptyBody": "Your daily plan will appear here once it is created.",
+    "progress": "Studied {done}/{planned} min",
+    "progressLabel": "Today's progress",
+    "minutes": "{count} min",
+    "status": {
+      "pending": "To do",
+      "in_progress": "In progress",
+      "done": "Done",
+      "skipped": "Skipped"
+    },
+    "skill": {
+      "vocabulary": "Vocabulary",
+      "grammar": "Grammar",
+      "listening": "Listening",
+      "reading": "Reading",
+      "writing": "Writing",
+      "review": "Review"
+    }
   }
 }

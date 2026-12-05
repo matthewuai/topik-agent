@@ -45,3 +45,34 @@ jobs:
         run: |
           pnpm exec supabase gen types typescript --local --schema public > /tmp/database.ts
           diff -q /tmp/database.ts src/types/database.ts || (echo "Run pnpm db:types and commit src/types/database.ts" && exit 1)
+
+  e2e:
+    name: Playwright e2e
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Start local Supabase (db, auth, rest, mailpit)
+        run: pnpm exec supabase start -x studio,imgproxy,vector,logflare,edge-runtime,supavisor,realtime
+      - name: Write .env.local from the local stack
+        run: |
+          pnpm exec supabase status -o json > /tmp/sb.json
+          node -e '
+            const s = require("/tmp/sb.json");
+            const lines = [
+              "NEXT_PUBLIC_SUPABASE_URL=" + s.API_URL,
+              "NEXT_PUBLIC_SUPABASE_ANON_KEY=" + (s.PUBLISHABLE_KEY || s.ANON_KEY),
+              "NEXT_PUBLIC_SITE_URL=http://localhost:3000",
+              "SUPABASE_SERVICE_ROLE_KEY=" + (s.SECRET_KEY || s.SERVICE_ROLE_KEY),
+              "CRON_SECRET=ci-cron-secret-ci-cron-secret-0123456789abcdef",
+            ];
+            require("fs").writeFileSync(".env.local", lines.join("\n") + "\n");
+          '
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build
+      - run: pnpm test:e2e
