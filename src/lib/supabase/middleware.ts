@@ -29,9 +29,11 @@ export async function updateSession(request: NextRequest) {
       },
     },
   });
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // getClaims() verifies the JWT locally against the project's cached JWKS (asymmetric
+  // signing keys), so a normal page load makes no Auth round trip. It still refreshes
+  // an expired session. With legacy HS256 keys it falls back to getUser().
+  const { data } = await supabase.auth.getClaims();
+  const user = data?.claims.sub ?? null;
 
   const { pathname, search } = request.nextUrl;
   if (!user && !isPublicPath(pathname)) {

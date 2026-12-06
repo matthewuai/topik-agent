@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Mascot } from "@/components/brand/mascot";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { currentUserId } from "@/lib/supabase/claims";
 import { createClient } from "@/lib/supabase/server";
 import { safeNextPath } from "@/schemas/profile";
 import { signInWithGoogle } from "./actions";
@@ -11,9 +12,7 @@ import { LoginForm } from "./login-form";
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
   const { next, error } = await searchParams;
   const db = await createClient();
-  const {
-    data: { user },
-  } = await db.auth.getUser();
+  const user = await currentUserId(db);
   if (user) redirect(safeNextPath(next));
 
   const t = await getTranslations("login");

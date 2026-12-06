@@ -2,12 +2,11 @@ import "server-only";
 import { NextResponse } from "next/server";
 import type { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { currentUserId } from "@/lib/supabase/claims";
 
 export async function routeUser() {
   const db = await createClient();
-  const {
-    data: { user },
-  } = await db.auth.getUser();
+  const user = await currentUserId(db);
   return user ? { db, user } : null;
 }
 
