@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { Mascot } from "@/components/brand/mascot";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { createClient } from "@/lib/supabase/server";
@@ -18,10 +19,11 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const t = await getTranslations("login");
   const googleEnabled = process.env.NEXT_PUBLIC_AUTH_GOOGLE === "true";
   return (
-    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-4 py-12">
+    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-2 px-4 py-12">
+      <Mascot className="size-24 self-center" />
       <Card>
         <CardHeader>
-          <CardTitle className="text-xl">{t("title")}</CardTitle>
+          <CardTitle className="text-2xl font-black">{t("title")}</CardTitle>
           <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">

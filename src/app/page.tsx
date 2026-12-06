@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { PageHeader } from "@/components/common/page-header";
-import { Badge } from "@/components/ui/badge";
+import { ArrowDot } from "@/components/brand/arrow-dot";
+import { Logo, Mascot } from "@/components/brand/mascot";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { hasPublicEnv } from "@/lib/env";
@@ -22,20 +22,29 @@ export default async function Home() {
     { title: t("home.aiTitle"), body: t("home.aiBody") },
   ];
   return (
-    <main className="mx-auto max-w-3xl px-4 py-12">
-      <PageHeader title={t("app.name")} description={t("app.tagline")} actions={<Badge variant="secondary">한국어</Badge>} />
-      <div className="grid gap-4">
-        {cards.map((c) => (
-          <Card key={c.title}>
+    <main className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-8">
+      <Logo name={t("app.name")} />
+      <section className="flex flex-col-reverse items-start gap-6 rounded-3xl bg-card p-8 sm:flex-row sm:items-center">
+        <div className="flex flex-1 flex-col items-start gap-4">
+          <h1 className="text-4xl leading-tight font-black">{t("app.tagline")}</h1>
+          <Button asChild size="lg">
+            <Link href="/login">
+              {t("home.start")}
+              <ArrowDot />
+            </Link>
+          </Button>
+        </div>
+        <Mascot className="size-32 sm:size-44" />
+      </section>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {cards.map((c, i) => (
+          <Card key={c.title} className={i === 0 ? "border-0 bg-sun" : "border-0 bg-mint"}>
             <CardHeader>
-              <CardTitle>{c.title}</CardTitle>
+              <CardTitle className="text-lg font-extrabold">{c.title}</CardTitle>
             </CardHeader>
-            <CardContent className="text-muted-foreground">{c.body}</CardContent>
+            <CardContent className="font-semibold">{c.body}</CardContent>
           </Card>
         ))}
-        <Button asChild size="lg" className="justify-self-start">
-          <Link href="/login">{t("home.start")}</Link>
-        </Button>
       </div>
     </main>
   );

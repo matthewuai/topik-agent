@@ -1,6 +1,6 @@
 import { getFormatter, getTranslations } from "next-intl/server";
+import { Mascot } from "@/components/brand/mascot";
 import { EmptyState } from "@/components/common/empty-state";
-import { PageHeader } from "@/components/common/page-header";
 import { TaskCard } from "@/components/study/task-card";
 import { Progress } from "@/components/ui/progress";
 import { requireOnboardedUser } from "@/server/auth";
@@ -12,28 +12,54 @@ export default async function TodayPage() {
   const t = await getTranslations("today");
   const format = await getFormatter();
   const pct = today.plannedMinutes ? Math.round((today.doneMinutes / today.plannedMinutes) * 100) : 0;
+  const doneCount = today.tasks.filter((task) => task.status === "done").length;
+  const nextTask = today.tasks.find((task) => task.status !== "done" && task.status !== "skipped");
+  const dateLabel = format.dateTime(new Date(`${today.date}T12:00:00Z`), { dateStyle: "full", timeZone: "UTC" });
 
   return (
-    <>
-      <PageHeader
-        title={t("title")}
-        description={format.dateTime(new Date(`${today.date}T12:00:00Z`), { dateStyle: "full", timeZone: "UTC" })}
-      />
+    <div className="flex flex-col gap-4">
+      <section className="flex items-center gap-4 rounded-3xl bg-card p-6">
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-bold text-muted-foreground">{dateLabel}</p>
+          <h1 className="mt-1 text-3xl font-black leading-tight">{t("title")}</h1>
+          <p className="mt-1 font-semibold">{nextTask ? t("greeting") : t("allDone")}</p>
+          <p lang="ko" className="mt-1 text-sm text-muted-foreground">
+            오늘도 화이팅!
+          </p>
+        </div>
+        <Mascot className="size-24 md:size-32" mood={nextTask ? "happy" : "calm"} />
+      </section>
+
       {today.tasks.length === 0 ? (
         <EmptyState title={t("emptyTitle")} description={t("emptyBody")} />
       ) : (
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-col gap-2">
-            <p className="text-sm text-muted-foreground">
-              {t("progress", { done: today.doneMinutes, planned: today.plannedMinutes })}
-            </p>
-            <Progress value={pct} aria-label={t("progressLabel")} />
+        <>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="flex flex-col gap-2 rounded-3xl bg-sun p-4">
+              <span className="text-xs font-bold">{t("progressLabel")}</span>
+              <span className="text-2xl font-black tabular-nums">
+                {today.doneMinutes}
+                <span className="text-sm font-bold"> / {t("minutes", { count: today.plannedMinutes })}</span>
+              </span>
+              <Progress value={pct} aria-label={t("progress", { done: today.doneMinutes, planned: today.plannedMinutes })} className="h-2.5 bg-card" />
+            </div>
+            <div className="flex flex-col gap-2 rounded-3xl bg-sky p-4">
+              <span className="text-xs font-bold">{t("tasksLabel")}</span>
+              <span className="text-2xl font-black tabular-nums">
+                {doneCount}
+                <span className="text-sm font-bold"> / {today.tasks.length}</span>
+              </span>
+              <span className="text-xs font-bold">{t("percentDone", { pct })}</span>
+            </div>
           </div>
-          {today.tasks.map((task) => (
-            <TaskCard key={task.id} task={task} href={taskHref(task)} />
-          ))}
-        </div>
+          <h2 className="px-1 pt-2 text-lg">{t("tasksTitle")}</h2>
+          <div className="flex flex-col gap-2">
+            {today.tasks.map((task) => (
+              <TaskCard key={task.id} task={task} href={taskHref(task)} next={task.id === nextTask?.id} />
+            ))}
+          </div>
+        </>
       )}
-    </>
+    </div>
   );
 }
