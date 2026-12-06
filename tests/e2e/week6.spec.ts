@@ -42,6 +42,14 @@ test("progress, notifications, export and GKS checklist", async ({ page }) => {
 
   // Admin adds a verified fact with a source; learner sees it and tracks it
   await promoteToAdmin(email);
+  await page.goto("/admin/setup");
+  await expect(page.getByRole("heading", { name: "Cài đặt hệ thống" })).toBeVisible();
+  await page.getByRole("button", { name: "Tạo khoá thông báo đẩy (VAPID)" }).click();
+  await expect(page.getByRole("button", { name: "Sao chép" })).toHaveCount(3);
+  await page.getByRole("button", { name: "Gửi thông báo thử cho tôi" }).click();
+  await expect(page).toHaveURL(/\/notifications/);
+  await expect(page.getByText("Thông báo thử từ trang Cài đặt hệ thống.")).toBeVisible();
+
   await page.goto("/admin/gks");
   const title = `Hạn nộp hồ sơ ${Date.now()}`;
   await page.getByLabel("Tiêu đề").fill(title);

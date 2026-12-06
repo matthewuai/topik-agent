@@ -464,7 +464,26 @@
     "intake": "Intake",
     "factBody": "Details",
     "factVerified": "I checked this against the official source (publish now)",
-    "archive": "Archive"
+    "archive": "Archive",
+    "setup": {
+      "title": "System setup",
+      "description": "Check production configuration and generate the keys it needs.",
+      "status": "Server configuration",
+      "set": "set",
+      "missing": "missing",
+      "needServiceRole": "grading, mock tests and reminders won't run",
+      "needCron": "hourly reminders won't run",
+      "needPush": "push notifications can't be sent",
+      "optional": "optional",
+      "testNotification": "Send me a test notification",
+      "generator": "Generate keys",
+      "generatorHelp": "Keys are generated in your browser and never sent anywhere. Copy them to Vercel → Settings → Environment Variables (Production), then Redeploy.",
+      "makeVapid": "Generate push keys (VAPID)",
+      "makeCron": "Generate a new CRON_SECRET",
+      "localOnly": "generated on your device only",
+      "copy": "Copy",
+      "vaultSql": "SQL to update Vault (run in Supabase SQL Editor)"
+    }
   },
   "progress": {
     "title": "Progress",

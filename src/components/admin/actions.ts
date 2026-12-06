@@ -8,6 +8,7 @@ import { addMockItem, createExercise, createMockTest, exerciseProblems, publishM
 import { publishAudio, registerAudio } from "@/server/services/listening.service";
 import { gksFactFormSchema } from "@/schemas/gks";
 import { archiveFact, createFact, verifyAndPublishFact } from "@/server/services/gks.service";
+import { notify } from "@/server/services/notification.service";
 
 export type AdminState = { status: "idle" | "ok" | "error"; message?: string };
 const strings = (fd: FormData) => Object.fromEntries([...fd.entries()].filter(([, v]) => typeof v === "string")) as Record<string, string>;
@@ -97,4 +98,10 @@ export async function gksFactStatusAction(fd: FormData): Promise<void> {
   else await archiveFact(db, id);
   revalidatePath("/admin/gks");
   revalidatePath("/gks");
+}
+
+export async function testNotificationAction(): Promise<void> {
+  const { user } = await requireAdmin();
+  await notify(user.id, "daily_reminder", `test:${Date.now()}`, { body: "Thông báo thử từ trang Cài đặt hệ thống.", link: "/admin/setup" });
+  redirect("/notifications");
 }

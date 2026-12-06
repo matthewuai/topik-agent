@@ -41,3 +41,9 @@ Admin pages: `/admin` (audio, items, mock tests, GKS facts).
 
 `SUPABASE_ACCESS_TOKEN` (GitHub secret for the DB workflow) expires around 2027-03-04. If `CRON_SECRET` changes,
 update it in both Vercel and Vault (`select vault.update_secret(id, '<new>') from vault.secrets where name = 'cron_secret';`).
+
+## 6. Admin "System setup" page
+
+`/admin/setup` shows which server settings are present (booleans only), generates VAPID keys and a new
+`CRON_SECRET` **in the browser** (Web Crypto; nothing is sent to the server), prints the Vault update SQL for the
+new secret, and sends the admin a test notification (in-app + push when VAPID is set).
