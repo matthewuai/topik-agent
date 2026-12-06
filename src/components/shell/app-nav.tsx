@@ -15,7 +15,7 @@ export function AppNav({ variant }: { variant: "sidebar" | "bottom" }) {
       className={cn(
         variant === "sidebar"
           ? "hidden flex-col gap-1 md:flex"
-          : "fixed inset-x-0 bottom-0 z-20 flex gap-1 overflow-x-auto border-t bg-background/95 px-1 py-1 backdrop-blur md:hidden",
+          : "fixed inset-x-3 bottom-3 z-20 flex gap-1 overflow-x-auto rounded-full border border-border/60 bg-card/95 p-1.5 shadow-lg shadow-black/5 backdrop-blur md:hidden",
       )}
     >
       {navItems.map(({ href, key, icon: Icon }) => {
@@ -26,9 +26,9 @@ export function AppNav({ variant }: { variant: "sidebar" | "bottom" }) {
             href={href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex items-center gap-2 rounded-md text-sm transition-colors",
-              variant === "sidebar" ? "px-3 py-2" : "shrink-0 flex-col gap-0.5 px-2 py-1 text-[11px]",
-              active ? "bg-accent font-medium text-accent-foreground" : "text-muted-foreground hover:text-foreground",
+              "flex items-center gap-2.5 rounded-full text-sm font-bold transition-colors",
+              variant === "sidebar" ? "px-4 py-2.5" : "shrink-0 flex-col gap-0.5 px-3 py-1.5 text-[11px]",
+              active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground",
             )}
           >
             <Icon className="size-4" aria-hidden />

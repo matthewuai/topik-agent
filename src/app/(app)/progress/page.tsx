@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { requireOnboardedUser } from "@/server/auth";
 import { listSnapshots, progressStats } from "@/server/services/progress.service";
 
+const TILE_BG = ["bg-sun", "bg-blush", "bg-mint", "bg-sky"] as const;
 const SKILLS = ["vocabulary", "grammar", "listening", "reading", "writing", "review"] as const;
 
 export default async function ProgressPage() {
@@ -27,12 +28,12 @@ export default async function ProgressPage() {
     <>
       <PageHeader title={t("title")} description={t("description")} />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {tiles.map(([label, value, sub]) => (
-          <Card key={label} className="gap-1 py-4">
+        {tiles.map(([label, value, sub], i) => (
+          <Card key={label} className={`gap-1 border-0 py-4 ${TILE_BG[i % TILE_BG.length]}`}>
             <CardContent className="flex flex-col gap-1 px-4">
-              <span className="text-xs text-muted-foreground">{label}</span>
-              <span className="text-3xl font-semibold tabular-nums">{value}</span>
-              <span className="text-xs text-muted-foreground">{sub}</span>
+              <span className="text-xs font-bold">{label}</span>
+              <span className="text-3xl font-black tabular-nums">{value}</span>
+              <span className="text-xs font-semibold">{sub}</span>
             </CardContent>
           </Card>
         ))}

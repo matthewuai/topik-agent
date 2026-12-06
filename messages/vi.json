@@ -129,7 +129,13 @@
       "reading": "Đọc",
       "writing": "Viết",
       "review": "Ôn tập"
-    }
+    },
+    "greeting": "Cùng học tiếp nhé!",
+    "allDone": "Xong hết rồi, giỏi lắm!",
+    "tasksLabel": "Nhiệm vụ xong",
+    "tasksTitle": "Việc cần làm",
+    "percentDone": "Đã đạt {pct}%",
+    "start": "Học"
   },
   "study": {
     "elapsed": "Thời gian học",

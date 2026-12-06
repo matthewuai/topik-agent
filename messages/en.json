@@ -129,7 +129,13 @@
       "reading": "Reading",
       "writing": "Writing",
       "review": "Review"
-    }
+    },
+    "greeting": "Let's keep going!",
+    "allDone": "All done for today, great job!",
+    "tasksLabel": "Tasks done",
+    "tasksTitle": "To do",
+    "percentDone": "{pct}% complete",
+    "start": "Start"
   },
   "study": {
     "elapsed": "Study time",
