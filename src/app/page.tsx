@@ -6,14 +6,13 @@ import { Logo, Mascot } from "@/components/brand/mascot";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { hasPublicEnv } from "@/lib/env";
+import { currentUserId } from "@/lib/supabase/claims";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function Home() {
   if (hasPublicEnv()) {
     const db = await createClient();
-    const {
-      data: { user },
-    } = await db.auth.getUser();
+    const user = await currentUserId(db);
     if (user) redirect("/today");
   }
   const t = await getTranslations();

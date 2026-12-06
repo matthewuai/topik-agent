@@ -2,14 +2,13 @@ import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { currentUserId } from "@/lib/supabase/claims";
 import { getProfile, type Profile } from "@/server/repositories/profile.repository";
 
 /** Signed-in user + profile for server components/actions. Redirects to /login otherwise. */
 export const requireUser = cache(async () => {
   const db = await createClient();
-  const {
-    data: { user },
-  } = await db.auth.getUser();
+  const user = await currentUserId(db);
   if (!user) redirect("/login");
   const profile = await getProfile(db, user.id);
   if (!profile) redirect("/login");
