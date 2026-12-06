@@ -464,7 +464,26 @@
     "intake": "Kỳ tuyển",
     "factBody": "Chi tiết",
     "factVerified": "Tôi đã kiểm tra với nguồn chính thức (xuất bản ngay)",
-    "archive": "Lưu trữ"
+    "archive": "Lưu trữ",
+    "setup": {
+      "title": "Cài đặt hệ thống",
+      "description": "Kiểm tra cấu hình production và tạo khoá cần thiết.",
+      "status": "Cấu hình trên máy chủ",
+      "set": "đã có",
+      "missing": "chưa có",
+      "needServiceRole": "chấm bài, thi thử, nhắc học không chạy",
+      "needCron": "nhắc học mỗi giờ không chạy",
+      "needPush": "không gửi được thông báo đẩy",
+      "optional": "không bắt buộc",
+      "testNotification": "Gửi thông báo thử cho tôi",
+      "generator": "Tạo khoá",
+      "generatorHelp": "Khoá được tạo ngay trong trình duyệt của bạn và không gửi đi đâu. Sao chép vào Vercel → Settings → Environment Variables (Production), rồi Redeploy.",
+      "makeVapid": "Tạo khoá thông báo đẩy (VAPID)",
+      "makeCron": "Tạo CRON_SECRET mới",
+      "localOnly": "chỉ tạo trên máy bạn",
+      "copy": "Sao chép",
+      "vaultSql": "Lệnh SQL cập nhật Vault (chạy trong Supabase SQL Editor)"
+    }
   },
   "progress": {
     "title": "Tiến độ",
