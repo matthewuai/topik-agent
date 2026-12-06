@@ -6,15 +6,520 @@
   "home": {
     "goalTitle": "Mục tiêu",
     "goalBody": "TOPIK IBT 300–340/600 (cấp 4), học bổng GKS diện Đại sứ quán, khoá 2028.",
-    "statusTitle": "Tiến độ xây dựng ứng dụng",
-    "statusBody": "Tuần 1 xong: khung dự án và cơ sở dữ liệu. Tuần 2: đăng nhập và trang Hôm nay.",
     "aiTitle": "Trợ lý AI",
-    "aiBody": "Dùng gói Claude Pro của bạn: ứng dụng tạo sẵn câu lệnh, bạn dán vào claude.ai rồi dán kết quả lại. Không tốn phí API."
+    "aiBody": "Dùng gói Claude Pro của bạn: ứng dụng tạo sẵn câu lệnh, bạn dán vào claude.ai rồi dán kết quả lại. Không tốn phí API.",
+    "start": "Bắt đầu học"
   },
   "common": {
     "empty": "Chưa có gì ở đây.",
     "error": "Đã có lỗi xảy ra.",
     "retry": "Thử lại",
     "loading": "Đang tải…"
+  },
+  "nav": {
+    "label": "Điều hướng chính",
+    "today": "Hôm nay",
+    "settings": "Cài đặt",
+    "signOut": "Đăng xuất",
+    "vocabulary": "Từ vựng",
+    "grammar": "Ngữ pháp",
+    "reading": "Đọc",
+    "writing": "Viết",
+    "ai": "Hộp thư AI",
+    "listening": "Nghe",
+    "mockTests": "Thi thử",
+    "admin": "Quản trị nội dung",
+    "progress": "Tiến độ",
+    "gks": "GKS",
+    "notifications": "Thông báo"
+  },
+  "login": {
+    "title": "Đăng nhập",
+    "subtitle": "Nhập email, chúng tôi gửi cho bạn một đường link đăng nhập (không cần mật khẩu).",
+    "email": "Email",
+    "sendLink": "Gửi link đăng nhập",
+    "sending": "Đang gửi…",
+    "sentTitle": "Đã gửi! Kiểm tra hộp thư của bạn.",
+    "sentBody": "Mở link trong email trên cùng trình duyệt này để đăng nhập.",
+    "invalidEmail": "Email không hợp lệ.",
+    "sendFailed": "Không gửi được email. Vui lòng thử lại sau ít phút.",
+    "google": "Đăng nhập bằng Google",
+    "callbackError": "Link đăng nhập không hợp lệ hoặc đã hết hạn. Hãy gửi lại link mới."
+  },
+  "onboarding": {
+    "title": "Chào mừng! Thiết lập mục tiêu",
+    "description": "Vài thông tin để lập kế hoạch 36 tuần cho bạn. Bạn có thể sửa sau trong Cài đặt.",
+    "submit": "Bắt đầu"
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "description": "Mục tiêu, lịch học và ngôn ngữ giao diện.",
+    "save": "Lưu",
+    "push": {
+      "title": "Thông báo đẩy",
+      "enable": "Bật thông báo",
+      "disable": "Tắt thông báo",
+      "state": {
+        "loading": "Đang kiểm tra…",
+        "unsupported": "Trình duyệt này không hỗ trợ thông báo đẩy. Trên iPhone, hãy thêm ứng dụng vào Màn hình chính trước.",
+        "unconfigured": "Thông báo đẩy chưa được cấu hình trên máy chủ. Thông báo vẫn hiện trong trang Thông báo.",
+        "denied": "Bạn đã chặn thông báo. Hãy cho phép lại trong cài đặt trình duyệt.",
+        "off": "Đang tắt trên thiết bị này.",
+        "on": "Đang bật trên thiết bị này.",
+        "error": "Có lỗi, hãy thử lại."
+      }
+    },
+    "export": {
+      "title": "Xuất dữ liệu",
+      "body": "Tải toàn bộ dữ liệu học của bạn (hồ sơ, kế hoạch, thẻ ôn, bài làm, bài viết, báo cáo) dưới dạng JSON.",
+      "download": "Tải file JSON"
+    }
+  },
+  "profileForm": {
+    "displayName": "Tên hiển thị",
+    "uiLocale": "Ngôn ngữ giao diện",
+    "currentLevel": "Trình độ hiện tại",
+    "currentLevelHint": "Tự đánh giá; bài kiểm tra đầu vào sẽ có sau.",
+    "targetLevel": "Cấp độ mục tiêu",
+    "examFormat": "Hình thức thi",
+    "targetScore": "Điểm mục tiêu",
+    "targetScoreHint": "IBT: trên 600 (cấp 4 = 291–360). PBT: trên 300.",
+    "examDate": "Ngày thi dự kiến",
+    "gksIntake": "Đợt GKS",
+    "timezone": "Múi giờ",
+    "reminderTime": "Giờ nhắc học",
+    "dailyMinutes": "Số phút học mỗi ngày",
+    "saving": "Đang lưu…",
+    "saved": "Đã lưu.",
+    "invalid": "Vui lòng kiểm tra lại các ô được đánh dấu.",
+    "locale": {
+      "vi": "Tiếng Việt",
+      "en": "English"
+    },
+    "format": {
+      "ibt": "TOPIK IBT (trên máy tính)",
+      "pbt": "TOPIK PBT (trên giấy)"
+    },
+    "level": {
+      "topik1_1": "TOPIK I cấp 1 (mới bắt đầu)",
+      "topik1_2": "TOPIK I cấp 2",
+      "topik2_3": "TOPIK II cấp 3",
+      "topik2_4": "TOPIK II cấp 4",
+      "topik2_5": "TOPIK II cấp 5",
+      "topik2_6": "TOPIK II cấp 6"
+    }
+  },
+  "today": {
+    "title": "Hôm nay",
+    "emptyTitle": "Chưa có bài học cho hôm nay",
+    "emptyBody": "Kế hoạch học hằng ngày sẽ xuất hiện ở đây khi được tạo.",
+    "progress": "Đã học {done}/{planned} phút",
+    "progressLabel": "Tiến độ hôm nay",
+    "minutes": "{count} phút",
+    "status": {
+      "pending": "Chưa làm",
+      "in_progress": "Đang làm",
+      "done": "Xong",
+      "skipped": "Bỏ qua"
+    },
+    "skill": {
+      "vocabulary": "Từ vựng",
+      "grammar": "Ngữ pháp",
+      "listening": "Nghe",
+      "reading": "Đọc",
+      "writing": "Viết",
+      "review": "Ôn tập"
+    }
+  },
+  "study": {
+    "elapsed": "Thời gian học",
+    "finish": "Kết thúc",
+    "finishTask": "Hoàn thành nhiệm vụ",
+    "hint": {
+      "listeningExternal": "Chưa có audio được cấp phép trong thư viện. Hãy nghe đề TOPIK chính thức hoặc tài liệu bạn có quyền sử dụng (ví dụ đề mẫu từ topik.go.kr), rồi bấm Hoàn thành.",
+      "writing": "Viết một đoạn theo đề trong sách/đề mẫu của bạn. Trình chấm bài viết bằng AI sẽ có từ tuần 4.",
+      "listening": "Nghe bài trong thư viện rồi bấm Hoàn thành."
+    }
+  },
+  "exercise": {
+    "question": "Câu {n}",
+    "check": "Kiểm tra",
+    "correct": "Đúng!",
+    "incorrect": "Chưa đúng.",
+    "error": "Không chấm được, thử lại."
+  },
+  "review": {
+    "title": "Ôn tập",
+    "description": "Thẻ đến hạn theo thuật toán FSRS.",
+    "emptyTitle": "Không có thẻ nào đến hạn",
+    "emptyBody": "Học thêm từ mới hoặc quay lại sau.",
+    "progress": "Thẻ {current}/{total}",
+    "mode": "Chế độ",
+    "modes": {
+      "recognition": "Lật thẻ",
+      "typing": "Gõ từ"
+    },
+    "show": "Hiện nghĩa",
+    "check": "Kiểm tra",
+    "typeKorean": "Gõ từ tiếng Hàn",
+    "rating": {
+      "1": "Quên",
+      "2": "Khó",
+      "3": "Nhớ",
+      "4": "Dễ"
+    },
+    "finished": "Xong! Bạn đã ôn {count} thẻ.",
+    "error": "Không lưu được, thử lại."
+  },
+  "learn": {
+    "title": "Từ mới hôm nay",
+    "description": "{count} từ mới. Đọc to từng từ, rồi thêm vào bộ ôn tập.",
+    "addToReview": "Đã học, thêm {count} từ vào ôn tập",
+    "emptyTitle": "Bạn đã học hết từ ở cấp độ này",
+    "emptyBody": "Tăng cấp độ hiện tại trong Cài đặt để mở thêm từ.",
+    "error": "Không lưu được, thử lại."
+  },
+  "vocabulary": {
+    "title": "Từ vựng",
+    "count": "{total} từ",
+    "learnNew": "Học từ mới",
+    "review": "Ôn tập",
+    "search": "Tìm từ hoặc nghĩa",
+    "level": "Cấp độ",
+    "allLevels": "Mọi cấp độ",
+    "filter": "Lọc",
+    "empty": "Không tìm thấy từ nào.",
+    "pagination": "Phân trang",
+    "prev": "Trước",
+    "next": "Sau"
+  },
+  "grammar": {
+    "title": "Ngữ pháp",
+    "learnedCount": "Đã học {learned}/{total} điểm ngữ pháp",
+    "empty": "Chưa có điểm ngữ pháp.",
+    "learned": "Đã học",
+    "form": "Cách chia",
+    "examples": "Ví dụ",
+    "commonErrors": "Lỗi thường gặp",
+    "practice": "Luyện tập",
+    "addToReview": "Thêm vào ôn tập",
+    "inReview": "Đã có trong bộ ôn tập",
+    "rule": {
+      "noun": "Danh từ",
+      "verb_stem": "Gốc động từ",
+      "stem": "Gốc từ",
+      "after_consonant": "Sau phụ âm",
+      "after_vowel": "Sau nguyên âm",
+      "ㅏ_ㅗ": "Gốc có ㅏ/ㅗ",
+      "other": "Trường hợp khác",
+      "하다": "Động từ 하다",
+      "short": "Dạng ngắn",
+      "long": "Dạng dài",
+      "spoken": "Văn nói"
+    },
+    "aiExplanation": "Giải thích thêm (AI)",
+    "aiGenerated": "Do AI tạo",
+    "askAi": "Nhờ AI giải thích + tạo bài luyện"
+  },
+  "reading": {
+    "title": "Đọc hiểu",
+    "description": "Đọc bài và trả lời câu hỏi. Điểm được chấm tự động.",
+    "empty": "Chưa có bài đọc.",
+    "aiGenerated": "Do AI tạo",
+    "source": "Nguồn: {source}",
+    "noQuestions": "Bài này chưa có câu hỏi."
+  },
+  "ai": {
+    "title": "Hộp thư AI",
+    "description": "Các tác vụ AI chạy bằng gói Claude Pro của bạn: sao chép câu lệnh, dán vào claude.ai, rồi dán kết quả JSON lại đây.",
+    "pending": "Đang chờ bạn",
+    "noPending": "Không có tác vụ nào đang chờ.",
+    "history": "Lịch sử",
+    "noHistory": "Chưa có tác vụ nào.",
+    "start": "Bắt đầu",
+    "topicPlaceholder": "Chủ đề (tuỳ chọn), ví dụ: 가족",
+    "actions": {
+      "vocab": "Thêm 2–3 câu ví dụ cho các từ bạn đang học mà chưa có ví dụ.",
+      "reading": "Tạo một bài đọc đúng trình độ của bạn kèm câu hỏi trắc nghiệm.",
+      "planner": "Dựa trên số liệu 7 ngày qua, điều chỉnh mục tiêu tuần tới (tối đa ±20 %)."
+    },
+    "col": {
+      "task": "Tác vụ",
+      "status": "Trạng thái",
+      "prompt": "Phiên bản câu lệnh",
+      "cost": "Chi phí"
+    },
+    "status": {
+      "queued": "Đang chờ",
+      "running": "Đang chạy",
+      "awaiting_manual": "Chờ bạn dán kết quả",
+      "succeeded": "Xong",
+      "failed": "Lỗi",
+      "invalid_output": "Kết quả không hợp lệ"
+    },
+    "tasks": {
+      "writing": {
+        "grade": "Chấm bài viết"
+      },
+      "vocabulary": {
+        "enrich": "Làm giàu ví dụ từ vựng"
+      },
+      "grammar": {
+        "explain": "Giải thích ngữ pháp"
+      },
+      "reading": {
+        "generate": "Tạo bài đọc luyện tập"
+      },
+      "planner": {
+        "adjust_week": "Điều chỉnh kế hoạch tuần tới"
+      },
+      "exam": {
+        "analyze_attempt": "Phân tích bài thi thử"
+      },
+      "progress": {
+        "weekly_report": "Báo cáo tuần"
+      }
+    },
+    "manualIntro": "Chạy bằng gói Claude Pro: không tốn phí API.",
+    "step1": "Sao chép câu lệnh và dán vào một cuộc trò chuyện mới trên claude.ai",
+    "step2": "Dán toàn bộ câu trả lời của Claude vào đây",
+    "showPrompt": "Xem câu lệnh",
+    "copyPrompt": "Sao chép câu lệnh",
+    "copied": "Đã sao chép",
+    "openClaude": "Mở claude.ai",
+    "pasteLabel": "Kết quả JSON từ Claude",
+    "submit": "Kiểm tra và lưu",
+    "checking": "Đang kiểm tra…",
+    "invalid": "Kết quả chưa hợp lệ nên chưa được lưu. Sao chép câu lệnh sửa lỗi bên dưới, gửi cho Claude trong cùng cuộc trò chuyện, rồi dán kết quả mới.",
+    "invalidFinal": "Kết quả vẫn không hợp lệ sau lần sửa nên đã bị huỷ. Hãy tạo lại tác vụ.",
+    "copyRepair": "Sao chép câu lệnh sửa lỗi",
+    "alreadyDone": "Tác vụ này đã hoàn tất.",
+    "open": "Mở kết quả",
+    "errors": {
+      "generic": "Có lỗi xảy ra, thử lại.",
+      "nothing_to_enrich": "Không có từ nào cần thêm ví dụ (hãy học thêm từ mới trước).",
+      "no_plan": "Chưa có kế hoạch học.",
+      "no_next_week": "Không còn tuần nào phía trước để điều chỉnh.",
+      "not_found": "Không tìm thấy nội dung.",
+      "invalid_input": "Dữ liệu đầu vào không hợp lệ."
+    }
+  },
+  "writing": {
+    "title": "Viết",
+    "description": "Bài viết của bạn và điểm do AI ước tính.",
+    "new": "Bài viết mới",
+    "newDescription": "Chép đề từ sách hoặc đề mẫu, viết bài, rồi gửi chấm qua Claude Pro.",
+    "empty": "Chưa có bài viết nào.",
+    "waiting": "Chờ chấm",
+    "type": "Dạng câu",
+    "types": {
+      "writing_51_52": "Câu 51–52 (điền câu)",
+      "writing_53": "Câu 53 (200–300 ký tự)",
+      "writing_54": "Câu 54 (600–700 ký tự)",
+      "writing_ibt_short": "IBT: viết ngắn",
+      "writing_ibt_essay": "IBT: bài luận"
+    },
+    "prompt": "Đề bài",
+    "promptHint": "Dán hoặc gõ đề bài (tiếng Hàn)",
+    "answer": "Bài làm",
+    "count": "{count} ký tự",
+    "countRange": "{count} ký tự (yêu cầu {min}–{max})",
+    "submit": "Gửi chấm",
+    "error": "Không gửi được, thử lại.",
+    "yourAnswer": "Bài làm của bạn",
+    "waitingLong": "Bài này đang chờ chấm. Mở tác vụ AI để sao chép câu lệnh sang Claude.",
+    "gradeNow": "Chấm ngay",
+    "score": "Điểm: {score}/{max}",
+    "aiEstimate": "Ước tính của AI · độ tin cậy {pct}%",
+    "rubric": {
+      "content": "Nội dung",
+      "structure": "Bố cục",
+      "language": "Ngôn ngữ"
+    },
+    "corrections": "Sửa lỗi",
+    "style": "Văn phong",
+    "modelAnswer": "Bài mẫu"
+  },
+  "listening": {
+    "title": "Nghe",
+    "description": "Chỉ dùng audio có nguồn và quyền sử dụng đã được xác minh.",
+    "emptyTitle": "Thư viện nghe đang trống",
+    "emptyBody": "Chưa có audio nào được xác minh bản quyền. Trong lúc chờ, hãy nghe đề TOPIK chính thức bên ngoài ứng dụng.",
+    "source": "Nguồn: {source}",
+    "noQuestions": "Bài nghe này chưa có câu hỏi.",
+    "audioError": "Không tải được audio.",
+    "noAudioSupport": "Trình duyệt không hỗ trợ phát audio.",
+    "showTranscript": "Xem lời thoại",
+    "hideTranscript": "Ẩn lời thoại"
+  },
+  "exam": {
+    "title": "Thi thử",
+    "description": "Làm bài có giờ hạn do máy chủ quy định. Phần trắc nghiệm được chấm tự động, phần viết chấm qua Claude Pro.",
+    "emptyTitle": "Chưa có đề thi thử",
+    "emptyBody": "Quản trị viên tạo đề từ nội dung được phép sử dụng trong mục Quản trị.",
+    "minutes": "{n} phút",
+    "official": "Đề chính thức",
+    "start": "Bắt đầu làm bài",
+    "myAttempts": "Bài đã làm",
+    "noAttempts": "Bạn chưa làm bài thi thử nào.",
+    "status": {
+      "in_progress": "Đang làm",
+      "submitted": "Đã nộp, chờ chấm viết",
+      "graded": "Đã chấm",
+      "abandoned": "Bỏ dở"
+    },
+    "rules": "Hết giờ bài sẽ tự nộp. Câu trả lời được lưu tự động.",
+    "timeLeft": "Thời gian còn lại",
+    "saving": "Đang lưu…",
+    "saved": "Đã lưu",
+    "saveError": "Lưu lỗi, thử lại",
+    "closed": "Đã hết giờ",
+    "submit": "Nộp bài",
+    "navigator": "Danh sách câu",
+    "section": {
+      "listening": "Nghe",
+      "reading": "Đọc",
+      "writing": "Viết"
+    },
+    "question": "Câu {n}",
+    "points": "{n} điểm",
+    "answer": "Bài làm",
+    "choose": "Chọn…",
+    "reset": "Làm lại",
+    "prev": "Câu trước",
+    "next": "Câu sau",
+    "total": "Tổng điểm quy đổi: {score}/{max}",
+    "totalPending": "Tổng điểm: chờ chấm phần viết",
+    "pending": "Chờ chấm",
+    "unanswered": "Bỏ trống",
+    "scaledNote": "Điểm tổng được quy đổi theo tỉ lệ sang thang điểm chính thức; cấp độ chỉ ước tính khi có bảng quy đổi đã xác minh.",
+    "gradeWriting": "Chấm phần viết trong Hộp thư AI",
+    "review": "Từng câu",
+    "analysis": "Phân tích",
+    "analyze": "Phân tích bằng AI (Claude Pro)"
+  },
+  "admin": {
+    "back": "Về ứng dụng",
+    "audio": "Audio",
+    "exercises": "Câu hỏi",
+    "mockTests": "Đề thi thử",
+    "audioRules": "Chỉ tải lên audio bạn có quyền dùng. File được lưu nguyên vẹn (kiểm tra SHA-256), không tạo hay chỉnh sửa audio.",
+    "file": "File audio",
+    "fileHint": "Chọn file gốc (mp3, m4a, wav…).",
+    "uploading": "Đang tải lên…",
+    "uploaded": "Đã tải lên: {path}",
+    "titleField": "Tiêu đề",
+    "sourceName": "Nguồn",
+    "sourceUrl": "URL nguồn",
+    "sourceReference": "Tham chiếu (số câu, đề…)",
+    "level": "Cấp độ",
+    "rights": "Quyền sử dụng",
+    "rightsValues": {
+      "unknown": "Chưa rõ quyền",
+      "personal_use": "Dùng cá nhân",
+      "licensed": "Có giấy phép",
+      "public_domain": "Phạm vi công cộng",
+      "prohibited": "Không được phép"
+    },
+    "rightsNotes": "Ghi chú về quyền",
+    "transcript": "Lời thoại (nếu có)",
+    "transcriptSource": "Nguồn lời thoại",
+    "transcriptOfficial": "Lời thoại chính thức",
+    "transcriptCurated": "Tự chép",
+    "register": "Lưu bản nháp",
+    "saved": "Đã lưu.",
+    "noAudio": "Chưa có audio.",
+    "verifyPublish": "Xác minh và xuất bản",
+    "publishErrors": {
+      "rights": "Không thể xuất bản: quyền sử dụng chưa hợp lệ.",
+      "checksum": "Không thể xuất bản: file đã thay đổi (checksum khác)."
+    },
+    "exerciseRules": "Câu chính thức cần đáp án đã xác minh mới được xuất bản. Câu nghe cần audio đã xuất bản.",
+    "type": "Dạng câu",
+    "skill": "Kỹ năng",
+    "audioField": "Audio",
+    "questionNo": "Số câu TOPIK",
+    "pointsField": "Điểm",
+    "origin": "Nguồn gốc",
+    "originOfficial": "Chính thức",
+    "originCurated": "Tự soạn",
+    "promptJson": "Nội dung câu hỏi (JSON)",
+    "answerKey": "Đáp án (JSON)",
+    "explanation": "Giải thích (tiếng Việt)",
+    "keyVerified": "Tôi đã đối chiếu đáp án",
+    "publishNow": "Xuất bản ngay",
+    "create": "Tạo",
+    "invalidFields": "Chưa hợp lệ: {fields}",
+    "kind": "Loại",
+    "format": "Hình thức",
+    "minutesListening": "Phút phần Nghe",
+    "minutesReading": "Phút phần Đọc",
+    "minutesWriting": "Phút phần Viết",
+    "publish": "Xuất bản",
+    "exercise": "Câu hỏi",
+    "addItem": "Thêm câu",
+    "gks": "Thông tin GKS",
+    "gksRules": "Mỗi mục bắt buộc có URL nguồn https. Chỉ mục đã xác minh mới hiện cho người học.",
+    "factDate": "Ngày",
+    "intake": "Kỳ tuyển",
+    "factBody": "Chi tiết",
+    "factVerified": "Tôi đã kiểm tra với nguồn chính thức (xuất bản ngay)",
+    "archive": "Lưu trữ"
+  },
+  "progress": {
+    "title": "Tiến độ",
+    "description": "Thời gian học, độ chính xác và báo cáo hằng tuần.",
+    "minutes7": "Phút học 7 ngày qua",
+    "ofTarget": "mục tiêu {target} phút",
+    "streak": "Chuỗi ngày học",
+    "days": "ngày liên tiếp",
+    "words": "Từ đã thuộc",
+    "grammarKnown": "{n} mẫu ngữ pháp",
+    "mock": "Điểm thi thử gần nhất",
+    "noMock": "chưa có bài thi thử",
+    "dailyTitle": "Phút học mỗi ngày (28 ngày)",
+    "minutesUnit": "phút",
+    "target": "Mục tiêu",
+    "date": "Ngày",
+    "showTable": "Xem dạng bảng",
+    "skillsTitle": "Theo kỹ năng (7 ngày)",
+    "skillsNote": "{reviews} lượt ôn thẻ · {done}/{total} nhiệm vụ hoàn thành",
+    "weeklyTitle": "Báo cáo tuần",
+    "noWeekly": "Báo cáo tuần đầu tiên sẽ được tạo vào tối Chủ nhật.",
+    "weekOf": "Tuần bắt đầu {date}",
+    "reportPending": "Số liệu đã lưu. Mở Hộp thư AI để tạo nhận xét bằng Claude Pro."
+  },
+  "notifications": {
+    "title": "Thông báo",
+    "description": "Nhắc học, thẻ cần ôn, báo cáo tuần và kết quả AI.",
+    "markAll": "Đánh dấu đã đọc hết",
+    "empty": "Chưa có thông báo nào.",
+    "unread": "Chưa đọc"
+  },
+  "gks": {
+    "title": "Hồ sơ GKS",
+    "description": "Mốc thời gian và yêu cầu GKS (diện Đại sứ quán, kỳ 2028), chỉ từ nguồn đã xác minh.",
+    "timeline": "Mốc thời gian & yêu cầu",
+    "noFacts": "Chưa có thông tin GKS đã xác minh",
+    "noFactsBody": "Thông tin chỉ hiện khi quản trị viên thêm kèm đường link nguồn chính thức.",
+    "kinds": {
+      "deadline": "Hạn chót",
+      "requirement": "Yêu cầu",
+      "document": "Giấy tờ",
+      "info": "Thông tin"
+    },
+    "inDays": "còn {n} ngày",
+    "source": "Nguồn",
+    "verified": "Xác minh {date}",
+    "addToChecklist": "Thêm vào danh sách",
+    "nextDeadline": "Hạn chót gần nhất",
+    "checklist": "Danh sách chuẩn bị ({done}/{total})",
+    "checklistEmpty": "Thêm việc cần chuẩn bị, hoặc thêm từ các mốc bên cạnh.",
+    "markDone": "Đánh dấu xong",
+    "markUndone": "Bỏ đánh dấu",
+    "remove": "Xoá",
+    "newItem": "Việc cần làm mới",
+    "add": "Thêm",
+    "disclaimer": "Luôn đối chiếu với thông báo chính thức của NIIED và Đại sứ quán Hàn Quốc trước khi nộp hồ sơ."
   }
 }

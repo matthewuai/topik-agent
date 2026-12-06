@@ -39,3 +39,9 @@ docs/                 design docs and ADRs
 that touches `supabase/`, or manually from the Actions tab ("Deploy database" → Run workflow).
 It needs three repository secrets (Settings → Secrets and variables → Actions):
 `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_ID`, `SUPABASE_DB_PASSWORD`.
+
+## Production
+
+Live at https://topik-agent.vercel.app (Vercel Hobby, deploys `main`). One-time secrets and the hourly
+dispatcher setup are in [docs/09-production-setup.md](docs/09-production-setup.md).
+End-to-end tests: `pnpm test:e2e` (needs local Supabase and `.env.local`).

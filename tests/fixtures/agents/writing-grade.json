@@ -1,0 +1,45 @@
+{
+ "input": {
+  "questionType": "writing_53",
+  "examFormat": "ibt",
+  "prompt": "다음 그래프를 보고 20대의 독서 시간 변화에 대해 쓰십시오.",
+  "answer": "요즘 사람들은 책을 잘 안 읽어요. 왜냐하면 스마트폰을 많이 사용하기 때문이다.",
+  "charCount": 40,
+  "maxScore": 30,
+  "level": "topik2_3"
+ },
+ "valid": {
+  "score": 18,
+  "maxScore": 30,
+  "rubric": {
+   "content": {
+    "score": 7,
+    "max": 12,
+    "comment_vi": "Nêu được ý chính nhưng thiếu số liệu."
+   },
+   "structure": {
+    "score": 6,
+    "max": 9,
+    "comment_vi": "Có mở bài, thiếu kết luận."
+   },
+   "language": {
+    "score": 5,
+    "max": 9,
+    "comment_vi": "Trộn văn phong -아요 và -다."
+   }
+  },
+  "corrections": [
+   {
+    "original": "읽어요",
+    "corrected": "읽는다",
+    "type": "register",
+    "reason_vi": "Câu 53 dùng đuôi -다."
+   }
+  ],
+  "styleIssues_vi": [
+   "Dùng -아요 trong bài viết."
+  ],
+  "modelAnswer_ko": "최근 조사에 따르면 20대의 독서 시간이 크게 줄어든 것으로 나타났다. 최근 조사에 따르면 20대의 독서 시간이 크게 줄어든 것으로 나타났다. 최근 조사에 따르면 20대의 독서 시간이 크게 줄어든 것으로 나타났다. 최근 조사에 따르면 20대의 독서 시간이 크게 줄어든 것으로 나타났다. 최근 조사에 따르면 20대의 독서 시간이 크게 줄어든 것으로 나타났다. 최근 조사에 따르면 20대의 독서 시간이 크게 줄어든 것으로 나타났다. ",
+  "confidence": 0.7
+ }
+}

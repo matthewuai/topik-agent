@@ -6,15 +6,520 @@
   "home": {
     "goalTitle": "Goal",
     "goalBody": "TOPIK IBT 300–340/600 (level 4), GKS scholarship via the Embassy track, 2028 intake.",
-    "statusTitle": "Build progress",
-    "statusBody": "Week 1 done: project scaffold and database. Week 2: sign-in and the Today page.",
     "aiTitle": "AI assistant",
-    "aiBody": "Uses your Claude Pro plan: the app prepares a prompt, you paste it into claude.ai and paste the result back. No API cost."
+    "aiBody": "Uses your Claude Pro plan: the app prepares a prompt, you paste it into claude.ai and paste the result back. No API cost.",
+    "start": "Start studying"
   },
   "common": {
     "empty": "Nothing here yet.",
     "error": "Something went wrong.",
     "retry": "Try again",
     "loading": "Loading…"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "today": "Today",
+    "settings": "Settings",
+    "signOut": "Sign out",
+    "vocabulary": "Vocabulary",
+    "grammar": "Grammar",
+    "reading": "Reading",
+    "writing": "Writing",
+    "ai": "AI inbox",
+    "listening": "Listening",
+    "mockTests": "Mock tests",
+    "admin": "Content admin",
+    "progress": "Progress",
+    "gks": "GKS",
+    "notifications": "Notifications"
+  },
+  "login": {
+    "title": "Sign in",
+    "subtitle": "Enter your email and we'll send you a sign-in link (no password).",
+    "email": "Email",
+    "sendLink": "Send sign-in link",
+    "sending": "Sending…",
+    "sentTitle": "Sent! Check your inbox.",
+    "sentBody": "Open the link in this same browser to sign in.",
+    "invalidEmail": "Invalid email.",
+    "sendFailed": "Could not send the email. Please try again in a few minutes.",
+    "google": "Sign in with Google",
+    "callbackError": "The sign-in link is invalid or expired. Request a new one."
+  },
+  "onboarding": {
+    "title": "Welcome! Set your goal",
+    "description": "A few details to build your 36-week plan. You can change them later in Settings.",
+    "submit": "Start"
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Goal, study schedule and interface language.",
+    "save": "Save",
+    "push": {
+      "title": "Push notifications",
+      "enable": "Turn on",
+      "disable": "Turn off",
+      "state": {
+        "loading": "Checking…",
+        "unsupported": "This browser doesn't support push. On iPhone, add the app to the Home Screen first.",
+        "unconfigured": "Push isn't configured on the server yet. Notifications still appear on the Notifications page.",
+        "denied": "Notifications are blocked. Allow them again in your browser settings.",
+        "off": "Off on this device.",
+        "on": "On for this device.",
+        "error": "Something went wrong, try again."
+      }
+    },
+    "export": {
+      "title": "Export data",
+      "body": "Download all your study data (profile, plan, cards, attempts, writing, reports) as JSON.",
+      "download": "Download JSON"
+    }
+  },
+  "profileForm": {
+    "displayName": "Display name",
+    "uiLocale": "Interface language",
+    "currentLevel": "Current level",
+    "currentLevelHint": "Self-assessed; a placement test comes later.",
+    "targetLevel": "Target level",
+    "examFormat": "Exam format",
+    "targetScore": "Target score",
+    "targetScoreHint": "IBT: out of 600 (level 4 = 291–360). PBT: out of 300.",
+    "examDate": "Planned exam date",
+    "gksIntake": "GKS intake",
+    "timezone": "Time zone",
+    "reminderTime": "Reminder time",
+    "dailyMinutes": "Study minutes per day",
+    "saving": "Saving…",
+    "saved": "Saved.",
+    "invalid": "Please check the highlighted fields.",
+    "locale": {
+      "vi": "Tiếng Việt",
+      "en": "English"
+    },
+    "format": {
+      "ibt": "TOPIK IBT (computer)",
+      "pbt": "TOPIK PBT (paper)"
+    },
+    "level": {
+      "topik1_1": "TOPIK I level 1 (beginner)",
+      "topik1_2": "TOPIK I level 2",
+      "topik2_3": "TOPIK II level 3",
+      "topik2_4": "TOPIK II level 4",
+      "topik2_5": "TOPIK II level 5",
+      "topik2_6": "TOPIK II level 6"
+    }
+  },
+  "today": {
+    "title": "Today",
+    "emptyTitle": "No lessons for today yet",
+    "emptyBody": "Your daily plan will appear here once it is created.",
+    "progress": "Studied {done}/{planned} min",
+    "progressLabel": "Today's progress",
+    "minutes": "{count} min",
+    "status": {
+      "pending": "To do",
+      "in_progress": "In progress",
+      "done": "Done",
+      "skipped": "Skipped"
+    },
+    "skill": {
+      "vocabulary": "Vocabulary",
+      "grammar": "Grammar",
+      "listening": "Listening",
+      "reading": "Reading",
+      "writing": "Writing",
+      "review": "Review"
+    }
+  },
+  "study": {
+    "elapsed": "Study time",
+    "finish": "Finish",
+    "finishTask": "Complete task",
+    "hint": {
+      "listeningExternal": "No licensed audio in the library yet. Listen to official TOPIK papers or materials you're allowed to use (e.g. sample papers from topik.go.kr), then press Complete.",
+      "writing": "Write a paragraph for a prompt from your book or sample paper. AI writing feedback arrives in week 4.",
+      "listening": "Listen to a library item, then press Complete."
+    }
+  },
+  "exercise": {
+    "question": "Question {n}",
+    "check": "Check",
+    "correct": "Correct!",
+    "incorrect": "Not quite.",
+    "error": "Could not grade, try again."
+  },
+  "review": {
+    "title": "Review",
+    "description": "Cards due today (FSRS).",
+    "emptyTitle": "No cards due",
+    "emptyBody": "Learn new words or come back later.",
+    "progress": "Card {current}/{total}",
+    "mode": "Mode",
+    "modes": {
+      "recognition": "Flip",
+      "typing": "Type"
+    },
+    "show": "Show meaning",
+    "check": "Check",
+    "typeKorean": "Type the Korean word",
+    "rating": {
+      "1": "Again",
+      "2": "Hard",
+      "3": "Good",
+      "4": "Easy"
+    },
+    "finished": "Done! You reviewed {count} cards.",
+    "error": "Could not save, try again."
+  },
+  "learn": {
+    "title": "Today's new words",
+    "description": "{count} new words. Read each aloud, then add them to review.",
+    "addToReview": "Learned: add {count} words to review",
+    "emptyTitle": "You've learned every word at this level",
+    "emptyBody": "Raise your current level in Settings to unlock more.",
+    "error": "Could not save, try again."
+  },
+  "vocabulary": {
+    "title": "Vocabulary",
+    "count": "{total} words",
+    "learnNew": "Learn new words",
+    "review": "Review",
+    "search": "Search word or meaning",
+    "level": "Level",
+    "allLevels": "All levels",
+    "filter": "Filter",
+    "empty": "No words found.",
+    "pagination": "Pagination",
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "grammar": {
+    "title": "Grammar",
+    "learnedCount": "{learned}/{total} grammar points learned",
+    "empty": "No grammar points yet.",
+    "learned": "Learned",
+    "form": "Form",
+    "examples": "Examples",
+    "commonErrors": "Common mistakes",
+    "practice": "Practice",
+    "addToReview": "Add to review",
+    "inReview": "In your review deck",
+    "rule": {
+      "noun": "Noun",
+      "verb_stem": "Verb stem",
+      "stem": "Stem",
+      "after_consonant": "After a consonant",
+      "after_vowel": "After a vowel",
+      "ㅏ_ㅗ": "Stem with ㅏ/ㅗ",
+      "other": "Other stems",
+      "하다": "하다 verbs",
+      "short": "Short form",
+      "long": "Long form",
+      "spoken": "Spoken"
+    },
+    "aiExplanation": "Extra explanation (AI)",
+    "aiGenerated": "AI-generated",
+    "askAi": "Ask AI to explain + make practice"
+  },
+  "reading": {
+    "title": "Reading",
+    "description": "Read and answer. Scored automatically.",
+    "empty": "No reading passages yet.",
+    "aiGenerated": "AI-generated",
+    "source": "Source: {source}",
+    "noQuestions": "No questions for this passage yet."
+  },
+  "ai": {
+    "title": "AI inbox",
+    "description": "AI tasks run on your Claude Pro plan: copy the prompt, paste it into claude.ai, then paste the JSON result back here.",
+    "pending": "Waiting for you",
+    "noPending": "Nothing waiting.",
+    "history": "History",
+    "noHistory": "No tasks yet.",
+    "start": "Start",
+    "topicPlaceholder": "Topic (optional), e.g. 가족",
+    "actions": {
+      "vocab": "Add 2–3 example sentences to words you're learning that have none.",
+      "reading": "Create a passage at your level with multiple-choice questions.",
+      "planner": "Use the last 7 days to adjust next week's targets (max ±20 %)."
+    },
+    "col": {
+      "task": "Task",
+      "status": "Status",
+      "prompt": "Prompt version",
+      "cost": "Cost"
+    },
+    "status": {
+      "queued": "Queued",
+      "running": "Running",
+      "awaiting_manual": "Waiting for your paste",
+      "succeeded": "Done",
+      "failed": "Failed",
+      "invalid_output": "Invalid output"
+    },
+    "tasks": {
+      "writing": {
+        "grade": "Grade writing"
+      },
+      "vocabulary": {
+        "enrich": "Enrich vocabulary examples"
+      },
+      "grammar": {
+        "explain": "Explain grammar"
+      },
+      "reading": {
+        "generate": "Generate a reading passage"
+      },
+      "planner": {
+        "adjust_week": "Adjust next week's plan"
+      },
+      "exam": {
+        "analyze_attempt": "Analyse mock test"
+      },
+      "progress": {
+        "weekly_report": "Weekly report"
+      }
+    },
+    "manualIntro": "Runs on your Claude Pro plan: no API cost.",
+    "step1": "Copy the prompt and paste it into a new chat on claude.ai",
+    "step2": "Paste Claude's whole reply here",
+    "showPrompt": "Show prompt",
+    "copyPrompt": "Copy prompt",
+    "copied": "Copied",
+    "openClaude": "Open claude.ai",
+    "pasteLabel": "JSON result from Claude",
+    "submit": "Check and save",
+    "checking": "Checking…",
+    "invalid": "The result is not valid, so nothing was saved. Copy the repair prompt below, send it to Claude in the same chat, and paste the new result.",
+    "invalidFinal": "Still invalid after the repair, so this task was cancelled. Start it again.",
+    "copyRepair": "Copy repair prompt",
+    "alreadyDone": "This task is complete.",
+    "open": "Open result",
+    "errors": {
+      "generic": "Something went wrong, try again.",
+      "nothing_to_enrich": "No words need examples (learn some new words first).",
+      "no_plan": "No study plan yet.",
+      "no_next_week": "No upcoming week to adjust.",
+      "not_found": "Not found.",
+      "invalid_input": "Invalid input."
+    }
+  },
+  "writing": {
+    "title": "Writing",
+    "description": "Your writing and AI-estimated scores.",
+    "new": "New writing",
+    "newDescription": "Copy a prompt from your book or sample paper, write, then grade it through Claude Pro.",
+    "empty": "No writing yet.",
+    "waiting": "Awaiting grade",
+    "type": "Item type",
+    "types": {
+      "writing_51_52": "Q51–52 (sentence completion)",
+      "writing_53": "Q53 (200–300 chars)",
+      "writing_54": "Q54 (600–700 chars)",
+      "writing_ibt_short": "IBT: short writing",
+      "writing_ibt_essay": "IBT: essay"
+    },
+    "prompt": "Prompt",
+    "promptHint": "Paste or type the prompt (Korean)",
+    "answer": "Answer",
+    "count": "{count} characters",
+    "countRange": "{count} characters (required {min}–{max})",
+    "submit": "Submit for grading",
+    "error": "Could not submit, try again.",
+    "yourAnswer": "Your answer",
+    "waitingLong": "Waiting for grading. Open the AI task to copy the prompt to Claude.",
+    "gradeNow": "Grade now",
+    "score": "Score: {score}/{max}",
+    "aiEstimate": "AI estimate · confidence {pct}%",
+    "rubric": {
+      "content": "Content",
+      "structure": "Structure",
+      "language": "Language"
+    },
+    "corrections": "Corrections",
+    "style": "Style",
+    "modelAnswer": "Model answer"
+  },
+  "listening": {
+    "title": "Listening",
+    "description": "Only audio with a verified source and usage rights.",
+    "emptyTitle": "The listening library is empty",
+    "emptyBody": "No rights-verified audio yet. Meanwhile, listen to official TOPIK papers outside the app.",
+    "source": "Source: {source}",
+    "noQuestions": "No questions for this audio yet.",
+    "audioError": "Could not load the audio.",
+    "noAudioSupport": "Your browser cannot play audio.",
+    "showTranscript": "Show transcript",
+    "hideTranscript": "Hide transcript"
+  },
+  "exam": {
+    "title": "Mock tests",
+    "description": "Timed by the server. Objective items are scored automatically; writing is graded through Claude Pro.",
+    "emptyTitle": "No mock tests yet",
+    "emptyBody": "An admin builds tests from content you're allowed to use, in Content admin.",
+    "minutes": "{n} min",
+    "official": "Official paper",
+    "start": "Start test",
+    "myAttempts": "My attempts",
+    "noAttempts": "No attempts yet.",
+    "status": {
+      "in_progress": "In progress",
+      "submitted": "Submitted, writing pending",
+      "graded": "Graded",
+      "abandoned": "Abandoned"
+    },
+    "rules": "The test submits itself when time runs out. Answers save automatically.",
+    "timeLeft": "Time left",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "saveError": "Save failed, retrying",
+    "closed": "Time is up",
+    "submit": "Submit",
+    "navigator": "Questions",
+    "section": {
+      "listening": "Listening",
+      "reading": "Reading",
+      "writing": "Writing"
+    },
+    "question": "Question {n}",
+    "points": "{n} pts",
+    "answer": "Answer",
+    "choose": "Choose…",
+    "reset": "Reset",
+    "prev": "Previous",
+    "next": "Next",
+    "total": "Scaled total: {score}/{max}",
+    "totalPending": "Total: writing not graded yet",
+    "pending": "Pending",
+    "unanswered": "Blank",
+    "scaledNote": "The total is scaled to the official range; a level is estimated only where a verified conversion table exists.",
+    "gradeWriting": "Grade writing in the AI inbox",
+    "review": "Per question",
+    "analysis": "Analysis",
+    "analyze": "Analyse with AI (Claude Pro)"
+  },
+  "admin": {
+    "back": "Back to app",
+    "audio": "Audio",
+    "exercises": "Items",
+    "mockTests": "Mock tests",
+    "audioRules": "Upload only audio you have rights to. Files are stored unchanged (SHA-256 checked); audio is never generated or edited.",
+    "file": "Audio file",
+    "fileHint": "Pick the original file (mp3, m4a, wav…).",
+    "uploading": "Uploading…",
+    "uploaded": "Uploaded: {path}",
+    "titleField": "Title",
+    "sourceName": "Source",
+    "sourceUrl": "Source URL",
+    "sourceReference": "Reference (question no., paper…)",
+    "level": "Level",
+    "rights": "Usage rights",
+    "rightsValues": {
+      "unknown": "Unknown",
+      "personal_use": "Personal use",
+      "licensed": "Licensed",
+      "public_domain": "Public domain",
+      "prohibited": "Prohibited"
+    },
+    "rightsNotes": "Rights notes",
+    "transcript": "Transcript (if available)",
+    "transcriptSource": "Transcript source",
+    "transcriptOfficial": "Official transcript",
+    "transcriptCurated": "Self-transcribed",
+    "register": "Save draft",
+    "saved": "Saved.",
+    "noAudio": "No audio yet.",
+    "verifyPublish": "Verify and publish",
+    "publishErrors": {
+      "rights": "Cannot publish: usage rights are not valid.",
+      "checksum": "Cannot publish: the file changed (checksum mismatch)."
+    },
+    "exerciseRules": "Official items need a verified answer key to be published. Listening items need published audio.",
+    "type": "Type",
+    "skill": "Skill",
+    "audioField": "Audio",
+    "questionNo": "TOPIK question no.",
+    "pointsField": "Points",
+    "origin": "Origin",
+    "originOfficial": "Official",
+    "originCurated": "Self-written",
+    "promptJson": "Item content (JSON)",
+    "answerKey": "Answer key (JSON)",
+    "explanation": "Explanation (Vietnamese)",
+    "keyVerified": "I checked the answer key",
+    "publishNow": "Publish now",
+    "create": "Create",
+    "invalidFields": "Invalid: {fields}",
+    "kind": "Kind",
+    "format": "Format",
+    "minutesListening": "Listening minutes",
+    "minutesReading": "Reading minutes",
+    "minutesWriting": "Writing minutes",
+    "publish": "Publish",
+    "exercise": "Item",
+    "addItem": "Add item",
+    "gks": "GKS facts",
+    "gksRules": "Every item needs an https source URL. Only verified items are shown to learners.",
+    "factDate": "Date",
+    "intake": "Intake",
+    "factBody": "Details",
+    "factVerified": "I checked this against the official source (publish now)",
+    "archive": "Archive"
+  },
+  "progress": {
+    "title": "Progress",
+    "description": "Study time, accuracy and weekly reports.",
+    "minutes7": "Minutes, last 7 days",
+    "ofTarget": "target {target} min",
+    "streak": "Study streak",
+    "days": "days in a row",
+    "words": "Words known",
+    "grammarKnown": "{n} grammar points",
+    "mock": "Latest mock score",
+    "noMock": "no mock test yet",
+    "dailyTitle": "Minutes per day (28 days)",
+    "minutesUnit": "min",
+    "target": "Target",
+    "date": "Date",
+    "showTable": "Show as table",
+    "skillsTitle": "By skill (7 days)",
+    "skillsNote": "{reviews} card reviews · {done}/{total} tasks done",
+    "weeklyTitle": "Weekly reports",
+    "noWeekly": "The first weekly report is created on Sunday evening.",
+    "weekOf": "Week of {date}",
+    "reportPending": "Numbers saved. Open the AI inbox to write the review with Claude Pro."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "description": "Study reminders, due cards, weekly reports and AI results.",
+    "markAll": "Mark all as read",
+    "empty": "No notifications yet.",
+    "unread": "Unread"
+  },
+  "gks": {
+    "title": "GKS application",
+    "description": "GKS (Embassy track, 2028 intake) dates and requirements, from verified sources only.",
+    "timeline": "Timeline & requirements",
+    "noFacts": "No verified GKS information yet",
+    "noFactsBody": "Items appear only once an admin adds them with an official source link.",
+    "kinds": {
+      "deadline": "Deadline",
+      "requirement": "Requirement",
+      "document": "Document",
+      "info": "Info"
+    },
+    "inDays": "{n} days left",
+    "source": "Source",
+    "verified": "Verified {date}",
+    "addToChecklist": "Add to checklist",
+    "nextDeadline": "Next deadline",
+    "checklist": "Preparation checklist ({done}/{total})",
+    "checklistEmpty": "Add things to prepare, or add them from the timeline.",
+    "markDone": "Mark done",
+    "markUndone": "Mark not done",
+    "remove": "Remove",
+    "newItem": "New to-do",
+    "add": "Add",
+    "disclaimer": "Always check the official NIIED and Korean Embassy announcements before applying."
   }
 }

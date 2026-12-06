@@ -416,6 +416,10 @@ create table progress_snapshots (
 );
 ```
 
+Added in week 6 (migration 0011, ADR-21): `gks_checklist(id, user_id, fact_id → gks_facts null, title, done_at,
+created_at, unique(user_id, fact_id))` with own-rows RLS, and `public.dispatch_cron()` scheduled hourly by pg_cron
+(reads Vault secrets `app_url`, `cron_secret`).
+
 ## 4. RLS policies (pattern)
 
 ```sql
