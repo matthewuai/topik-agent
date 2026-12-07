@@ -6,10 +6,14 @@
 //   grammar_*.json            grammar points (+ optional common_errors and practice MCQs)
 //   grammar_practice_*.json   practice MCQs for grammar points defined elsewhere ({slug, practice})
 //   reading_*.json            reading passages with MCQs
-// Outputs: 02_vocabulary.sql, 03_grammar.sql, 06_grammar_practice.sql, 07_reading.sql
+// Outputs: 02_vocabulary.sql + 03_grammar.sql (base files), 06_grammar_practice.sql, 07_reading.sql,
+//   one 08_vocab_<name>.sql / 09_grammar_<name>.sql per additional data file, 10_grammar_links.sql.
 //
-// Every statement is idempotent (on conflict ...), because `supabase db push --include-seed`
-// re-runs a seed file whenever its content changes.
+// IMPORTANT: `supabase db push --include-seed` runs a seed file only once. When an applied file
+// changes it just records the new hash ("Updating seed hash") and does NOT re-run it. So seeds are
+// append-only, like migrations: add content in a NEW data file (→ new SQL file). Fixing rows that
+// are already in production needs a new data file or a migration. Statements stay idempotent so a
+// local `db reset` (which runs every file) works.
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -76,7 +80,9 @@ const exerciseInsert = (rows) =>
 // ---------------------------------------------------------------- vocabulary
 const vocabKeys = new Set();
 const vocab = [];
+const vocabByFile = new Map();
 for (const file of dataFiles("vocabulary_", ".tsv", "vocabulary_topik1.tsv")) {
+  const vocabStart = vocab.length;
   const rows = readFileSync(join(dataDir, file), "utf8").trim().split("\n").slice(1);
   rows.forEach((line, i) => {
     const [word, pos, vi, en, level] = line.split("\t");
@@ -88,13 +94,18 @@ for (const file of dataFiles("vocabulary_", ".tsv", "vocabulary_topik1.tsv")) {
     vocabKeys.add(key);
     vocab.push(`(${q(word)}, ${q(pos)}, ${q(vi)}, ${q(en)}, ${q(level)}::public.topik_level, ${vocab.length + 1}, 'curated', 'published')`);
   });
+  vocabByFile.set(file, vocab.slice(vocabStart));
 }
-writeFileSync(
-  join(root, "02_vocabulary.sql"),
-  `${header}insert into public.vocabulary (word, pos, meaning_vi, meaning_en, level, frequency_rank, origin, status) values\n` +
-    vocab.join(",\n") +
-    "\non conflict (word, pos, meaning_vi) do nothing;\n",
-);
+const stem = (file) => file.replace(/\.(tsv|json)$/, "").replace(/^(vocabulary|grammar)_/, "");
+for (const [file, rows] of vocabByFile) {
+  writeFileSync(
+    join(root, file === "vocabulary_topik1.tsv" ? "02_vocabulary.sql" : `08_vocab_${stem(file)}.sql`),
+    `${header}-- Source: data/${file}\n` +
+      "insert into public.vocabulary (word, pos, meaning_vi, meaning_en, level, frequency_rank, origin, status) values\n" +
+      rows.join(",\n") +
+      "\non conflict (word, pos, meaning_vi) do nothing;\n",
+  );
+}
 
 // ---------------------------------------------------------------- grammar
 const grammar = dataFiles("grammar_topik", ".json", "grammar_topik1.json").flatMap((f) =>
@@ -120,18 +131,21 @@ for (const f of dataFiles("grammar_practice_", ".json")) {
 }
 const g = grammar.map(
   (p, i) =>
-    `(${q(p.slug)}, ${q(p.pattern)}, ${q(p.level)}::public.topik_level, ${q(p.meaning_vi)}, ${q(p.meaning_en)}, ` +
-    `${j(p.form_rules)}, ${j(p.examples ?? [])}, ${j(p.common_errors ?? [])}, ${i + 1}, 'curated', 'published')`,
+    [p.file, `(${q(p.slug)}, ${q(p.pattern)}, ${q(p.level)}::public.topik_level, ${q(p.meaning_vi)}, ${q(p.meaning_en)}, ` +
+    `${j(p.form_rules)}, ${j(p.examples ?? [])}, ${j(p.common_errors ?? [])}, ${i + 1}, 'curated', 'published')`],
 );
-writeFileSync(
-  join(root, "03_grammar.sql"),
-  `${header}insert into public.grammar_points (slug, pattern, level, meaning_vi, meaning_en, form_rules, examples, common_errors, sequence, origin, status) values\n` +
-    g.join(",\n") +
-    "\non conflict (slug) do update set pattern = excluded.pattern, level = excluded.level, meaning_vi = excluded.meaning_vi,\n" +
-    "  meaning_en = excluded.meaning_en, form_rules = excluded.form_rules, examples = excluded.examples,\n" +
-    "  common_errors = excluded.common_errors, sequence = excluded.sequence\n" +
-    "where public.grammar_points.origin = 'curated';\n",
-);
+for (const file of new Set(grammar.map((p) => p.file))) {
+  writeFileSync(
+    join(root, file === "grammar_topik1.json" ? "03_grammar.sql" : `09_grammar_${stem(file)}.sql`),
+    `${header}-- Source: data/${file}\n` +
+      "insert into public.grammar_points (slug, pattern, level, meaning_vi, meaning_en, form_rules, examples, common_errors, sequence, origin, status) values\n" +
+      g.filter(([f]) => f === file).map(([, row]) => row).join(",\n") +
+      "\non conflict (slug) do update set pattern = excluded.pattern, level = excluded.level, meaning_vi = excluded.meaning_vi,\n" +
+      "  meaning_en = excluded.meaning_en, form_rules = excluded.form_rules, examples = excluded.examples,\n" +
+      "  common_errors = excluded.common_errors, sequence = excluded.sequence\n" +
+      "where public.grammar_points.origin = 'curated';\n",
+  );
+}
 
 // ---------------------------------------------------------------- grammar practice (one lesson per point)
 const lessons = [];
@@ -164,6 +178,14 @@ writeFileSync(
     `where g.slug in (${practiceSlugs.map(q).join(", ")})\non conflict do nothing;\n\n` +
     exerciseInsert(practiceRows),
 );
+
+// Links practice lessons to grammar points; sorts after every 09_grammar_* file. Production runs a
+// seed file only once, so when you add a grammar data file later, bump the date suffix.
+const linkSql =
+  "insert into public.lesson_grammar (lesson_id, grammar_id)\n" +
+  "select l.id, g.id from public.lessons l join public.grammar_points g on l.slug = 'grammar-' || g.slug\n" +
+  `where g.slug in (${practiceSlugs.map(q).join(", ")})\non conflict do nothing;\n`;
+writeFileSync(join(root, "10_grammar_links_2026_12.sql"), header + linkSql);
 
 // ---------------------------------------------------------------- reading
 const passages = [];
