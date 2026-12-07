@@ -1,0 +1,594 @@
+word	pos	meaning_vi	meaning_en	level
+그분	pron	vị ấy, người ấy (kính ngữ)	that person (honorific)	topik1_1
+여러분	pron	các bạn, quý vị	everyone, you all	topik1_1
+자기	pron	bản thân, mình	oneself	topik1_2
+무슨	det	gì, nào (trước danh từ)	what kind of	topik1_1
+어느	det	nào	which	topik1_1
+어떤	det	như thế nào, loại nào	what kind of, some	topik1_1
+이	det	này	this	topik1_1
+그	det	đó, ấy	that	topik1_1
+모든	det	tất cả, mọi	all, every	topik1_2
+새	det	mới	new	topik1_2
+여섯	num	sáu	six	topik1_1
+일곱	num	bảy	seven	topik1_1
+여덟	num	tám	eight	topik1_1
+아홉	num	chín	nine	topik1_1
+열	num	mười	ten	topik1_1
+스물	num	hai mươi	twenty	topik1_1
+서른	num	ba mươi	thirty	topik1_2
+마흔	num	bốn mươi	forty	topik1_2
+쉰	num	năm mươi	fifty	topik1_2
+사	num	bốn (Hán Hàn)	four (Sino-Korean)	topik1_1
+오	num	năm (Hán Hàn)	five (Sino-Korean)	topik1_1
+육	num	sáu (Hán Hàn)	six (Sino-Korean)	topik1_1
+칠	num	bảy (Hán Hàn)	seven (Sino-Korean)	topik1_1
+팔	num	tám (Hán Hàn)	eight (Sino-Korean)	topik1_1
+구	num	chín (Hán Hàn)	nine (Sino-Korean)	topik1_1
+영	num	không (số 0)	zero	topik1_1
+공	num	số không (đọc số điện thoại)	zero (in phone numbers)	topik1_1
+첫째	num	thứ nhất	first	topik1_2
+번째	noun	lần thứ, thứ (thứ tự)	-th (ordinal)	topik1_2
+개	noun	cái, chiếc (đơn vị đếm đồ vật)	counter for things	topik1_1
+명	noun	người (đơn vị đếm người)	counter for people	topik1_1
+분	noun	vị (đếm người, kính ngữ)	counter for people (honorific)	topik1_1
+마리	noun	con (đơn vị đếm động vật)	counter for animals	topik1_1
+권	noun	quyển, cuốn	counter for books	topik1_1
+잔	noun	cốc, chén, ly	counter for cups/glasses	topik1_1
+병	noun	chai	bottle; counter for bottles	topik1_1
+장	noun	tờ, tấm	counter for sheets/tickets	topik1_1
+대	noun	chiếc (đếm xe, máy móc)	counter for vehicles/machines	topik1_2
+번	noun	lần; số	time(s); number	topik1_1
+살	noun	tuổi	years old	topik1_1
+층	noun	tầng	floor, story	topik1_1
+그릇	noun	bát, tô	bowl; counter for bowls	topik1_2
+켤레	noun	đôi (giày, tất)	pair (shoes, socks)	topik1_2
+벌	noun	bộ (quần áo)	counter for clothes	topik1_2
+초	noun	giây	second	topik1_2
+월	noun	tháng	month	topik1_1
+일월	noun	tháng một	January	topik1_1
+유월	noun	tháng sáu	June	topik1_1
+시월	noun	tháng mười	October	topik1_1
+십이월	noun	tháng mười hai	December	topik1_1
+요즘	noun	dạo này	these days	topik1_1
+오전	noun	buổi sáng (AM)	morning, a.m.	topik1_1
+오후	noun	buổi chiều (PM)	afternoon, p.m.	topik1_1
+새벽	noun	rạng sáng	dawn, early morning	topik1_2
+낮	noun	ban ngày	daytime	topik1_1
+매일	noun	mỗi ngày	every day	topik1_1
+매주	noun	mỗi tuần	every week	topik1_2
+매년	noun	mỗi năm	every year	topik1_2
+올해	noun	năm nay	this year	topik1_1
+작년	noun	năm ngoái	last year	topik1_1
+내년	noun	năm sau	next year	topik1_1
+이번	noun	lần này	this time	topik1_1
+다음	noun	tiếp theo, sau	next	topik1_1
+지난	det	vừa qua, trước	last, past	topik1_1
+지난주	noun	tuần trước	last week	topik1_1
+이번 주	noun	tuần này	this week	topik1_1
+다음 주	noun	tuần sau	next week	topik1_1
+모레	noun	ngày kia	the day after tomorrow	topik1_2
+그저께	noun	hôm kia	the day before yesterday	topik1_2
+방학	noun	kỳ nghỉ (trường học)	school vacation	topik1_1
+휴가	noun	kỳ nghỉ phép	vacation, leave	topik1_2
+휴일	noun	ngày nghỉ	holiday, day off	topik1_2
+명절	noun	ngày lễ truyền thống	traditional holiday	topik1_2
+설날	noun	Tết Nguyên đán	Lunar New Year	topik1_2
+추석	noun	Tết Trung thu (Hàn)	Chuseok	topik1_2
+파티	noun	bữa tiệc	party	topik1_1
+날짜	noun	ngày tháng	date	topik1_2
+처음	noun	lần đầu, ban đầu	first time, beginning	topik1_1
+마지막	noun	cuối cùng	last, final	topik1_2
+동안	noun	trong khoảng (thời gian)	during, for	topik1_2
+전	noun	trước	before	topik1_1
+후	noun	sau	after	topik1_1
+때	noun	lúc, khi	time, when	topik1_1
+중	noun	trong, giữa; đang	among; in the middle of	topik1_2
+쯤	noun	khoảng	about, around	topik1_1
+부모님	noun	bố mẹ	parents	topik1_1
+할머니	noun	bà	grandmother	topik1_1
+할아버지	noun	ông	grandfather	topik1_1
+남편	noun	chồng	husband	topik1_1
+아내	noun	vợ	wife	topik1_1
+아들	noun	con trai	son	topik1_1
+딸	noun	con gái	daughter	topik1_1
+남동생	noun	em trai	younger brother	topik1_1
+여동생	noun	em gái	younger sister	topik1_1
+형제	noun	anh em	siblings	topik1_2
+삼촌	noun	chú (em trai bố)	uncle	topik1_2
+이모	noun	dì	aunt (mother's sister)	topik1_2
+사촌	noun	anh chị em họ	cousin	topik1_2
+아기	noun	em bé	baby	topik1_1
+어린이	noun	trẻ em	child	topik1_2
+어른	noun	người lớn	adult	topik1_2
+손님	noun	khách	guest, customer	topik1_1
+주인	noun	chủ	owner, host	topik1_2
+남자 친구	noun	bạn trai	boyfriend	topik1_1
+여자 친구	noun	bạn gái	girlfriend	topik1_1
+선배	noun	tiền bối, đàn anh/chị	senior	topik1_2
+후배	noun	hậu bối, đàn em	junior	topik1_2
+동료	noun	đồng nghiệp	colleague	topik1_2
+이웃	noun	hàng xóm	neighbor	topik1_2
+외국인	noun	người nước ngoài	foreigner	topik1_1
+유학생	noun	du học sinh	international student	topik1_1
+대학생	noun	sinh viên đại học	university student	topik1_1
+고등학생	noun	học sinh cấp ba	high school student	topik1_2
+가수	noun	ca sĩ	singer	topik1_1
+배우	noun	diễn viên	actor	topik1_1
+간호사	noun	y tá	nurse	topik1_1
+경찰	noun	cảnh sát	police	topik1_1
+요리사	noun	đầu bếp	cook, chef	topik1_1
+기자	noun	nhà báo	reporter	topik1_2
+변호사	noun	luật sư	lawyer	topik1_2
+교수	noun	giáo sư	professor	topik1_2
+주부	noun	nội trợ	homemaker	topik1_2
+점원	noun	nhân viên bán hàng	store clerk	topik1_2
+운전기사	noun	tài xế	driver	topik1_2
+사장님	noun	giám đốc, ông chủ	boss, company president	topik1_2
+직원	noun	nhân viên	employee, staff	topik1_2
+중국	noun	Trung Quốc	China	topik1_1
+일본	noun	Nhật Bản	Japan	topik1_1
+미국	noun	Mỹ	USA	topik1_1
+영국	noun	Anh	UK	topik1_1
+프랑스	noun	Pháp	France	topik1_1
+독일	noun	Đức	Germany	topik1_1
+서울	noun	Seoul	Seoul	topik1_1
+부산	noun	Busan	Busan	topik1_1
+제주도	noun	đảo Jeju	Jeju Island	topik1_1
+영어	noun	tiếng Anh	English	topik1_1
+중국어	noun	tiếng Trung	Chinese	topik1_1
+일본어	noun	tiếng Nhật	Japanese	topik1_1
+베트남어	noun	tiếng Việt	Vietnamese	topik1_1
+한글	noun	chữ Hangeul	Hangeul	topik1_1
+얼굴	noun	khuôn mặt	face	topik1_1
+코	noun	mũi	nose	topik1_1
+입	noun	miệng	mouth	topik1_1
+귀	noun	tai	ear	topik1_1
+이	noun	răng	tooth	topik1_2
+목	noun	cổ, họng	neck, throat	topik1_1
+어깨	noun	vai	shoulder	topik1_2
+팔	noun	cánh tay	arm	topik1_1
+다리	noun	chân (từ hông xuống)	leg	topik1_1
+배	noun	bụng	stomach, belly	topik1_1
+허리	noun	eo, lưng dưới	waist, lower back	topik1_2
+등	noun	lưng	back	topik1_2
+키	noun	chiều cao	height	topik1_1
+감기약	noun	thuốc cảm	cold medicine	topik1_2
+열	noun	sốt	fever	topik1_2
+기침	noun	ho	cough	topik1_2
+병	noun	bệnh	illness	topik1_2
+입원	noun	nhập viện	hospitalization	topik1_2
+퇴원	noun	xuất viện	discharge from hospital	topik1_2
+치과	noun	nha khoa	dentist's	topik1_2
+아파트	noun	căn hộ chung cư	apartment	topik1_1
+부엌	noun	nhà bếp	kitchen	topik1_1
+거실	noun	phòng khách	living room	topik1_1
+침실	noun	phòng ngủ	bedroom	topik1_2
+문	noun	cửa	door	topik1_1
+창문	noun	cửa sổ	window	topik1_1
+책상	noun	bàn học	desk	topik1_1
+의자	noun	ghế	chair	topik1_1
+침대	noun	giường	bed	topik1_1
+냉장고	noun	tủ lạnh	refrigerator	topik1_1
+세탁기	noun	máy giặt	washing machine	topik1_2
+에어컨	noun	điều hòa	air conditioner	topik1_2
+시계	noun	đồng hồ	clock, watch	topik1_1
+거울	noun	gương	mirror	topik1_2
+우산	noun	ô, dù	umbrella	topik1_1
+안경	noun	kính mắt	glasses	topik1_1
+지갑	noun	ví	wallet	topik1_1
+열쇠	noun	chìa khóa	key	topik1_2
+휴지	noun	giấy vệ sinh, khăn giấy	tissue, toilet paper	topik1_2
+비누	noun	xà phòng	soap	topik1_2
+수건	noun	khăn tắm	towel	topik1_2
+치약	noun	kem đánh răng	toothpaste	topik1_2
+칫솔	noun	bàn chải đánh răng	toothbrush	topik1_2
+종이	noun	giấy	paper	topik1_1
+볼펜	noun	bút bi	ballpoint pen	topik1_1
+지우개	noun	cục tẩy	eraser	topik1_1
+사전	noun	từ điển	dictionary	topik1_1
+편지	noun	lá thư	letter	topik1_1
+엽서	noun	bưu thiếp	postcard	topik1_2
+소포	noun	bưu kiện	parcel	topik1_2
+표	noun	vé	ticket	topik1_1
+여권	noun	hộ chiếu	passport	topik1_2
+카드	noun	thẻ	card	topik1_1
+꽃	noun	hoa	flower	topik1_1
+나무	noun	cây	tree	topik1_1
+산	noun	núi	mountain	topik1_1
+바다	noun	biển	sea	topik1_1
+강	noun	sông	river	topik1_1
+하늘	noun	bầu trời	sky	topik1_1
+구름	noun	mây	cloud	topik1_2
+바람	noun	gió	wind	topik1_1
+해	noun	mặt trời; năm	sun; year	topik1_2
+별	noun	ngôi sao	star	topik1_2
+동물	noun	động vật	animal	topik1_1
+개	noun	con chó	dog	topik1_1
+고양이	noun	con mèo	cat	topik1_1
+새	noun	con chim	bird	topik1_1
+소	noun	con bò	cow	topik1_2
+돼지	noun	con lợn	pig	topik1_2
+닭	noun	con gà	chicken	topik1_2
+물고기	noun	con cá	fish (animal)	topik1_2
+과자	noun	bánh kẹo, snack	snack, cookie	topik1_1
+라면	noun	mì gói	instant noodles	topik1_1
+비빔밥	noun	cơm trộn	bibimbap	topik1_1
+불고기	noun	thịt bò xào kiểu Hàn	bulgogi	topik1_1
+떡볶이	noun	bánh gạo cay	tteokbokki	topik1_1
+김밥	noun	cơm cuộn	gimbap	topik1_1
+냉면	noun	mì lạnh	cold noodles	topik1_2
+국	noun	canh	soup	topik1_1
+찌개	noun	món hầm, canh đặc	stew	topik1_2
+반찬	noun	món ăn kèm	side dish	topik1_2
+쌀	noun	gạo	rice (uncooked)	topik1_2
+계란	noun	trứng gà	egg	topik1_1
+야채	noun	rau	vegetables	topik1_1
+채소	noun	rau củ	vegetables	topik1_2
+소고기	noun	thịt bò	beef	topik1_1
+돼지고기	noun	thịt lợn	pork	topik1_1
+닭고기	noun	thịt gà	chicken (meat)	topik1_1
+배	noun	quả lê	pear	topik1_1
+딸기	noun	dâu tây	strawberry	topik1_1
+바나나	noun	chuối	banana	topik1_1
+포도	noun	nho	grape	topik1_1
+수박	noun	dưa hấu	watermelon	topik1_1
+귤	noun	quýt	tangerine	topik1_2
+주스	noun	nước ép	juice	topik1_1
+맥주	noun	bia	beer	topik1_1
+술	noun	rượu	alcohol	topik1_1
+녹차	noun	trà xanh	green tea	topik1_1
+설탕	noun	đường	sugar	topik1_2
+소금	noun	muối	salt	topik1_2
+아이스크림	noun	kem	ice cream	topik1_1
+케이크	noun	bánh ngọt	cake	topik1_1
+메뉴	noun	thực đơn	menu	topik1_1
+식사	noun	bữa ăn	meal	topik1_2
+아침밥	noun	bữa sáng	breakfast	topik1_1
+맛	noun	vị	taste	topik1_1
+숟가락	noun	cái thìa	spoon	topik1_1
+젓가락	noun	đôi đũa	chopsticks	topik1_1
+접시	noun	đĩa	plate	topik1_2
+컵	noun	cốc	cup	topik1_1
+치마	noun	váy	skirt	topik1_1
+바지	noun	quần	pants	topik1_1
+티셔츠	noun	áo phông	T-shirt	topik1_1
+셔츠	noun	áo sơ mi	shirt	topik1_1
+코트	noun	áo khoác dài	coat	topik1_2
+양말	noun	tất	socks	topik1_1
+구두	noun	giày da	dress shoes	topik1_2
+운동화	noun	giày thể thao	sneakers	topik1_1
+색	noun	màu	color	topik1_1
+색깔	noun	màu sắc	color	topik1_1
+빨간색	noun	màu đỏ	red	topik1_1
+파란색	noun	màu xanh dương	blue	topik1_1
+노란색	noun	màu vàng	yellow	topik1_1
+하얀색	noun	màu trắng	white	topik1_1
+검은색	noun	màu đen	black	topik1_1
+초록색	noun	màu xanh lá	green	topik1_1
+크기	noun	kích cỡ	size	topik1_2
+사이즈	noun	cỡ	size	topik1_2
+슈퍼마켓	noun	siêu thị	supermarket	topik1_1
+마트	noun	siêu thị	mart	topik1_1
+빵집	noun	tiệm bánh	bakery	topik1_1
+서점	noun	hiệu sách	bookstore	topik1_1
+꽃집	noun	cửa hàng hoa	flower shop	topik1_2
+미용실	noun	tiệm làm tóc	hair salon	topik1_2
+영화관	noun	rạp chiếu phim	movie theater	topik1_1
+극장	noun	nhà hát, rạp	theater	topik1_2
+박물관	noun	bảo tàng	museum	topik1_2
+미술관	noun	bảo tàng mỹ thuật	art gallery	topik1_2
+운동장	noun	sân vận động (trường)	playground, field	topik1_2
+수영장	noun	bể bơi	swimming pool	topik1_1
+놀이공원	noun	công viên giải trí	amusement park	topik1_2
+동물원	noun	sở thú	zoo	topik1_2
+교회	noun	nhà thờ	church	topik1_2
+절	noun	chùa	Buddhist temple	topik1_2
+사무실	noun	văn phòng	office	topik1_1
+정류장	noun	trạm xe buýt	bus stop	topik1_2
+지하철역	noun	ga tàu điện ngầm	subway station	topik1_1
+기차	noun	tàu hỏa	train	topik1_1
+배	noun	thuyền, tàu thủy	boat, ship	topik1_2
+자전거	noun	xe đạp	bicycle	topik1_1
+오토바이	noun	xe máy	motorcycle	topik1_2
+표지판	noun	biển báo	sign	topik1_2
+신호등	noun	đèn giao thông	traffic light	topik1_2
+횡단보도	noun	vạch qua đường	crosswalk	topik1_2
+사거리	noun	ngã tư	intersection	topik1_2
+근처	noun	gần đây, lân cận	nearby	topik1_1
+오른쪽	noun	bên phải	right side	topik1_1
+왼쪽	noun	bên trái	left side	topik1_1
+가운데	noun	ở giữa	middle	topik1_2
+건너편	noun	phía đối diện	the other side	topik1_2
+쪽	noun	phía, hướng	side, direction	topik1_2
+동쪽	noun	phía đông	east	topik1_2
+서쪽	noun	phía tây	west	topik1_2
+남쪽	noun	phía nam	south	topik1_2
+북쪽	noun	phía bắc	north	topik1_2
+축구	noun	bóng đá	soccer	topik1_1
+야구	noun	bóng chày	baseball	topik1_1
+농구	noun	bóng rổ	basketball	topik1_1
+수영	noun	bơi lội	swimming	topik1_1
+테니스	noun	quần vợt	tennis	topik1_1
+등산	noun	leo núi	hiking	topik1_1
+요리	noun	nấu ăn	cooking	topik1_1
+게임	noun	trò chơi	game	topik1_1
+그림	noun	bức tranh	picture, drawing	topik1_1
+춤	noun	điệu nhảy	dance	topik1_2
+드라마	noun	phim truyền hình	TV drama	topik1_1
+콘서트	noun	buổi hòa nhạc	concert	topik1_2
+쇼핑	noun	mua sắm	shopping	topik1_1
+산책	noun	đi dạo	walk, stroll	topik1_2
+낚시	noun	câu cá	fishing	topik1_2
+사진기	noun	máy ảnh	camera	topik1_2
+피아노	noun	đàn piano	piano	topik1_2
+기타	noun	đàn guitar	guitar	topik1_2
+소설	noun	tiểu thuyết	novel	topik1_2
+잡지	noun	tạp chí	magazine	topik1_2
+뜻	noun	nghĩa	meaning	topik1_2
+단어	noun	từ vựng	word	topik1_1
+문장	noun	câu	sentence	topik1_2
+질문	noun	câu hỏi	question	topik1_1
+대답	noun	câu trả lời	answer	topik1_1
+발음	noun	phát âm	pronunciation	topik1_2
+교과서	noun	sách giáo khoa	textbook	topik1_2
+반	noun	lớp; một nửa	class; half	topik1_1
+학년	noun	năm học (lớp mấy)	school year, grade	topik1_2
+학기	noun	học kỳ	semester	topik1_2
+성적	noun	thành tích, điểm số	grades	topik1_2
+점수	noun	điểm số	score	topik1_2
+입학	noun	nhập học	admission, entering school	topik1_2
+생활	noun	cuộc sống, sinh hoạt	life, daily living	topik1_2
+일기	noun	nhật ký	diary	topik1_2
+꿈	noun	giấc mơ, ước mơ	dream	topik1_2
+마음	noun	tấm lòng, tâm trạng	heart, mind	topik1_2
+사랑	noun	tình yêu	love	topik1_1
+얘기	noun	câu chuyện	talk, story	topik1_2
+소식	noun	tin tức	news	topik1_2
+소리	noun	âm thanh	sound	topik1_2
+목소리	noun	giọng nói	voice	topik1_2
+모양	noun	hình dáng	shape	topik1_2
+물건	noun	đồ vật	thing, item	topik1_2
+자리	noun	chỗ ngồi, vị trí	seat, place	topik1_2
+거	noun	cái, thứ (khẩu ngữ)	thing (colloquial)	topik1_1
+것	noun	cái, điều	thing	topik1_1
+곳	noun	nơi, chỗ	place	topik1_1
+데	noun	chỗ, nơi	place	topik1_2
+전화번호	noun	số điện thoại	phone number	topik1_1
+문자	noun	tin nhắn	text message	topik1_2
+인사	noun	chào hỏi	greeting	topik1_2
+부탁	noun	nhờ vả	request, favor	topik1_2
+초대	noun	lời mời	invitation	topik1_2
+대화	noun	cuộc hội thoại	conversation	topik1_2
+주문	noun	gọi món, đặt hàng	order	topik1_2
+예약	noun	đặt trước	reservation	topik1_2
+계산	noun	tính tiền	payment, calculation	topik1_2
+거스름돈	noun	tiền thối lại	change (money)	topik1_2
+할인	noun	giảm giá	discount	topik1_2
+월급	noun	lương tháng	monthly salary	topik1_2
+여름 방학	noun	nghỉ hè	summer vacation	topik1_2
+기차표	noun	vé tàu	train ticket	topik1_2
+비행기표	noun	vé máy bay	plane ticket	topik1_2
+짐	noun	hành lý	luggage	topik1_2
+기념품	noun	quà lưu niệm	souvenir	topik1_2
+경치	noun	phong cảnh	scenery	topik1_2
+구경	noun	tham quan, ngắm	sightseeing	topik1_2
+관광	noun	du lịch, tham quan	tourism	topik1_2
+보이다	verb	được nhìn thấy	to be seen	topik1_2
+들리다	verb	được nghe thấy	to be heard	topik1_2
+웃다	verb	cười	to laugh, smile	topik1_1
+울다	verb	khóc	to cry	topik1_1
+놀다	verb	chơi	to play, hang out	topik1_1
+부르다	verb	gọi; hát	to call; to sing	topik1_1
+걸다	verb	gọi (điện); treo	to make (a call); to hang	topik1_2
+닦다	verb	lau, đánh (răng)	to wipe, brush	topik1_2
+빨다	verb	giặt	to wash (clothes)	topik1_2
+청소하다	verb	dọn dẹp	to clean	topik1_1
+요리하다	verb	nấu ăn	to cook	topik1_1
+운동하다	verb	tập thể dục	to exercise	topik1_1
+여행하다	verb	du lịch	to travel	topik1_1
+쇼핑하다	verb	mua sắm	to shop	topik1_1
+전화하다	verb	gọi điện	to call	topik1_1
+산책하다	verb	đi dạo	to take a walk	topik1_2
+샤워하다	verb	tắm vòi sen	to shower	topik1_1
+세수하다	verb	rửa mặt	to wash one's face	topik1_2
+노래하다	verb	hát	to sing	topik1_1
+춤추다	verb	nhảy múa	to dance	topik1_2
+그리다	verb	vẽ	to draw	topik1_1
+찍다	verb	chụp (ảnh)	to take (a photo)	topik1_1
+치다	verb	chơi (đàn, tennis); đánh	to play (piano, tennis); to hit	topik1_2
+켜다	verb	bật	to turn on	topik1_2
+끄다	verb	tắt	to turn off	topik1_2
+신다	verb	đi (giày, tất)	to wear (shoes, socks)	topik1_2
+쓰다	verb	đội (mũ), đeo (kính)	to wear (hat, glasses)	topik1_2
+쓰다	adj	đắng	bitter	topik1_2
+끼다	verb	đeo (nhẫn, găng)	to wear (ring, gloves)	topik1_2
+갈아타다	verb	chuyển (xe)	to transfer	topik1_2
+건너다	verb	băng qua	to cross	topik1_2
+지나다	verb	đi qua; trôi qua	to pass	topik1_2
+올라가다	verb	đi lên	to go up	topik1_2
+내려가다	verb	đi xuống	to go down	topik1_2
+들어오다	verb	đi vào	to come in	topik1_2
+나가다	verb	đi ra	to go out	topik1_1
+돌아오다	verb	quay về	to come back	topik1_1
+다니다	verb	đi lại, đi (học/làm) thường xuyên	to attend, commute	topik1_1
+달리다	verb	chạy	to run	topik1_2
+뛰다	verb	chạy, nhảy	to run, jump	topik1_2
+가지다	verb	có, cầm	to have, hold	topik1_2
+가져가다	verb	mang đi	to take (something)	topik1_2
+가져오다	verb	mang đến	to bring	topik1_2
+드리다	verb	biếu, dâng (kính ngữ của 주다)	to give (honorific)	topik1_2
+드시다	verb	ăn, uống (kính ngữ)	to eat/drink (honorific)	topik1_2
+주무시다	verb	ngủ (kính ngữ)	to sleep (honorific)	topik1_2
+계시다	verb	ở, có (kính ngữ của 있다)	to be (honorific)	topik1_2
+말씀하다	verb	nói (kính ngữ)	to speak (honorific)	topik1_2
+여쭙다	verb	hỏi (khiêm nhường)	to ask (humble)	topik1_2
+묻다	verb	hỏi	to ask	topik1_2
+대답하다	verb	trả lời	to answer	topik1_2
+질문하다	verb	đặt câu hỏi	to ask a question	topik1_2
+설명하다	verb	giải thích	to explain	topik1_2
+이해하다	verb	hiểu	to understand	topik1_2
+외우다	verb	học thuộc	to memorize	topik1_2
+잊다	verb	quên	to forget	topik1_2
+잊어버리다	verb	quên mất	to forget completely	topik1_2
+기억하다	verb	nhớ	to remember	topik1_2
+알리다	verb	thông báo	to inform	topik1_2
+가르쳐 주다	verb	chỉ cho, dạy cho	to teach, tell	topik1_2
+바꾸다	verb	đổi	to change, exchange	topik1_2
+고르다	verb	chọn	to choose	topik1_2
+고치다	verb	sửa	to fix	topik1_2
+버리다	verb	vứt	to throw away	topik1_2
+넣다	verb	cho vào	to put in	topik1_2
+놓다	verb	đặt, để	to put, place	topik1_2
+두다	verb	để, đặt	to put, leave	topik1_2
+꺼내다	verb	lấy ra	to take out	topik1_2
+들다	verb	cầm, xách	to hold, carry	topik1_2
+싸다	verb	gói	to wrap, pack	topik1_2
+자르다	verb	cắt	to cut	topik1_2
+굽다	verb	nướng	to grill, bake	topik1_2
+끓이다	verb	đun sôi, nấu	to boil	topik1_2
+신청하다	verb	đăng ký	to apply	topik1_2
+예약하다	verb	đặt trước	to reserve	topik1_2
+주문하다	verb	gọi món, đặt hàng	to order	topik1_2
+계산하다	verb	tính tiền	to pay, calculate	topik1_2
+초대하다	verb	mời	to invite	topik1_2
+부탁하다	verb	nhờ	to ask a favor	topik1_2
+약속하다	verb	hẹn	to promise, make plans	topik1_2
+연락하다	verb	liên lạc	to contact	topik1_2
+축하하다	verb	chúc mừng	to congratulate	topik1_2
+결혼하다	verb	kết hôn	to marry	topik1_2
+졸업하다	verb	tốt nghiệp	to graduate	topik1_2
+입학하다	verb	nhập học	to enter school	topik1_2
+이사하다	verb	chuyển nhà	to move house	topik1_2
+출근하다	verb	đi làm	to go to work	topik1_2
+퇴근하다	verb	tan làm	to leave work	topik1_2
+구경하다	verb	tham quan, ngắm	to look around	topik1_2
+사랑하다	verb	yêu	to love	topik1_1
+걱정하다	verb	lo lắng	to worry	topik1_2
+웃기다	verb	gây cười	to be funny	topik1_2
+늦다	verb	muộn, trễ	to be late	topik1_2
+늦잠을 자다	verb	ngủ quên, ngủ dậy muộn	to oversleep	topik1_2
+지각하다	verb	đến muộn	to be late (for school/work)	topik1_2
+죽다	verb	chết	to die	topik1_2
+태어나다	verb	sinh ra	to be born	topik1_2
+자라다	verb	lớn lên	to grow up	topik1_2
+모이다	verb	tập hợp	to gather	topik1_2
+모으다	verb	gom, tiết kiệm	to collect, save	topik1_2
+나누다	verb	chia	to divide, share	topik1_2
+빌려주다	verb	cho mượn	to lend	topik1_2
+갚다	verb	trả (nợ)	to pay back	topik1_2
+잃다	verb	mất	to lose	topik1_2
+떨어지다	verb	rơi; trượt (thi)	to fall; to fail	topik1_2
+붙다	verb	dính; đỗ (thi)	to stick; to pass	topik1_2
+생기다	verb	xuất hiện, có (sự việc)	to come about, arise	topik1_2
+되다	verb	trở thành	to become	topik1_2
+그치다	verb	tạnh, ngừng	to stop (rain)	topik1_2
+불다	verb	thổi	to blow	topik1_2
+맑다	adj	trong, quang đãng	clear, sunny	topik1_2
+흐리다	adj	âm u	cloudy	topik1_2
+따뜻하다	adj	ấm áp	warm	topik1_1
+시원하다	adj	mát mẻ	cool	topik1_1
+쌀쌀하다	adj	se lạnh	chilly	topik1_2
+뜨겁다	adj	nóng (vật)	hot (to touch)	topik1_2
+차갑다	adj	lạnh (vật)	cold (to touch)	topik1_2
+길다	adj	dài	long	topik1_1
+짧다	adj	ngắn	short	topik1_1
+높다	adj	cao	high	topik1_1
+낮다	adj	thấp	low	topik1_1
+넓다	adj	rộng	wide, spacious	topik1_1
+좁다	adj	hẹp	narrow	topik1_1
+무겁다	adj	nặng	heavy	topik1_1
+가볍다	adj	nhẹ	light	topik1_1
+빠르다	adj	nhanh	fast	topik1_1
+느리다	adj	chậm	slow	topik1_2
+밝다	adj	sáng	bright	topik1_2
+어둡다	adj	tối	dark	topik1_2
+달다	adj	ngọt	sweet	topik1_1
+맵다	adj	cay	spicy	topik1_1
+짜다	adj	mặn	salty	topik1_1
+시다	adj	chua	sour	topik1_2
+싱겁다	adj	nhạt	bland	topik1_2
+배고프다	adj	đói	hungry	topik1_1
+배부르다	adj	no	full	topik1_1
+목마르다	adj	khát	thirsty	topik1_2
+졸리다	adj	buồn ngủ	sleepy	topik1_2
+멋있다	adj	ngầu, đẹp	cool, stylish	topik1_1
+귀엽다	adj	dễ thương	cute	topik1_1
+아름답다	adj	đẹp	beautiful	topik1_2
+잘생기다	adj	đẹp trai	handsome	topik1_2
+젊다	adj	trẻ	young	topik1_2
+늙다	verb	già đi	to grow old	topik1_2
+착하다	adj	hiền lành, tốt bụng	kind, good-natured	topik1_2
+재미없다	adj	chán, không thú vị	boring	topik1_1
+즐겁다	adj	vui vẻ	enjoyable	topik1_2
+행복하다	adj	hạnh phúc	happy	topik1_2
+외롭다	adj	cô đơn	lonely	topik1_2
+심심하다	adj	buồn chán	bored	topik1_2
+부럽다	adj	ghen tị, ngưỡng mộ	envious	topik1_2
+부끄럽다	adj	xấu hổ	shy, ashamed	topik1_2
+화나다	verb	tức giận	to get angry	topik1_2
+놀라다	verb	ngạc nhiên	to be surprised	topik1_2
+반갑다	adj	vui (được gặp)	glad (to meet)	topik1_1
+고맙다	adj	biết ơn	thankful	topik1_1
+미안하다	adj	xin lỗi, áy náy	sorry	topik1_1
+힘들다	adj	vất vả, mệt	hard, tiring	topik1_1
+시끄럽다	adj	ồn ào	noisy	topik1_2
+편리하다	adj	tiện lợi	convenient	topik1_2
+위험하다	adj	nguy hiểm	dangerous	topik1_2
+안전하다	adj	an toàn	safe	topik1_2
+건강하다	adj	khỏe mạnh	healthy	topik1_2
+똑똑하다	adj	thông minh	smart	topik1_2
+부지런하다	adj	chăm chỉ	diligent	topik1_2
+게으르다	adj	lười	lazy	topik1_2
+비다	verb	trống	to be empty	topik1_2
+충분하다	adj	đủ	enough	topik1_2
+급하다	adj	gấp	urgent	topik1_2
+친하다	adj	thân	close (friends)	topik1_2
+이상하다	adj	lạ	strange	topik1_2
+신기하다	adj	kỳ lạ, thú vị	amazing, fascinating	topik1_2
+훌륭하다	adj	xuất sắc	excellent	topik1_2
+간단하다	adj	đơn giản	simple	topik1_2
+정확하다	adj	chính xác	accurate	topik1_2
+어리다	adj	nhỏ tuổi	young (child)	topik1_2
+뚱뚱하다	adj	béo	fat	topik1_2
+날씬하다	adj	thon thả	slim	topik1_2
+많이	adv	nhiều	a lot	topik1_1
+너무	adv	quá	too, very	topik1_1
+제일	adv	nhất	the most	topik1_1
+가장	adv	nhất	most	topik1_2
+더	adv	hơn	more	topik1_1
+덜	adv	ít hơn	less	topik1_2
+별로	adv	không ... lắm	not particularly	topik1_2
+모두	adv	tất cả	all	topik1_1
+함께	adv	cùng nhau	together	topik1_2
+혼자	adv	một mình	alone	topik1_1
+다시	adv	lại	again	topik1_1
+곧	adv	sắp, ngay	soon	topik1_2
+이미	adv	đã rồi	already	topik1_2
+계속	adv	liên tục	continuously	topik1_2
+보통	adv	thông thường	usually	topik1_1
+대부분	noun	đại bộ phận, hầu hết	most	topik1_2
+가득	adv	đầy	full	topik1_2
+일찍	adv	sớm	early	topik1_1
+늦게	adv	muộn	late	topik1_1
+오래	adv	lâu	for a long time	topik1_2
+잠깐	adv	một chút (thời gian)	for a moment	topik1_2
+잠시	adv	một lát	briefly	topik1_2
+갑자기	adv	đột nhiên	suddenly	topik1_2
+열심히	adv	chăm chỉ	hard, diligently	topik1_1
+정도	noun	mức độ, khoảng	degree, about	topik1_2
+마다	noun	mỗi (tiểu từ)	every (particle)	topik1_2
+아까	adv	lúc nãy	a while ago	topik1_2
+이따가	adv	lát nữa	in a little while	topik1_2
+방금	adv	vừa mới	just now	topik1_2
+그냥	adv	cứ thế, chỉ	just, simply	topik1_2
+물론	adv	tất nhiên	of course	topik1_2
+진짜	adv	thật sự	really	topik1_1
+똑바로	adv	thẳng	straight	topik1_2
+쭉	adv	thẳng một mạch	straight on	topik1_2
+그러면	adv	nếu vậy thì	then, in that case	topik1_2
+그러니까	adv	vì vậy	so, therefore	topik1_2
+그래도	adv	dù vậy	even so	topik1_2
+그러나	adv	nhưng (văn viết)	however	topik1_2
+그럼	adv	vậy thì	then	topik1_1
+왜냐하면	adv	bởi vì	because	topik1_2
+또는	adv	hoặc	or	topik1_2

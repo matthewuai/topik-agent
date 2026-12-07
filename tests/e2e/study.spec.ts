@@ -32,9 +32,10 @@ test("daily plan → learn words → FSRS review → grammar → reading", async
   // Grammar lesson with a graded practice item
   await page.goto("/grammar/particle-eun-neun");
   await expect(page.getByRole("heading", { name: "N은/는" })).toBeVisible();
-  await page.getByTestId("mcq").first().getByText("는", { exact: true }).click();
-  await page.getByRole("button", { name: "Kiểm tra" }).first().click();
-  await expect(page.getByText("Đúng!")).toBeVisible();
+  const item = page.getByTestId("mcq").filter({ hasText: "저( ) 학생이에요." });
+  await item.getByText("는", { exact: true }).click();
+  await item.getByRole("button", { name: "Kiểm tra" }).click();
+  await expect(item.getByText("Đúng!")).toBeVisible();
   await page.getByRole("button", { name: "Thêm vào ôn tập" }).click();
   await expect(page.getByText("Đã có trong bộ ôn tập")).toBeVisible();
 
