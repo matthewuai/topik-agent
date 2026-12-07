@@ -35,7 +35,7 @@ export function McqQuestion({ id, index, prompt }: { id: string; index: number; 
   return (
     <fieldset className="flex flex-col gap-3 rounded-xl border p-4" data-testid="mcq">
       <legend className="px-1 text-sm text-muted-foreground">{t("question", { n: index + 1 })}</legend>
-      {prompt.stem_ko ? <p lang="ko" className="text-lg font-medium">{prompt.stem_ko}</p> : null}
+      {prompt.stem_ko ? <p lang="ko" className="text-lg font-medium whitespace-pre-line">{prompt.stem_ko}</p> : null}
       {prompt.stem_vi ? <p className="text-sm text-muted-foreground">{prompt.stem_vi}</p> : null}
       <div className="grid gap-2 sm:grid-cols-2">
         {prompt.options.map((opt, i) => (
