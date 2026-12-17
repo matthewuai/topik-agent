@@ -10,7 +10,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const t = await getTranslations();
   return (
     <div className="mx-auto flex min-h-dvh max-w-6xl gap-8 px-4 pb-28 md:pb-8">
-      <aside className="sticky top-4 my-4 hidden h-[calc(100dvh-2rem)] w-56 shrink-0 flex-col gap-6 overflow-y-auto rounded-3xl bg-card p-4 md:flex">
+      <aside className="sticky top-4 my-4 hidden h-[calc(100dvh-2rem)] w-56 shrink-0 flex-col gap-6 overflow-y-auto clay rounded-3xl bg-card/80 p-4 backdrop-blur-md md:flex">
         <Link href="/today" className="px-2">
           <Logo name={t("app.name")} />
         </Link>

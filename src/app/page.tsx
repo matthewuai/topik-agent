@@ -23,7 +23,7 @@ export default async function Home() {
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-8">
       <Logo name={t("app.name")} />
-      <section className="flex flex-col-reverse items-start gap-6 rounded-3xl bg-card p-8 sm:flex-row sm:items-center">
+      <section className="flex flex-col-reverse items-start gap-6 clay rounded-3xl bg-card p-8 sm:flex-row sm:items-center">
         <div className="flex flex-1 flex-col items-start gap-4">
           <h1 className="text-4xl leading-tight font-black">{t("app.tagline")}</h1>
           <Button asChild size="lg">

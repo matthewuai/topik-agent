@@ -36,7 +36,7 @@ export function PageHeader({
     );
   }
   return (
-    <header className={cn("relative mb-6 overflow-hidden rounded-3xl p-6", TONE_BG[tone])}>
+    <header className={cn("clay relative mb-6 overflow-hidden rounded-3xl p-6", TONE_BG[tone])}>
       {ko ? (
         <span lang="ko" aria-hidden className="pointer-events-none absolute -right-2 -bottom-6 text-8xl font-black text-foreground/[0.07] select-none md:text-9xl">
           {ko}

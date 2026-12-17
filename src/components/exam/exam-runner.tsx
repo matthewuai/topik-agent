@@ -126,7 +126,7 @@ export function ExamRunner({
         ))}
       </nav>
 
-      <section className="flex flex-col gap-3 rounded-3xl bg-card p-5" aria-labelledby="q-title">
+      <section className="flex flex-col gap-3 clay rounded-3xl bg-card p-5" aria-labelledby="q-title">
         <p id="q-title" className="text-sm text-muted-foreground">
           {t(`section.${item.section}`)} · {t("question", { n: current + 1 })} · {t("points", { n: item.points })}
         </p>

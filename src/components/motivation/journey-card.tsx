@@ -19,7 +19,7 @@ export async function JourneyCard({ journey, syllabus, startDate }: { journey: N
   const at = (w: number) => `${(w / 36) * 100}%`;
   const theme = syllabus ? (locale === "en" ? syllabus.theme_en : syllabus.theme_vi) : null;
   return (
-    <section className="flex flex-col gap-3 rounded-3xl bg-card p-5">
+    <section className="clay flex h-full flex-col gap-3 rounded-3xl bg-card p-5">
       <div className="flex items-center justify-between gap-2">
         <span className="w-fit rounded-full bg-sky px-3 py-1 text-xs font-extrabold">{t("journey", { total: journey.totalWeeks })}</span>
         <span className="text-sm font-black tabular-nums">{t("journeyWeek", { week: journey.week, total: journey.totalWeeks })}</span>

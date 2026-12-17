@@ -44,7 +44,7 @@ export default async function MockTestsPage() {
       {attempts.length === 0 ? (
         <EmptyState title={t("noAttempts")} />
       ) : (
-        <ul className="divide-y divide-border overflow-hidden rounded-3xl bg-card">
+        <ul className="divide-y divide-border overflow-hidden clay rounded-3xl bg-card">
           {attempts.map((a) => (
             <li key={a.id}>
               <Link

@@ -27,58 +27,143 @@
   --color-blush: var(--blush);
   --color-mint: var(--mint);
   --color-sky: var(--sky);
+  --color-cocoa: var(--cocoa);
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/* Cozy lo-fi theme (ADR-0026): warm beige paper, espresso ink, butter/peach/sage/dusty-blue
+   accents, extra-round corners and soft clay shadows. Token names are kept from ADR-0023
+   (sun = butter, blush = peach, mint = sage, sky = dusty blue) so every page inherits it. */
 :root {
-  /* Pastel theme (ADR-0023): cream ground, ink-black primary, four pastel accents. */
-  --radius: 1.25rem;
-  --background: #f7f3ef;
-  --foreground: #111111;
-  --card: #ffffff;
-  --card-foreground: #111111;
-  --popover: #ffffff;
-  --popover-foreground: #111111;
-  --primary: #111111;
-  --primary-foreground: #ffffff;
-  --secondary: #efe9e2;
-  --secondary-foreground: #111111;
-  --muted: #efe9e2;
-  --muted-foreground: #5c5650;
-  --accent: #fff3c4;
-  --accent-foreground: #111111;
-  --destructive: #c62a3d;
-  --border: #e8e1d8;
-  --input: #ddd4c8;
-  --ring: #111111;
-  --sun: #ffe59a;
-  --blush: #ffb5c1;
-  --mint: #b7e1d1;
-  --sky: #a9d3ff;
+  --radius: 1.75rem;
+  --background: #f3eadf;
+  --foreground: #3a2e28;
+  --card: #fffaf3;
+  --card-foreground: #3a2e28;
+  --popover: #fffaf3;
+  --popover-foreground: #3a2e28;
+  --primary: #4a3b33;
+  --primary-foreground: #fff8ee;
+  --secondary: #ede2d4;
+  --secondary-foreground: #3a2e28;
+  --muted: #efe5d8;
+  --muted-foreground: #7a675a;
+  --accent: #f8e9d6;
+  --accent-foreground: #3a2e28;
+  --destructive: #c2453a;
+  --border: #e6d8c7;
+  --input: #dccbb7;
+  --ring: #c98b5e;
+  --sun: #f6dfa4;
+  --blush: #f6c7aa;
+  --mint: #cadfba;
+  --sky: #c5d9e2;
+  --cocoa: #8a5a3c;
+  /* Clay: top inner highlight + soft warm drop shadow. */
+  --clay-hi: rgb(255 255 255 / 0.7);
+  --clay-lo: rgb(120 80 50 / 0.05);
+  --clay-drop: rgb(92 60 35 / 0.22);
+  --clay-edge: rgb(110 80 55 / 0.09);
+  --grain-opacity: 0.07;
 }
 
 .dark {
-  --background: #1a1816;
-  --foreground: #f7f3ef;
-  --card: #26231f;
-  --card-foreground: #f7f3ef;
-  --popover: #26231f;
-  --popover-foreground: #f7f3ef;
-  --primary: #ffe59a;
-  --primary-foreground: #111111;
-  --secondary: #34302b;
-  --secondary-foreground: #f7f3ef;
-  --muted: #34302b;
-  --muted-foreground: #b9b0a5;
-  --accent: #3d3626;
-  --accent-foreground: #f7f3ef;
-  --destructive: #ff8a96;
-  --border: #3a3530;
-  --input: #4a443d;
-  --ring: #ffe59a;
+  --background: #211c18;
+  --foreground: #f3eadf;
+  --card: #2c2621;
+  --card-foreground: #f3eadf;
+  --popover: #2c2621;
+  --popover-foreground: #f3eadf;
+  --primary: #f6dfa4;
+  --primary-foreground: #3a2e28;
+  --secondary: #3a322b;
+  --secondary-foreground: #f3eadf;
+  --muted: #3a322b;
+  --muted-foreground: #bba996;
+  --accent: #433a2f;
+  --accent-foreground: #f3eadf;
+  --destructive: #f19a8c;
+  --border: #40372f;
+  --input: #50463c;
+  --ring: #f6c7aa;
+  --cocoa: #e0b48e;
+  --clay-hi: rgb(255 255 255 / 0.06);
+  --clay-lo: rgb(0 0 0 / 0.15);
+  --clay-drop: rgb(0 0 0 / 0.45);
+  --clay-edge: rgb(255 255 255 / 0.05);
+  --grain-opacity: 0.05;
+}
+
+/* Soft claymorphism surface: faint edge, inner top highlight, warm diffused drop shadow. */
+@utility clay {
+  border: 1px solid var(--clay-edge);
+  box-shadow:
+    inset 0 1.5px 0 var(--clay-hi),
+    inset 0 -4px 10px var(--clay-lo),
+    0 2px 6px -2px var(--clay-edge),
+    0 14px 30px -16px var(--clay-drop);
+}
+
+/* Gentle hover lift for clickable cards. */
+@utility lift {
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.2s;
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      inset 0 1.5px 0 var(--clay-hi),
+      inset 0 -4px 10px var(--clay-lo),
+      0 4px 10px -4px var(--clay-edge),
+      0 22px 40px -18px var(--clay-drop);
+  }
+  &:active {
+    transform: translateY(-1px) scale(0.995);
+  }
+}
+
+@keyframes eq-bounce {
+  from {
+    height: 25%;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-2deg);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  40% {
+    transform: scale(1.08) rotate(-4deg);
+  }
+  70% {
+    transform: scale(0.97) rotate(3deg);
+  }
+}
+
+@keyframes spin-record {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @layer base {
@@ -87,10 +172,41 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(60rem 40rem at 10% -10%, rgb(246 199 170 / 0.35), transparent 60%),
+      radial-gradient(50rem 36rem at 110% 10%, rgb(202 223 186 / 0.35), transparent 60%);
+    background-attachment: fixed;
+  }
+  .dark body {
+    background-image: none;
+  }
+  /* Paper grain: fixed SVG noise overlay, never intercepts input. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.18 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .dark body::before {
+    mix-blend-mode: screen;
   }
   h1,
   h2,
   h3 {
     @apply font-extrabold tracking-tight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

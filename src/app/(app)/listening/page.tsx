@@ -20,7 +20,7 @@ export default async function ListeningListPage() {
         <ul className="grid gap-3 sm:grid-cols-2">
           {items.map((a) => (
             <li key={a.id}>
-              <Link href={`/listening/${a.id}`} className="flex flex-col gap-2 rounded-3xl bg-card p-4 hover:bg-accent">
+              <Link href={`/listening/${a.id}`} className="flex flex-col gap-2 clay lift rounded-3xl bg-card p-4 hover:bg-accent">
                 <span className="font-medium">{a.title}</span>
                 <span className="text-xs text-muted-foreground">{a.source_name}</span>
                 <Badge variant="secondary" className="self-start">{tl(a.level)}</Badge>

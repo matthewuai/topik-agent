@@ -135,7 +135,12 @@
     "tasksLabel": "Nhiệm vụ xong",
     "tasksTitle": "Việc cần làm",
     "percentDone": "Đã đạt {pct}%",
-    "start": "Học"
+    "start": "Học",
+    "nowPlaying": "Đang phát",
+    "sideDone": "Hết mặt A rồi, nghỉ chút nhé",
+    "pauseRecord": "Tạm dừng đĩa",
+    "playRecord": "Quay đĩa tiếp",
+    "needleHint": "Đĩa than: kim chạy dần vào trong theo số phút đã học hôm nay"
   },
   "study": {
     "elapsed": "Thời gian học",
@@ -646,6 +651,7 @@
       }
     },
     "earned": "Đã đạt",
-    "progressOf": "{value}/{target}"
+    "progressOf": "{value}/{target}",
+    "streakUnit": "ngày"
   }
 }

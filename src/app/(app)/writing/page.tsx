@@ -26,7 +26,7 @@ export default async function WritingListPage() {
       {subs.length === 0 ? (
         <EmptyState title={t("empty")} />
       ) : (
-        <ul className="divide-y divide-border overflow-hidden rounded-3xl bg-card">
+        <ul className="divide-y divide-border overflow-hidden clay rounded-3xl bg-card">
           {subs.map((s) => {
             const fb = Array.isArray(s.writing_feedback) ? s.writing_feedback[0] : s.writing_feedback;
             return (

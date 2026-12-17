@@ -25,7 +25,7 @@ export async function BadgeGrid({ items, totals }: { items: BadgeState[]; totals
   const t = await getTranslations("motivation");
   const earned = items.filter((b) => b.earned).length;
   return (
-    <section className="flex flex-col gap-3 rounded-3xl bg-card p-5">
+    <section className="flex flex-col gap-3 clay rounded-3xl bg-card p-5">
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-base font-black">{t("badges")}</h2>
         <span className="text-xs font-bold text-muted-foreground">{t("badgesEarned", { earned, total: items.length })}</span>
