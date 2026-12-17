@@ -35,7 +35,7 @@ export function ReviewDeck({ cards }: { cards: DeckCard[] }) {
   const card = cards[index];
   if (!card) {
     return (
-      <div role="status" className="flex flex-col items-center gap-2 rounded-3xl bg-mint p-8 text-center">
+      <div role="status" className="flex flex-col items-center gap-2 clay rounded-3xl bg-mint p-8 text-center">
         <p className="text-lg font-extrabold">{t("finished", { count: done })}</p>
       </div>
     );

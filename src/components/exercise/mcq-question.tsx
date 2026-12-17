@@ -33,7 +33,7 @@ export function McqQuestion({ id, index, prompt }: { id: string; index: number; 
   }
 
   return (
-    <fieldset className="flex flex-col gap-3 rounded-3xl bg-card p-5" data-testid="mcq">
+    <fieldset className="flex flex-col gap-3 clay rounded-3xl bg-card p-5" data-testid="mcq">
       <legend className="sr-only">{t("question", { n: index + 1 })}</legend>
       <span aria-hidden className="w-fit rounded-full bg-muted px-3 py-0.5 text-xs font-extrabold">
         {t("question", { n: index + 1 })}

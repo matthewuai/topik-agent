@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 export function ErrorState({ title, retryLabel, onRetry }: { title: string; retryLabel?: string; onRetry?: () => void }) {
   return (
-    <div role="alert" className="flex flex-col items-center gap-3 rounded-3xl bg-blush/40 p-10 text-center">
+    <div role="alert" className="flex flex-col items-center gap-3 clay rounded-3xl bg-blush/40 p-10 text-center">
       <AlertTriangle className="size-8 text-destructive" aria-hidden />
       <p className="font-extrabold">{title}</p>
       {onRetry ? (

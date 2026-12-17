@@ -135,7 +135,12 @@
     "tasksLabel": "Tasks done",
     "tasksTitle": "To do",
     "percentDone": "{pct}% complete",
-    "start": "Start"
+    "start": "Start",
+    "nowPlaying": "Now playing",
+    "sideDone": "Side A finished, take a short break",
+    "pauseRecord": "Pause record",
+    "playRecord": "Spin record",
+    "needleHint": "Record player: the needle moves inward as today's study minutes add up"
   },
   "study": {
     "elapsed": "Study time",
@@ -646,6 +651,7 @@
       }
     },
     "earned": "Earned",
-    "progressOf": "{value}/{target}"
+    "progressOf": "{value}/{target}",
+    "streakUnit": "{count, plural, one {day} other {days}}"
   }
 }

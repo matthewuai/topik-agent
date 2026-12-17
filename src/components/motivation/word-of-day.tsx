@@ -12,7 +12,7 @@ export async function WordOfDayCard({ word }: { word: Tables<"vocabulary"> }) {
   const ex = examples.find((e) => e && typeof e.ko === "string");
   const meaning = locale === "en" && word.meaning_en ? word.meaning_en : word.meaning_vi;
   return (
-    <section className="flex flex-col gap-3 rounded-3xl bg-card p-5">
+    <section className="clay flex h-full flex-col gap-3 rounded-3xl bg-card p-5">
       <span className="w-fit rounded-full bg-sun px-3 py-1 text-xs font-extrabold">{t("wordOfDay")}</span>
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span lang="ko" className="text-4xl font-black">

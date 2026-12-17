@@ -27,7 +27,7 @@ export default async function ReadingListPage({ searchParams }: { searchParams: 
             <li key={p.id}>
               <Link
                 href={`/reading/${p.id}${q}`}
-                className="flex h-full overflow-hidden rounded-3xl bg-card transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                className="flex h-full overflow-hidden clay lift rounded-3xl bg-card hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
               >
                 <span className={cn("w-2 shrink-0", levelChipClass(p.level))} aria-hidden />
                 <span className="flex flex-1 flex-col gap-2 p-4">

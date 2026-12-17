@@ -13,8 +13,8 @@ export async function TaskCard({ task, href, next = false }: { task: Tables<"dai
     <Link
       href={href}
       className={cn(
-        "flex items-center gap-3 rounded-3xl border-2 bg-card px-4 py-3 transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
-        next ? "border-foreground" : "border-transparent",
+        "flex items-center gap-3 clay lift rounded-3xl bg-card px-4 py-3 hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+        next && "outline-2 -outline-offset-2 outline-cocoa/50",
         done && "opacity-60",
       )}
     >

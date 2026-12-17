@@ -6,10 +6,10 @@ test("daily plan → learn words → FSRS review → grammar → reading", async
 
   // Today lists generated tasks for day 1 of week 1
   await expect(page.getByRole("heading", { name: "Hôm nay" })).toBeVisible();
-  await expect(page.getByText(/Học \d+ từ mới/)).toBeVisible();
+  await expect(page.getByRole("link", { name: /Học \d+ từ mới/ })).toBeVisible();
 
   // Learn new words from the vocabulary task, then review them
-  await page.getByText(/Học \d+ từ mới/).click();
+  await page.getByRole("link", { name: /Học \d+ từ mới/ }).click();
   await expect(page).toHaveURL(/\/vocabulary\/learn\?task=/);
   await expect(page.getByText("안녕하세요")).toBeVisible();
   await page.getByRole("button", { name: /thêm .* vào ôn tập/i }).click();
