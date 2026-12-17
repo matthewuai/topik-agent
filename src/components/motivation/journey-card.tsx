@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { Mascot } from "@/components/brand/mascot";
+import { Pup } from "@/components/brand/pup";
 import type { Motivation } from "@/server/services/motivation.service";
 
 const PHASES = [
@@ -10,7 +10,7 @@ const PHASES = [
 ] as const;
 const MOCK_WEEKS = [12, 24, 30, 33, 35] as const;
 
-/** 36-week road: phase ticks, dots on mock-test weeks, Tteok standing on the current week. */
+/** 36-week road: phase ticks, dots on mock-test weeks, Bam running at the current week. */
 export async function JourneyCard({ journey, syllabus, startDate }: { journey: NonNullable<Motivation["journey"]>; syllabus: Motivation["syllabus"]; startDate: string }) {
   const t = await getTranslations("motivation");
   const locale = await getLocale();
@@ -32,8 +32,8 @@ export async function JourneyCard({ journey, syllabus, startDate }: { journey: N
         {MOCK_WEEKS.map((w) => (
           <span key={w} className="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-card bg-foreground" style={{ left: at(w - 0.5) }} aria-hidden />
         ))}
-        <span className="absolute -top-9 -translate-x-1/2" style={{ left: `${Math.min(96, Math.max(4, pct))}%` }}>
-          <Mascot className="size-10" mood="happy" />
+        <span className="absolute -top-10 -translate-x-1/2" style={{ left: `${Math.min(96, Math.max(4, pct))}%` }}>
+          <Pup className="h-11 w-14" pose="run" />
         </span>
       </div>
       <div className="relative h-4 text-[11px] font-bold text-muted-foreground" aria-hidden>

@@ -30,6 +30,24 @@ export function Pup({ pose = "wag", className, label }: { pose?: PupPose; classN
   );
 }
 
+/** Bam's head alone: the logo mark. */
+export function PupFace({ className, label }: { className?: string; label?: string }) {
+  return (
+    <svg
+      viewBox="-21 -39 54 54"
+      className={cn("pup shrink-0", className)}
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+    >
+      <circle cx="6" cy="-12" r="27" fill="var(--sun)" />
+      <g transform="scale(0.8)">
+        <Head look={1.2} />
+      </g>
+    </svg>
+  );
+}
+
 /** Head facing right, drawn around its own origin (the neck joint). */
 function Head({ sleepy = false, look = 1.6 }: { sleepy?: boolean; look?: number }) {
   return (
