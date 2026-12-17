@@ -2,12 +2,13 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/common/empty-state";
 import { PageHeader } from "@/components/common/page-header";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { topikLevels } from "@/schemas/profile";
 import { requireOnboardedUser } from "@/server/auth";
 import { browseVocabulary } from "@/server/services/content.service";
+import { levelChipClass } from "@/components/study/level-style";
+import { cn } from "@/lib/utils";
 
 const PAGE = 50;
 
@@ -24,7 +25,7 @@ export default async function VocabularyPage({ searchParams }: { searchParams: P
 
   return (
     <>
-      <PageHeader
+      <PageHeader tone="mint" ko="어휘"
         title={t("title")}
         description={t("count", { total })}
         actions={
@@ -38,31 +39,54 @@ export default async function VocabularyPage({ searchParams }: { searchParams: P
           </div>
         }
       />
-      <form className="mb-4 flex flex-wrap gap-2" role="search">
-        <Input name="q" defaultValue={q} placeholder={t("search")} className="max-w-xs" aria-label={t("search")} />
-        <select name="level" defaultValue={level ?? ""} aria-label={t("level")} className="h-9 rounded-md border border-input bg-transparent px-3 text-sm">
-          <option value="">{t("allLevels")}</option>
-          {topikLevels.map((l) => (
-            <option key={l} value={l}>
-              {tl(l)}
-            </option>
-          ))}
-        </select>
-        <Button type="submit" variant="secondary">
+      <form className="mb-3 flex flex-wrap gap-2" role="search">
+        <Input name="q" defaultValue={q} placeholder={t("search")} className="h-10 max-w-xs rounded-full bg-card px-4" aria-label={t("search")} />
+        {level ? <input type="hidden" name="level" value={level} /> : null}
+        <Button type="submit" className="h-10 rounded-full px-5">
           {t("filter")}
         </Button>
       </form>
+      <nav className="mb-4 flex flex-wrap gap-2" aria-label={t("level")}>
+        {[undefined, ...topikLevels].map((l) => {
+          const active = l === level;
+          const href = `?${new URLSearchParams({ ...(q ? { q } : {}), ...(l ? { level: l } : {}) })}`;
+          return (
+            <Link
+              key={l ?? "all"}
+              href={href}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "rounded-full border-2 px-3 py-1 text-xs font-extrabold transition-colors",
+                active ? "border-foreground" : "border-transparent hover:border-foreground/30",
+                l ? levelChipClass(l) : "bg-card",
+              )}
+            >
+              {l ? tl(l) : t("allLevels")}
+            </Link>
+          );
+        })}
+      </nav>
       {items.length === 0 ? (
         <EmptyState title={t("empty")} />
       ) : (
-        <ul className="divide-y rounded-xl border">
+        <ul className="grid gap-2 sm:grid-cols-2">
           {items.map((v) => (
-            <li key={v.id} className="flex items-center gap-3 px-4 py-2">
-              <span lang="ko" className="w-32 shrink-0 font-medium">
-                {v.word}
-              </span>
-              <span className="min-w-0 flex-1 truncate">{v.meaning_vi}</span>
-              {v.pos ? <Badge variant="outline">{v.pos}</Badge> : null}
+            <li key={v.id} className="flex items-center gap-3 rounded-2xl bg-card px-4 py-3">
+              <span className={cn("size-2.5 shrink-0 rounded-full", levelChipClass(v.level))} title={tl(v.level)} aria-hidden />
+              <div className="min-w-0 flex-1">
+                <p className="flex items-baseline gap-2">
+                  <span lang="ko" className="text-lg font-extrabold">
+                    {v.word}
+                  </span>
+                  {v.hanja ? (
+                    <span lang="ko" className="text-xs font-bold text-muted-foreground">
+                      {v.hanja}
+                    </span>
+                  ) : null}
+                </p>
+                <p className="truncate text-sm font-semibold text-muted-foreground">{v.meaning_vi}</p>
+              </div>
+              {v.pos ? <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-bold">{v.pos}</span> : null}
             </li>
           ))}
         </ul>

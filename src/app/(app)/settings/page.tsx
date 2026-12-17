@@ -14,7 +14,7 @@ export default async function SettingsPage() {
   const t = await getTranslations("settings");
   return (
     <>
-      <PageHeader title={t("title")} description={t("description")} />
+      <PageHeader tone="sky" ko="설정" title={t("title")} description={t("description")} />
       <ProfileForm defaults={profileDefaults(profile, goal)} submitLabel={t("save")} />
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         <Card>

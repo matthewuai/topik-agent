@@ -25,7 +25,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
   return (
     <>
       <StudyTimer skill={task?.skill ?? "review"} taskId={task?.id} plannedMinutes={task?.planned_minutes} />
-      <PageHeader title={t("title")} description={t("description")} />
+      <PageHeader tone="mint" ko="복습" title={t("title")} description={t("description")} />
       {cards.length === 0 ? <EmptyState title={t("emptyTitle")} description={t("emptyBody")} /> : <ReviewDeck cards={cards} />}
     </>
   );

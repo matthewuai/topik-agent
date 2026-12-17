@@ -34,7 +34,7 @@ export default async function GrammarPage({ params, searchParams }: { params: Pr
   return (
     <>
       {task ? <StudyTimer skill="grammar" taskId={task.id} plannedMinutes={task.planned_minutes} /> : null}
-      <PageHeader title={point.pattern} description={point.meaning_vi} actions={<AddGrammarCard grammarId={point.id} learned={learned} />} />
+      <PageHeader tone="blush" title={point.pattern} description={point.meaning_vi} actions={<AddGrammarCard grammarId={point.id} learned={learned} />} />
       <div className="flex flex-col gap-4">
         {rules.length > 0 ? (
           <Card>

@@ -15,7 +15,7 @@ export default async function NotificationsPage() {
   const unread = items.some((n) => !n.read_at);
   return (
     <>
-      <PageHeader
+      <PageHeader tone="sun" ko="알림"
         title={t("title")}
         description={t("description")}
         actions={
@@ -29,7 +29,7 @@ export default async function NotificationsPage() {
       {items.length === 0 ? (
         <EmptyState title={t("empty")} />
       ) : (
-        <ul className="divide-y rounded-xl border">
+        <ul className="divide-y divide-border overflow-hidden rounded-3xl bg-card">
           {items.map((n) => (
             <li key={n.id}>
               <Link href={n.link ?? "/today"} className="flex items-start gap-3 px-4 py-3 hover:bg-accent">

@@ -15,7 +15,7 @@ export default async function MockTestsPage() {
   const format = await getFormatter();
   return (
     <>
-      <PageHeader title={t("title")} description={t("description")} />
+      <PageHeader tone="blush" ko="모의고사" title={t("title")} description={t("description")} />
       {tests.length === 0 ? (
         <EmptyState title={t("emptyTitle")} description={t("emptyBody")} />
       ) : (
@@ -44,7 +44,7 @@ export default async function MockTestsPage() {
       {attempts.length === 0 ? (
         <EmptyState title={t("noAttempts")} />
       ) : (
-        <ul className="divide-y rounded-xl border">
+        <ul className="divide-y divide-border overflow-hidden rounded-3xl bg-card">
           {attempts.map((a) => (
             <li key={a.id}>
               <Link

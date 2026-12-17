@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input";
 import { postJson } from "@/lib/client/api";
 import { cn } from "@/lib/utils";
 
+
+const RATING_BG = { 1: "bg-blush hover:bg-blush/80", 2: "bg-sun hover:bg-sun/80", 3: "bg-mint hover:bg-mint/80", 4: "bg-sky hover:bg-sky/80" } as const;
 export type DeckCard = {
   id: string;
   front: string; // Korean word or grammar pattern
@@ -33,8 +35,8 @@ export function ReviewDeck({ cards }: { cards: DeckCard[] }) {
   const card = cards[index];
   if (!card) {
     return (
-      <div role="status" className="rounded-xl border p-8 text-center">
-        <p className="font-medium">{t("finished", { count: done })}</p>
+      <div role="status" className="flex flex-col items-center gap-2 rounded-3xl bg-mint p-8 text-center">
+        <p className="text-lg font-extrabold">{t("finished", { count: done })}</p>
       </div>
     );
   }
@@ -72,7 +74,10 @@ export function ReviewDeck({ cards }: { cards: DeckCard[] }) {
         </div>
       </div>
 
-      <div className="flex min-h-52 flex-col items-center justify-center gap-3 rounded-2xl border p-6 text-center" data-testid="flashcard">
+      <div className="h-2 overflow-hidden rounded-full bg-card" aria-hidden>
+        <div className="h-full rounded-full bg-mint transition-all" style={{ width: `${(index / Math.max(1, cards.length)) * 100}%` }} />
+      </div>
+      <div className="flex min-h-64 flex-col items-center justify-center gap-3 rounded-3xl bg-card p-8 text-center shadow-[0_6px_0_0_var(--mint)]" data-testid="flashcard">
         {useTyping ? (
           <>
             <p className="text-xl">{card.back}</p>
@@ -96,11 +101,11 @@ export function ReviewDeck({ cards }: { cards: DeckCard[] }) {
           </>
         ) : (
           <>
-            <p lang="ko" className="text-3xl font-semibold">
+            <p lang="ko" className="text-5xl font-black">
               {card.front}
             </p>
             {card.extra ? <p className="text-sm text-muted-foreground">{card.extra}</p> : null}
-            {revealed ? <p className="text-xl">{card.back}</p> : null}
+            {revealed ? <p className="rounded-full bg-sun px-4 py-1 text-xl font-bold">{card.back}</p> : null}
           </>
         )}
       </div>
@@ -116,7 +121,8 @@ export function ReviewDeck({ cards }: { cards: DeckCard[] }) {
           {([1, 2, 3, 4] as const).map((r) => (
             <Button
               key={r}
-              variant={r === 1 ? "destructive" : r === 3 ? "default" : "outline"}
+              variant="outline"
+              className={cn("h-12 rounded-2xl border-0 text-base font-extrabold text-foreground", RATING_BG[r])}
               disabled={busy}
               onClick={() => rate(useTyping && !typingCorrect && r > 1 ? 1 : r)}
             >

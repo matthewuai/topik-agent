@@ -233,7 +233,8 @@
     "empty": "Chưa có bài đọc.",
     "aiGenerated": "Do AI tạo",
     "source": "Nguồn: {source}",
-    "noQuestions": "Bài này chưa có câu hỏi."
+    "noQuestions": "Bài này chưa có câu hỏi.",
+    "chars": "{count} ký tự"
   },
   "ai": {
     "title": "Hộp thư AI",

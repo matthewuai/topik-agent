@@ -31,7 +31,7 @@ export default async function ProgressPage() {
   ] as const;
   return (
     <>
-      <PageHeader title={t("title")} description={t("description")} />
+      <PageHeader tone="sun" ko="성장" title={t("title")} description={t("description")} />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {tiles.map(([label, value, sub], i) => (
           <Card key={label} className={`gap-1 border-0 py-4 ${TILE_BG[i % TILE_BG.length]}`}>

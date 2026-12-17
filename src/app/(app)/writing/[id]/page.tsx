@@ -24,7 +24,7 @@ export default async function WritingResultPage({ params }: { params: Promise<{ 
 
   return (
     <>
-      <PageHeader title={t(`types.${s.question_type}`)} description={t("count", { count: s.char_count })} />
+      <PageHeader tone="sun" title={t(`types.${s.question_type}`)} description={t("count", { count: s.char_count })} />
       <div className="flex flex-col gap-4">
         <Card>
           <CardHeader>
@@ -86,7 +86,7 @@ function FeedbackView({
         </CardHeader>
         <CardContent className="grid gap-3 sm:grid-cols-3">
           {parts.map(([k, p]) => (
-            <div key={k} className="rounded-lg border p-3">
+            <div key={k} className="rounded-2xl bg-card p-4">
               <p className="text-sm text-muted-foreground">{t(`rubric.${k}`)}</p>
               <p className="text-lg font-semibold">
                 {p.score}/{p.max}

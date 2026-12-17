@@ -233,7 +233,8 @@
     "empty": "No reading passages yet.",
     "aiGenerated": "AI-generated",
     "source": "Source: {source}",
-    "noQuestions": "No questions for this passage yet."
+    "noQuestions": "No questions for this passage yet.",
+    "chars": "{count} characters"
   },
   "ai": {
     "title": "AI inbox",
