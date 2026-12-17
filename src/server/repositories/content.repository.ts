@@ -126,3 +126,24 @@ export async function getPassagesByIds(db: Db, ids: string[]): Promise<ReadingPa
   if (error) throw error;
   return data;
 }
+
+/** The `n`-th published word (stable order) among `levels`, plus how many there are. */
+export async function getVocabularyNth(db: Db, levels: string[], pick: (count: number) => number): Promise<Vocabulary | null> {
+  const lv = levels as Vocabulary["level"][];
+  const { count, error } = await db.from("vocabulary").select("id", { count: "exact", head: true }).eq("status", "published").in("level", lv);
+  if (error) throw error;
+  if (!count) return null;
+  const n = pick(count);
+  const { data, error: e2 } = await db
+    .from("vocabulary")
+    .select("*")
+    .eq("status", "published")
+    .in("level", lv)
+    .order("level")
+    .order("frequency_rank", { ascending: true, nullsFirst: false })
+    .order("id")
+    .range(n, n)
+    .maybeSingle();
+  if (e2) throw e2;
+  return data;
+}

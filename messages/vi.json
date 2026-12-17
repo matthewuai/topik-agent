@@ -512,7 +512,9 @@
     "weeklyTitle": "Báo cáo tuần",
     "noWeekly": "Báo cáo tuần đầu tiên sẽ được tạo vào tối Chủ nhật.",
     "weekOf": "Tuần bắt đầu {date}",
-    "reportPending": "Số liệu đã lưu. Mở Hộp thư AI để tạo nhận xét bằng Claude Pro."
+    "reportPending": "Số liệu đã lưu. Mở Hộp thư AI để tạo nhận xét bằng Claude Pro.",
+    "reviews7": "Lượt ôn 7 ngày",
+    "tasksDone": "{done}/{total} nhiệm vụ xong"
   },
   "notifications": {
     "title": "Thông báo",
@@ -546,5 +548,103 @@
     "newItem": "Việc cần làm mới",
     "add": "Thêm",
     "disclaimer": "Luôn đối chiếu với thông báo chính thức của NIIED và Đại sứ quán Hàn Quốc trước khi nộp hồ sơ."
+  },
+  "motivation": {
+    "streak": "Chuỗi ngày học",
+    "streakDays": "{count} ngày",
+    "bestStreak": "Kỷ lục: {count} ngày",
+    "streakKeep": "Học ít nhất 1 bài hôm nay để giữ chuỗi {count} ngày!",
+    "streakStart": "Học 1 bài để bắt đầu chuỗi mới.",
+    "streakSafe": "Hôm nay đã giữ chuỗi rồi!",
+    "level": "Cấp {level}",
+    "xp": "{xp} XP",
+    "xpToNext": "Còn {n} XP lên cấp {level}",
+    "rank": {
+      "sprout": "Mầm non",
+      "student": "Học sinh",
+      "studious": "Chăm học",
+      "senior": "Tiền bối",
+      "expert": "Cao thủ",
+      "master": "Bậc thầy"
+    },
+    "wordOfDay": "Từ của ngày",
+    "lookUp": "Xem trong từ điển",
+    "example": "Ví dụ",
+    "journey": "Hành trình {total} tuần",
+    "journeyWeek": "Tuần {week}/{total}",
+    "journeyNotStarted": "Kế hoạch bắt đầu ngày {date}",
+    "journeyDone": "Đã đi hết kế hoạch!",
+    "daysToExam": "Còn {count} ngày đến kỳ thi",
+    "noExamDate": "Thêm ngày thi trong Cài đặt để đếm ngược",
+    "theme": "Chủ đề tuần",
+    "targetLevel": "Mục tiêu tuần",
+    "heatmap": "Lịch học",
+    "heatmapLegendLess": "Ít",
+    "heatmapLegendMore": "Đạt mục tiêu",
+    "heatmapCell": "{date}: {minutes} phút",
+    "activeDays": "{count} ngày đã học",
+    "badges": "Huy hiệu",
+    "badgesEarned": "Đã mở {earned}/{total}",
+    "totals": "Tổng cộng: {minutes} phút · {reviews} lượt ôn · {correct} câu đúng",
+    "badge": {
+      "first_step": {
+        "name": "Bước đầu tiên",
+        "desc": "Học ngày đầu tiên"
+      },
+      "streak_3": {
+        "name": "Khởi động",
+        "desc": "Chuỗi 3 ngày"
+      },
+      "streak_7": {
+        "name": "Một tuần trọn vẹn",
+        "desc": "Chuỗi 7 ngày"
+      },
+      "streak_30": {
+        "name": "Thói quen thép",
+        "desc": "Chuỗi 30 ngày"
+      },
+      "streak_100": {
+        "name": "Bền bỉ",
+        "desc": "Chuỗi 100 ngày"
+      },
+      "hours_10": {
+        "name": "10 giờ",
+        "desc": "Học tổng 10 giờ"
+      },
+      "hours_100": {
+        "name": "100 giờ",
+        "desc": "Học tổng 100 giờ"
+      },
+      "reviews_100": {
+        "name": "Ôn đều tay",
+        "desc": "100 lượt ôn thẻ"
+      },
+      "reviews_1000": {
+        "name": "Máy ôn bài",
+        "desc": "1.000 lượt ôn thẻ"
+      },
+      "correct_100": {
+        "name": "Thiện xạ",
+        "desc": "100 câu trả lời đúng"
+      },
+      "tasks_50": {
+        "name": "Chăm chỉ",
+        "desc": "Xong 50 nhiệm vụ"
+      },
+      "words_500": {
+        "name": "500 từ",
+        "desc": "Thuộc 500 từ"
+      },
+      "words_2000": {
+        "name": "2.000 từ",
+        "desc": "Thuộc 2.000 từ"
+      },
+      "first_mock": {
+        "name": "Thử lửa",
+        "desc": "Làm đề thi thử đầu tiên"
+      }
+    },
+    "earned": "Đã đạt",
+    "progressOf": "{value}/{target}"
   }
 }

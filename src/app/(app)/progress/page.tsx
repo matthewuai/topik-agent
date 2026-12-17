@@ -1,8 +1,12 @@
 import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/common/page-header";
+import { BadgeGrid } from "@/components/motivation/badge-grid";
+import { LevelTile, StreakTile } from "@/components/motivation/streak-level-tiles";
+import { StudyHeatmap } from "@/components/motivation/study-heatmap";
 import { DailyMinutesChart } from "@/components/progress/daily-minutes-chart";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { requireOnboardedUser } from "@/server/auth";
+import { getMotivation } from "@/server/services/motivation.service";
 import { listSnapshots, progressStats } from "@/server/services/progress.service";
 
 const TILE_BG = ["bg-sun", "bg-blush", "bg-mint", "bg-sky"] as const;
@@ -10,17 +14,18 @@ const SKILLS = ["vocabulary", "grammar", "listening", "reading", "writing", "rev
 
 export default async function ProgressPage() {
   const { db, user, profile } = await requireOnboardedUser();
-  const [week, month, weekly] = await Promise.all([
+  const [week, month, weekly, motivation] = await Promise.all([
     progressStats(db, user.id, profile.timezone, 7),
     progressStats(db, user.id, profile.timezone, 28),
     listSnapshots(db, user.id, "week", 8),
+    getMotivation(db, profile),
   ]);
   const t = await getTranslations("progress");
   const ts = await getTranslations("today.skill");
   const maxSkill = Math.max(1, ...SKILLS.map((s) => week.minutesBySkill[s]));
   const tiles = [
     [t("minutes7"), `${week.totalMinutes}`, t("ofTarget", { target: profile.daily_minutes * 7 })],
-    [t("streak"), `${week.streakDays}`, t("days")],
+    [t("reviews7"), `${week.reviews.total}`, t("tasksDone", { done: week.tasksDone, total: week.tasksTotal })],
     [t("words"), `${week.wordsKnown}`, t("grammarKnown", { n: week.grammarKnown })],
     [t("mock"), week.latestMock ? `${week.latestMock.total}` : "–", week.latestMock ? week.latestMock.format.toUpperCase() : t("noMock")],
   ] as const;
@@ -37,6 +42,14 @@ export default async function ProgressPage() {
             </CardContent>
           </Card>
         ))}
+      </div>
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <StreakTile streak={motivation.streak} />
+        <LevelTile level={motivation.level} />
+      </div>
+      <div className="mt-6 flex flex-col gap-6">
+        <StudyHeatmap weeks={motivation.heatmap} activeDays={motivation.totals.activeDays} />
+        <BadgeGrid items={motivation.badges} totals={motivation.totals} />
       </div>
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Card>

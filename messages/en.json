@@ -512,7 +512,9 @@
     "weeklyTitle": "Weekly reports",
     "noWeekly": "The first weekly report is created on Sunday evening.",
     "weekOf": "Week of {date}",
-    "reportPending": "Numbers saved. Open the AI inbox to write the review with Claude Pro."
+    "reportPending": "Numbers saved. Open the AI inbox to write the review with Claude Pro.",
+    "reviews7": "Reviews, 7 days",
+    "tasksDone": "{done}/{total} tasks done"
   },
   "notifications": {
     "title": "Notifications",
@@ -546,5 +548,103 @@
     "newItem": "New to-do",
     "add": "Add",
     "disclaimer": "Always check the official NIIED and Korean Embassy announcements before applying."
+  },
+  "motivation": {
+    "streak": "Study streak",
+    "streakDays": "{count, plural, one {# day} other {# days}}",
+    "bestStreak": "Best: {count, plural, one {# day} other {# days}}",
+    "streakKeep": "Study one task today to keep your {count}-day streak!",
+    "streakStart": "Study one task to start a new streak.",
+    "streakSafe": "Streak kept for today!",
+    "level": "Level {level}",
+    "xp": "{xp} XP",
+    "xpToNext": "{n} XP to level {level}",
+    "rank": {
+      "sprout": "Sprout",
+      "student": "Student",
+      "studious": "Bookworm",
+      "senior": "Senior",
+      "expert": "Expert",
+      "master": "Master"
+    },
+    "wordOfDay": "Word of the day",
+    "lookUp": "Open in dictionary",
+    "example": "Example",
+    "journey": "{total}-week journey",
+    "journeyWeek": "Week {week}/{total}",
+    "journeyNotStarted": "Plan starts on {date}",
+    "journeyDone": "Plan completed!",
+    "daysToExam": "{count, plural, one {# day} other {# days}} to the exam",
+    "noExamDate": "Add an exam date in Settings for a countdown",
+    "theme": "This week",
+    "targetLevel": "Week target",
+    "heatmap": "Study calendar",
+    "heatmapLegendLess": "Less",
+    "heatmapLegendMore": "Goal met",
+    "heatmapCell": "{date}: {minutes} min",
+    "activeDays": "{count, plural, one {# study day} other {# study days}}",
+    "badges": "Badges",
+    "badgesEarned": "{earned}/{total} unlocked",
+    "totals": "All time: {minutes} min · {reviews} reviews · {correct} correct answers",
+    "badge": {
+      "first_step": {
+        "name": "First step",
+        "desc": "Study your first day"
+      },
+      "streak_3": {
+        "name": "Warming up",
+        "desc": "3-day streak"
+      },
+      "streak_7": {
+        "name": "Full week",
+        "desc": "7-day streak"
+      },
+      "streak_30": {
+        "name": "Iron habit",
+        "desc": "30-day streak"
+      },
+      "streak_100": {
+        "name": "Unstoppable",
+        "desc": "100-day streak"
+      },
+      "hours_10": {
+        "name": "10 hours",
+        "desc": "10 hours of study"
+      },
+      "hours_100": {
+        "name": "100 hours",
+        "desc": "100 hours of study"
+      },
+      "reviews_100": {
+        "name": "Steady reviewer",
+        "desc": "100 card reviews"
+      },
+      "reviews_1000": {
+        "name": "Review machine",
+        "desc": "1,000 card reviews"
+      },
+      "correct_100": {
+        "name": "Sharpshooter",
+        "desc": "100 correct answers"
+      },
+      "tasks_50": {
+        "name": "Hard worker",
+        "desc": "50 tasks done"
+      },
+      "words_500": {
+        "name": "500 words",
+        "desc": "Know 500 words"
+      },
+      "words_2000": {
+        "name": "2,000 words",
+        "desc": "Know 2,000 words"
+      },
+      "first_mock": {
+        "name": "Trial by fire",
+        "desc": "Take your first mock test"
+      }
+    },
+    "earned": "Earned",
+    "progressOf": "{value}/{target}"
   }
 }
