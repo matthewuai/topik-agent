@@ -20,11 +20,11 @@ export default async function ReadingPage({ params, searchParams }: { params: Pr
   return (
     <>
       <StudyTimer skill="reading" taskId={task?.id} plannedMinutes={task?.planned_minutes} />
-      <PageHeader
+      <PageHeader tone="sky"
         title={passage.title ?? t("title")}
         actions={passage.origin === "ai_generated" ? <Badge variant="outline">{t("aiGenerated")}</Badge> : undefined}
       />
-      <article lang="ko" className="mb-6 rounded-xl border bg-muted/30 p-5 text-lg leading-relaxed whitespace-pre-line">
+      <article lang="ko" className="mb-6 rounded-3xl bg-card p-6 text-xl leading-loose whitespace-pre-line">
         {passage.text_ko}
       </article>
       {passage.source_name ? <p className="-mt-4 mb-6 text-xs text-muted-foreground">{t("source", { source: passage.source_name })}</p> : null}

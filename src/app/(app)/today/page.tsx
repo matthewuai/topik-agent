@@ -1,14 +1,21 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Mascot } from "@/components/brand/mascot";
 import { EmptyState } from "@/components/common/empty-state";
+import { JourneyCard } from "@/components/motivation/journey-card";
+import { LevelTile, StreakTile } from "@/components/motivation/streak-level-tiles";
+import { WordOfDayCard } from "@/components/motivation/word-of-day";
 import { TaskCard } from "@/components/study/task-card";
 import { Progress } from "@/components/ui/progress";
 import { requireOnboardedUser } from "@/server/auth";
+import { getMotivation, getWordOfDay } from "@/server/services/motivation.service";
+import { getActivePlan } from "@/server/repositories/plan.repository";
 import { getToday, taskHref } from "@/server/services/today.service";
 
 export default async function TodayPage() {
   const { db, user, profile } = await requireOnboardedUser();
+  // Tasks first: ensureDailyTasks may create today's plan rows that the motivation stats read.
   const today = await getToday(db, user.id, profile.timezone, profile.daily_minutes);
+  const [motivation, word, plan] = await Promise.all([getMotivation(db, profile), getWordOfDay(db, profile), getActivePlan(db, user.id)]);
   const t = await getTranslations("today");
   const format = await getFormatter();
   const pct = today.plannedMinutes ? Math.round((today.doneMinutes / today.plannedMinutes) * 100) : 0;
@@ -29,6 +36,11 @@ export default async function TodayPage() {
         </div>
         <Mascot className="size-24 md:size-32" mood={nextTask ? "happy" : "calm"} />
       </section>
+
+      <div className="grid grid-cols-2 gap-3">
+        <StreakTile streak={motivation.streak} />
+        <LevelTile level={motivation.level} />
+      </div>
 
       {today.tasks.length === 0 ? (
         <EmptyState title={t("emptyTitle")} description={t("emptyBody")} />
@@ -60,6 +72,11 @@ export default async function TodayPage() {
           </div>
         </>
       )}
+
+      <div className="grid gap-4 md:grid-cols-2">
+        {word ? <WordOfDayCard word={word} /> : null}
+        {motivation.journey && plan ? <JourneyCard journey={motivation.journey} syllabus={motivation.syllabus} startDate={plan.start_date} /> : null}
+      </div>
     </div>
   );
 }

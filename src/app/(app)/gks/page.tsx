@@ -19,7 +19,7 @@ export default async function GksPage() {
   const done = checklist.filter((c) => c.done_at).length;
   return (
     <>
-      <PageHeader title={t("title")} description={t("description")} />
+      <PageHeader tone="mint" ko="장학금" title={t("title")} description={t("description")} />
       <div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
         <section className="flex flex-col gap-3">
           <h2 className="font-semibold">{t("timeline")}</h2>

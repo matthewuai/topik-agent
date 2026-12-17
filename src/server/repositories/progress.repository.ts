@@ -4,11 +4,13 @@ import { asJson } from "@/types/database-helpers";
 
 export type Snapshot = Tables<"progress_snapshots">;
 
-/** Cards in the review state count as "known". */
+/** Cards in the review state count as "known". Head counts, so the 1,000-row response cap doesn't apply. */
 export async function countKnownCards(db: Db, userId: string) {
-  const { data, error } = await db.from("vocabulary_cards").select("vocabulary_id, grammar_id").eq("user_id", userId).eq("state", 2);
-  if (error) throw error;
-  return { words: data.filter((c) => c.vocabulary_id).length, grammar: data.filter((c) => c.grammar_id).length };
+  const base = () => db.from("vocabulary_cards").select("id", { count: "exact", head: true }).eq("user_id", userId).eq("state", 2);
+  const [words, grammar] = await Promise.all([base().not("vocabulary_id", "is", null), base().not("grammar_id", "is", null)]);
+  if (words.error) throw words.error;
+  if (grammar.error) throw grammar.error;
+  return { words: words.count ?? 0, grammar: grammar.count ?? 0 };
 }
 
 /** Server-written (service role). */

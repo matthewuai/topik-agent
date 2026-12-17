@@ -21,7 +21,7 @@ export default async function ListeningPage({ params, searchParams }: { params: 
   return (
     <>
       <StudyTimer skill="listening" taskId={task?.id} plannedMinutes={task?.planned_minutes} />
-      <PageHeader title={audio.title} description={t("source", { source: audio.source_name })} />
+      <PageHeader tone="sky" title={audio.title} description={t("source", { source: audio.source_name })} />
       <div className="flex flex-col gap-4">
         <SecureAudioPlayer audioId={audio.id} />
         {exercises.length === 0 ? (

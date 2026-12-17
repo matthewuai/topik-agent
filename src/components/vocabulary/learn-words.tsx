@@ -31,14 +31,14 @@ export function LearnWords({ words, taskId }: { words: LearnWord[]; taskId?: str
     <div className="flex flex-col gap-4">
       <ol className="grid gap-2 sm:grid-cols-2">
         {words.map((w) => (
-          <li key={w.id} className="rounded-lg border p-3">
+          <li key={w.id} className="rounded-2xl bg-card p-4">
             <p className="flex items-baseline gap-2">
-              <span lang="ko" className="text-xl font-semibold">
+              <span lang="ko" className="text-2xl font-black">
                 {w.word}
               </span>
               {w.pos ? <span className="text-xs text-muted-foreground">{w.pos}</span> : null}
             </p>
-            <p>{w.meaning}</p>
+            <p className="font-semibold">{w.meaning}</p>
             {w.example ? (
               <p className="mt-1 text-sm text-muted-foreground">
                 <span lang="ko">{w.example.ko}</span> · {w.example.vi}

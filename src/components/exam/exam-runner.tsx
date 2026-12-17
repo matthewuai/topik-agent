@@ -126,7 +126,7 @@ export function ExamRunner({
         ))}
       </nav>
 
-      <section className="flex flex-col gap-3 rounded-xl border p-4" aria-labelledby="q-title">
+      <section className="flex flex-col gap-3 rounded-3xl bg-card p-5" aria-labelledby="q-title">
         <p id="q-title" className="text-sm text-muted-foreground">
           {t(`section.${item.section}`)} · {t("question", { n: current + 1 })} · {t("points", { n: item.points })}
         </p>
@@ -146,7 +146,7 @@ export function ExamRunner({
                   role="radio"
                   aria-checked={!!on}
                   onClick={() => save(item.id, { choice: i }, 0)}
-                  className={cn("flex items-center gap-2 rounded-lg border px-3 py-2 text-left", on && "border-primary bg-accent")}
+                  className={cn("flex items-center gap-2 rounded-2xl border-2 border-transparent bg-muted px-4 py-3 text-left", on && "border-foreground bg-sun")}
                 >
                   <span className="text-muted-foreground">{circled[i] ?? i + 1}</span>
                   <span lang="ko">{opt}</span>

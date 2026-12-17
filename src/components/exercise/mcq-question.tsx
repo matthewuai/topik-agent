@@ -33,8 +33,11 @@ export function McqQuestion({ id, index, prompt }: { id: string; index: number; 
   }
 
   return (
-    <fieldset className="flex flex-col gap-3 rounded-xl border p-4" data-testid="mcq">
-      <legend className="px-1 text-sm text-muted-foreground">{t("question", { n: index + 1 })}</legend>
+    <fieldset className="flex flex-col gap-3 rounded-3xl bg-card p-5" data-testid="mcq">
+      <legend className="sr-only">{t("question", { n: index + 1 })}</legend>
+      <span aria-hidden className="w-fit rounded-full bg-muted px-3 py-0.5 text-xs font-extrabold">
+        {t("question", { n: index + 1 })}
+      </span>
       {prompt.stem_ko ? <p lang="ko" className="text-lg font-medium whitespace-pre-line">{prompt.stem_ko}</p> : null}
       {prompt.stem_vi ? <p className="text-sm text-muted-foreground">{prompt.stem_vi}</p> : null}
       <div className="grid gap-2 sm:grid-cols-2">
@@ -42,10 +45,10 @@ export function McqQuestion({ id, index, prompt }: { id: string; index: number; 
           <label
             key={i}
             className={cn(
-              "flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2",
-              choice === i && !result && "border-primary bg-accent",
-              result && correct.includes(i) && "border-green-600 bg-green-50 dark:bg-green-950",
-              result && choice === i && !correct.includes(i) && "border-destructive bg-red-50 dark:bg-red-950",
+              "flex cursor-pointer items-center gap-2 rounded-2xl border-2 border-transparent bg-muted px-4 py-3 transition-colors hover:border-foreground/20",
+              choice === i && !result && "border-foreground bg-sun",
+              result && correct.includes(i) && "border-green-600 bg-mint dark:bg-green-950",
+              result && choice === i && !correct.includes(i) && "border-destructive bg-blush dark:bg-red-950",
             )}
           >
             <input type="radio" name={`q-${id}`} className="sr-only" checked={choice === i} disabled={!!result} onChange={() => setChoice(i)} />

@@ -15,10 +15,17 @@ test("cron dispatch requires the shared secret and runs for onboarded learners",
 
 test("progress, notifications, export and GKS checklist", async ({ page }) => {
   const email = await signInOnboarded(page, "gks");
+  // Motivation layer on Today: streak, level, word of the day, 36-week journey
+  await expect(page.getByText("Cấp 1")).toBeVisible();
+  await expect(page.getByText("Từ của ngày")).toBeVisible();
+  await expect(page.getByText("Tuần 1/36")).toBeVisible();
 
   await page.goto("/progress");
   await expect(page.getByRole("heading", { name: "Tiến độ" })).toBeVisible();
   await expect(page.getByText("Chuỗi ngày học")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Lịch học" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Huy hiệu" })).toBeVisible();
+  await expect(page.getByText("Đã mở 0/14")).toBeVisible();
   await page.getByText("Xem dạng bảng").click();
   await expect(page.getByRole("table")).toBeVisible();
 

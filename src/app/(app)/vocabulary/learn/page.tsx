@@ -19,7 +19,7 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
   return (
     <>
       <StudyTimer skill="vocabulary" taskId={task?.id} plannedMinutes={task?.planned_minutes} />
-      <PageHeader title={t("title")} description={t("description", { count: words.length })} />
+      <PageHeader tone="mint" ko="새 단어" title={t("title")} description={t("description", { count: words.length })} />
       {words.length === 0 ? (
         <EmptyState title={t("emptyTitle")} description={t("emptyBody")} />
       ) : (

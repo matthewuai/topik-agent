@@ -73,3 +73,9 @@ export async function updateWeekTargets(db: Db, userId: string, weekId: string, 
   const { error } = await db.from("study_weeks").update({ targets: asJson(merged), focus_notes: note }).eq("user_id", userId).eq("id", weekId);
   if (error) throw error;
 }
+
+export async function getSyllabusWeek(db: Db, week: number) {
+  const { data, error } = await db.from("syllabus_weeks").select("week_number, phase, theme_vi, theme_en, level_target").eq("week_number", week).maybeSingle();
+  if (error) throw error;
+  return data;
+}

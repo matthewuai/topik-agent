@@ -57,7 +57,7 @@ export function StudyTimer({ skill, taskId, plannedMinutes }: { skill: Skill; ta
   );
 
   return (
-    <div className="sticky top-0 z-10 mb-4 flex items-center gap-3 rounded-lg border bg-background/95 px-3 py-2 backdrop-blur">
+    <div className="sticky top-0 z-10 mb-4 flex items-center gap-3 rounded-full border-0 bg-card/95 px-3 py-2 backdrop-blur">
       <Timer className="size-4 text-muted-foreground" aria-hidden />
       <span className="font-mono tabular-nums" aria-label={t("elapsed")}>
         {fmt(seconds)}

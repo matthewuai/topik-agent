@@ -14,7 +14,7 @@ export default async function NewWritingPage({ searchParams }: { searchParams: P
   return (
     <>
       {task ? <StudyTimer skill="writing" taskId={task.id} plannedMinutes={task.planned_minutes} /> : null}
-      <PageHeader title={t("new")} description={t("newDescription")} />
+      <PageHeader tone="sun" ko="쓰기" title={t("new")} description={t("newDescription")} />
       <WritingForm defaultType={level1 ? "writing_51_52" : profile.exam_format === "ibt" ? "writing_ibt_short" : "writing_53"} />
     </>
   );

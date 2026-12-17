@@ -33,7 +33,7 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
 
   return (
     <>
-      <PageHeader title={test.title} description={t(`status.${attempt.status}`)} />
+      <PageHeader tone="blush" ko="결과" title={test.title} description={t(`status.${attempt.status}`)} />
       <div className="flex flex-col gap-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
@@ -44,7 +44,7 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
           </CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-3">
             {sections.map((s) => (
-              <div key={s} className="rounded-lg border p-3">
+              <div key={s} className="rounded-2xl bg-card p-4">
                 <p className="text-sm text-muted-foreground">{t(`section.${s}`)}</p>
                 <p className="text-lg font-semibold">{score[s] != null ? `${score[s]}/${max(s)}` : t("pending")}</p>
               </div>

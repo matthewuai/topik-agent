@@ -17,7 +17,7 @@ export default async function AiInboxPage() {
 
   return (
     <>
-      <PageHeader title={t("title")} description={t("description")} />
+      <PageHeader tone="sky" ko="도우미" title={t("title")} description={t("description")} />
       <section className="mb-8 flex flex-col gap-3">
         <h2 className="text-lg font-semibold">{t("pending")}</h2>
         {pending.length === 0 ? (
@@ -26,7 +26,7 @@ export default async function AiInboxPage() {
           <ul className="flex flex-col gap-2">
             {pending.map((r) => (
               <li key={r.id}>
-                <Link href={`/ai/${r.id}`} className="flex items-center gap-3 rounded-lg border px-4 py-3 hover:bg-accent">
+                <Link href={`/ai/${r.id}`} className="flex items-center gap-3 rounded-2xl bg-card px-4 py-3 hover:bg-accent">
                   <span className="flex-1 font-medium">{label(r.agent, r.task)}</span>
                   <span className="text-xs text-muted-foreground">{format.relativeTime(new Date(r.created_at))}</span>
                   <Badge>{t("status.awaiting_manual")}</Badge>
