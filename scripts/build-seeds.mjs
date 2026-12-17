@@ -7,7 +7,8 @@
 //   grammar_practice_*.json   practice MCQs for grammar points defined elsewhere ({slug, practice})
 //   reading_*.json            reading passages with MCQs
 // Outputs: 02_vocabulary.sql + 03_grammar.sql (base files), 06_grammar_practice.sql, 07_reading.sql,
-//   one 08_vocab_<name>.sql / 09_grammar_<name>.sql per additional data file, 10_grammar_links.sql.
+//   one 08_vocab_<name>.sql / 09_grammar_<name>.sql per additional data file, 10_grammar_links.sql,
+//   one 11_reading_<name>.sql per reading file other than reading_topik1/topik2.
 //
 // IMPORTANT: `supabase db push --include-seed` runs a seed file only once. When an applied file
 // changes it just records the new hash ("Updating seed hash") and does NOT re-run it. So seeds are
@@ -188,38 +189,52 @@ const linkSql =
 writeFileSync(join(root, "10_grammar_links_2026_12.sql"), header + linkSql);
 
 // ---------------------------------------------------------------- reading
-const passages = [];
-const readingRows = [];
+// 07_reading.sql holds the original two files (already applied in production). Every other
+// reading_*.json gets its own 11_reading_<name>.sql so production picks it up.
+const BASE_READING = ["reading_topik1.json", "reading_topik2.json"];
 const passageKeys = new Set();
-const reading = dataFiles("reading_", ".json").flatMap((f) => readJson(f).map((r) => ({ ...r, file: f })));
-reading.sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level));
-reading.forEach((r, i) => {
-  const where = `${r.file}:${r.key}`;
-  if (!r.key || !r.text_ko || !r.questions?.length) fail(`incomplete passage ${where}`);
-  if (!LEVELS.has(r.level)) fail(`bad level ${where}`);
-  if (passageKeys.has(r.key)) fail(`duplicate passage key ${r.key}`);
-  passageKeys.add(r.key);
-  const id = seedUuid(`reading:${r.key}`);
-  passages.push(
-    `(${q(id)}, ${q(r.level)}::public.topik_level, ${q(r.title)}, ${q(r.text_ko)}, ` +
-      `'Bài luyện viết riêng cho ứng dụng (không phải đề TOPIK chính thức)', 'curated', 'personal_use', 'published', ${seedTime(i)})`,
-  );
-  r.questions.forEach((x, k) => {
-    checkMcq(`${where} question ${k + 1}`, x);
-    readingRows.push(mcqRow({ id: seedUuid(`reading:${r.key}:${k}`), skill: "reading", level: r.level, passageId: id, p: x, order: order++ }));
-  });
-});
-writeFileSync(
-  join(root, "07_reading.sql"),
-  header +
+let passageIndex = 0;
+let totalPassages = 0;
+let totalReadingQuestions = 0;
+function readingSql(files) {
+  const passages = [];
+  const readingRows = [];
+  const reading = files.flatMap((f) => readJson(f).map((r) => ({ ...r, file: f })));
+  reading.sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level));
+  for (const r of reading) {
+    const where = `${r.file}:${r.key}`;
+    if (!r.key || !r.text_ko || !r.questions?.length) fail(`incomplete passage ${where}`);
+    if (!LEVELS.has(r.level)) fail(`bad level ${where}`);
+    if (passageKeys.has(r.key)) fail(`duplicate passage key ${r.key}`);
+    passageKeys.add(r.key);
+    const id = seedUuid(`reading:${r.key}`);
+    passages.push(
+      `(${q(id)}, ${q(r.level)}::public.topik_level, ${q(r.title)}, ${q(r.text_ko)}, ` +
+        `'Bài luyện viết riêng cho ứng dụng (không phải đề TOPIK chính thức)', 'curated', 'personal_use', 'published', ${seedTime(passageIndex++)})`,
+    );
+    r.questions.forEach((x, k) => {
+      checkMcq(`${where} question ${k + 1}`, x);
+      readingRows.push(mcqRow({ id: seedUuid(`reading:${r.key}:${k}`), skill: "reading", level: r.level, passageId: id, p: x, order: order++ }));
+    });
+  }
+  totalPassages += passages.length;
+  totalReadingQuestions += readingRows.length;
+  return (
+    header +
     "insert into public.reading_passages (id, level, title, text_ko, source_name, origin, rights_status, status, created_at) values\n" +
     passages.join(",\n") +
     "\non conflict (id) do update set title = excluded.title, text_ko = excluded.text_ko, level = excluded.level, source_name = excluded.source_name\n" +
     "where public.reading_passages.origin = 'curated';\n\n" +
-    exerciseInsert(readingRows),
-);
+    exerciseInsert(readingRows)
+  );
+}
+const readingFiles = dataFiles("reading_", ".json");
+writeFileSync(join(root, "07_reading.sql"), readingSql(readingFiles.filter((f) => BASE_READING.includes(f))));
+for (const f of readingFiles.filter((f) => !BASE_READING.includes(f))) {
+  writeFileSync(join(root, `11_reading_${f.replace(/^reading_|\.json$/g, "")}.sql`), readingSql([f]));
+}
 
 console.log(
   `vocabulary: ${vocab.length}, grammar: ${g.length}, grammar practice: ${practiceRows.length} in ${lessons.length} lessons, ` +
-    `reading: ${passages.length} passages / ${readingRows.length} questions`,
+    `reading: ${totalPassages} passages / ${totalReadingQuestions} questions`,
 );
