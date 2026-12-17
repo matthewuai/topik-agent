@@ -140,7 +140,8 @@
     "sideDone": "Side A finished, take a short break",
     "pauseRecord": "Pause record",
     "playRecord": "Spin record",
-    "needleHint": "Record player: the needle moves inward as today's study minutes add up"
+    "needleHint": "Record player: the needle moves inward as today's study minutes add up",
+    "petPup": "Pet Bam, your study buddy"
   },
   "study": {
     "elapsed": "Study time",

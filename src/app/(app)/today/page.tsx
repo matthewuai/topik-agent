@@ -1,5 +1,5 @@
 import { getFormatter, getTranslations } from "next-intl/server";
-import { Mascot } from "@/components/brand/mascot";
+import { PupBuddy } from "@/components/brand/pup-buddy";
 import { EmptyState } from "@/components/common/empty-state";
 import { JourneyCard } from "@/components/motivation/journey-card";
 import { LevelTile, StreakTile } from "@/components/motivation/streak-level-tiles";
@@ -43,7 +43,11 @@ export default async function TodayPage() {
               오늘도 화이팅!
             </p>
           </div>
-          <Mascot className="relative size-24 animate-[bob_4s_ease-in-out_infinite] md:size-32" mood={nextTask ? "happy" : "calm"} />
+          <PupBuddy
+            className="relative h-24 w-28 md:h-32 md:w-40"
+            pose={today.tasks.length === 0 ? "sleep" : nextTask ? "wag" : "jump"}
+            label={t("petPup")}
+          />
         </section>
       </BentoItem>
 

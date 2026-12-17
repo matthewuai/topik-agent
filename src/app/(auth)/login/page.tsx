@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Mascot } from "@/components/brand/mascot";
+import { Pup } from "@/components/brand/pup";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { currentUserId } from "@/lib/supabase/claims";
@@ -19,7 +20,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const googleEnabled = process.env.NEXT_PUBLIC_AUTH_GOOGLE === "true";
   return (
     <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-2 px-4 py-12">
-      <Mascot className="size-24 self-center" />
+      <div className="flex items-end justify-center gap-1">
+        <Pup className="h-24 w-28" pose="sit" />
+        <Mascot className="size-16" />
+      </div>
       <Card>
         <CardHeader>
           <CardTitle className="text-2xl font-black">{t("title")}</CardTitle>

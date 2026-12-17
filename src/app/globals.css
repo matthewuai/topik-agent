@@ -60,6 +60,8 @@
   --input: #dccbb7;
   --ring: #c98b5e;
   --sun: #f6dfa4;
+  --pup-fur: #4a3b33;
+  --pup-shade: #34291f;
   --blush: #f6c7aa;
   --mint: #cadfba;
   --sky: #c5d9e2;
@@ -73,6 +75,8 @@
 }
 
 .dark {
+  --pup-fur: #8a6a58;
+  --pup-shade: #6b5143;
   --background: #211c18;
   --foreground: #f3eadf;
   --card: #2c2621;
@@ -164,6 +168,95 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+/* Bam the puppy (components/brand/pup.tsx) */
+@keyframes pup-wag {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+}
+@keyframes pup-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes pup-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes pup-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.015, 1.05);
+  }
+}
+@keyframes pup-z {
+  0% {
+    opacity: 0;
+    transform: translate(0, 4px);
+  }
+  30%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, -10px);
+  }
+}
+@keyframes pup-tilt {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0deg);
+  }
+  80%,
+  90% {
+    transform: rotate(-12deg);
+  }
+}
+.pup .pup-tail {
+  animation: pup-wag 0.5s ease-in-out infinite;
+}
+.pup[data-pose="sniff"] .pup-tail,
+.pup[data-pose="sit"] .pup-tail {
+  animation-duration: 1.4s;
+}
+.pup .pup-eyes {
+  animation: pup-blink 4.5s infinite;
+}
+.pup .pup-hop {
+  animation: pup-hop 0.9s cubic-bezier(0.3, 0.7, 0.4, 1) infinite;
+}
+.pup .pup-breathe {
+  animation: pup-breathe 3.2s ease-in-out infinite;
+}
+.pup .pup-tilt {
+  animation: pup-tilt 5s ease-in-out infinite;
+}
+.pup .pup-z {
+  animation: pup-z 2.6s ease-in-out infinite;
+}
+.pup .pup-z-2 {
+  animation-delay: 1.3s;
 }
 
 @layer base {
