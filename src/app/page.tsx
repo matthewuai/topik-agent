@@ -2,7 +2,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { ArrowDot } from "@/components/brand/arrow-dot";
-import { Logo, Mascot } from "@/components/brand/mascot";
+import { Logo } from "@/components/brand/mascot";
+import { Pup } from "@/components/brand/pup";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { hasPublicEnv } from "@/lib/env";
@@ -33,7 +34,7 @@ export default async function Home() {
             </Link>
           </Button>
         </div>
-        <Mascot className="size-32 sm:size-44" />
+        <Pup className="h-32 w-40 sm:h-44 sm:w-56" pose="wag" />
       </section>
       <div className="grid gap-4 sm:grid-cols-2">
         {cards.map((c, i) => (

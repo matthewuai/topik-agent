@@ -140,7 +140,8 @@
     "sideDone": "Hết mặt A rồi, nghỉ chút nhé",
     "pauseRecord": "Tạm dừng đĩa",
     "playRecord": "Quay đĩa tiếp",
-    "needleHint": "Đĩa than: kim chạy dần vào trong theo số phút đã học hôm nay"
+    "needleHint": "Đĩa than: kim chạy dần vào trong theo số phút đã học hôm nay",
+    "petPup": "Xoa đầu Bam, chú chó học cùng bạn"
   },
   "study": {
     "elapsed": "Thời gian học",
